@@ -1,0 +1,18 @@
+{
+ "attempt": 3,
+ "type": "setup",
+ "sha": "2d2e4be (main; not used, setup only)",
+ "branch": null,
+ "pr": null,
+ "start_utc": "2027-01-01T02:43:04Z",
+ "end_utc": "2027-01-01T02:44:25Z",
+ "exit_code": 1,
+ "wall_time_s": 81,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4",
+ "fixes_issue": [
+  12
+ ],
+ "opened_issue": 14
+}
