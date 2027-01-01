@@ -112,3 +112,982 @@ ok
 /home/user/reattention/opencompass/opencompass True
 ok
 === exit=0 end=2027-01-01T02:39:44Z
+=== [gpu] $ bash gpu_setup.sh (first run; failed at data step, E3)  (full script log follows; script: vmfiles/gpu_setup_1*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ step clone
+++ date -u +%FT%TZ
++ echo '=== STEP clone 2027-01-01T02:28:33Z'
+=== STEP clone 2027-01-01T02:28:33Z
++ '[' -d ReAttention ']'
++ git clone -q https://github.com/Sunhui26yeah/reattention-torchTPU-run.git ReAttention
++ cd ReAttention
++ git fetch -q
++ git checkout -q 2d2e4be
++ git rev-parse HEAD
+2d2e4bef3f67d9857fb572b9271ab74f56ec9bdb
++ '[' -d opencompass ']'
++ git clone -q --depth 1 --branch 0.4.2 https://github.com/open-compass/opencompass.git
+Note: switching to 'dc8deb6af0d452c3134ce72693b460c1e1774ed6'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ cd opencompass
++ git rev-parse HEAD
+dc8deb6af0d452c3134ce72693b460c1e1774ed6
++ step venv
+++ date -u +%FT%TZ
++ echo '=== STEP venv 2027-01-01T02:28:34Z'
+=== STEP venv 2027-01-01T02:28:34Z
++ rm -rf venv
++ python3 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
++ python --version
+Python 3.10.12
++ pip install --no-cache-dir -q -U pip setuptools wheel
++ step torch
+++ date -u +%FT%TZ
++ echo '=== STEP torch 2027-01-01T02:28:40Z'
+=== STEP torch 2027-01-01T02:28:40Z
++ pip install --no-cache-dir torch==2.6.0 triton==3.2.0 transformers==4.51.0
++ tail -3
+Installing collected packages: triton, nvidia-cusparselt-cu12, mpmath, urllib3, typing-extensions, tqdm, sympy, safetensors, regex, pyyaml, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, idna, hf-xet, fsspec, filelock, charset_normalizer, certifi, requests, nvidia-cusparse-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, huggingface-hub, torch, tokenizers, transformers
+
+Successfully installed MarkupSafe-3.0.4 certifi-2026.11.20 charset_normalizer-3.5.3 filelock-4.1.0 fsspec-2026.9.0 hf-xet-1.8.2 huggingface-hub-0.36.2 idna-3.22 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 nvidia-cublas-cu12-12.4.5.8 nvidia-cuda-cupti-cu12-12.4.127 nvidia-cuda-nvrtc-cu12-12.4.127 nvidia-cuda-runtime-cu12-12.4.127 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.2.1.3 nvidia-curand-cu12-10.3.5.147 nvidia-cusolver-cu12-11.6.1.9 nvidia-cusparse-cu12-12.3.1.170 nvidia-cusparselt-cu12-0.6.2 nvidia-nccl-cu12-2.21.5 nvidia-nvjitlink-cu12-12.4.127 nvidia-nvtx-cu12-12.4.127 pyyaml-6.0.5 regex-2026.9.29 requests-2.34.2 safetensors-0.8.0 sympy-1.13.1 tokenizers-0.21.4 torch-2.6.0 tqdm-4.70.2 transformers-4.51.0 triton-3.2.0 typing-extensions-4.16.0 urllib3-2.8.1
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:30:14Z'
+=== STEP opencompass 2027-01-01T02:30:14Z
++ pip install --no-cache-dir -e ./opencompass
++ tail -3
+      Successfully uninstalled transformers-4.51.0
+
+Successfully installed Levenshtein-0.27.4 OpenCC-1.4.2 absl-py-2.5.1 accelerate-1.15.0 addict-2.4.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 async-timeout-5.0.1 attrs-26.2.0 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.2 cpm_kernels-1.0.11 cycler-0.12.1 datasets-5.2.0 defusedxml-0.7.1 dill-0.4.1 einops-0.8.2 evaluate-0.4.6 exceptiongroup-1.3.2 fonttools-4.65.0 frozenlist-1.8.0 func_timeout-4.3.5 fuzzywuzzy-0.18.0 gradio-client-2.7.2 h11-0.16.0 h5py-3.16.0 httpcore-1.0.9 httpcore2-2.14.0 httpx-0.27.2 httpx2-2.14.0 huggingface_hub-2.9.0 immutabledict-4.3.1 importlib-metadata-9.0.1 jieba-0.42.1 jiter-0.18.0 joblib-1.6.0 json5-0.18.0 jsonlines-4.0.0 kiwisolver-1.5.1 lxml-6.2.1 markdown-it-py-4.4.0 matplotlib-3.10.9 mdurl-0.1.2 mmengine-lite-0.10.7 multidict-7.1.0 multiprocess-0.70.19 nltk-3.10.4 numpy-1.26.4 openai-3.77.0 opencompass-0.4.2 opencv-python-headless-4.11.0.86 pandas-1.5.3 pillow-12.3.0 platformdirs-4.12.4 portalocker-4.5.0 prettytable-3.18.0 propcache-0.5.4 protobuf-7.37.1 psutil-7.2.2 pyarrow-25.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pyext-0.7 pygments-2.21.1 pyparsing-3.3.4 python-Levenshtein-0.27.4 python-dateutil-3.0.0 pytz-2026.6 rank_bm25-0.2.2 rapidfuzz-3.14.5 retrying-1.4.2 rich-15.0.0 rouge-1.0.1 rouge_chinese-1.0.3 rouge_score-0.1.2 sacrebleu-2.6.0 scikit_learn-1.5.0 scipy-1.15.3 seaborn-0.13.2 sentence_transformers-6.3.0 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 tabulate-0.10.0 termcolor-3.3.0 threadpoolctl-3.8.0 tiktoken-0.14.0 timeout_decorator-0.5.0 tokenizers-0.23.3 tomli-2.5.0 transformers-5.20.2 tree-sitter-0.21.3 tree_sitter_languages-1.10.2 truststore-0.10.5 typer-0.29.1 typing-inspection-0.4.5 tzdata-2026.6 wcwidth-0.9.7 xxhash-4.1.0 yapf-0.43.0 yarl-1.25.1 zipp-4.1.2
++ pip install --no-cache-dir torch==2.6.0 triton==3.2.0 transformers==4.51.0
++ tail -1
+Successfully installed huggingface-hub-0.36.2 tokenizers-0.21.4 transformers-4.51.0
++ step flash_attn
+++ date -u +%FT%TZ
++ echo '=== STEP flash_attn 2027-01-01T02:31:31Z'
+=== STEP flash_attn 2027-01-01T02:31:31Z
++ pip install --no-cache-dir https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
++ tail -2
+Installing collected packages: flash-attn
+Successfully installed flash-attn-2.7.4.post1
++ step install_reattention
+++ date -u +%FT%TZ
++ echo '=== STEP install_reattention 2027-01-01T02:31:38Z'
+=== STEP install_reattention 2027-01-01T02:31:38Z
++ rm -rf opencompass/opencompass/models/re_attention opencompass/eval
++ cp -r ReAttention/re_attention opencompass/opencompass/models/
++ grep -q ReAttentionCausalLM opencompass/opencompass/models/__init__.py
++ echo 'from .re_attention.re_attention_wrapper import ReAttentionCausalLM'
++ cp -r ReAttention/eval opencompass/eval
++ step check
+++ date -u +%FT%TZ
++ echo '=== STEP check 2027-01-01T02:31:38Z'
+=== STEP check 2027-01-01T02:31:38Z
++ python -c 'import torch,transformers,triton,flash_attn,opencompass; print(torch.__version__,transformers.__version__,triton.__version__,flash_attn.__version__,torch.cuda.get_device_name(0)); from opencompass.models import ReAttentionCausalLM; print('\''ok'\'')'
+2.6.0+cu124 4.51.0 3.2.0 2.7.4.post1 NVIDIA L4
+ok
++ pip freeze
++ step data
+++ date -u +%FT%TZ
++ echo '=== STEP data 2027-01-01T02:31:46Z'
+=== STEP data 2027-01-01T02:31:46Z
++ cd /home/user/reattention/opencompass
++ mkdir -p data
++ '[' -d data/Longbench ']'
++ curl -sSfL -o /tmp/Longbench.zip http://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/Longbench.zip
++ md5sum /tmp/Longbench.zip
+ab0cb9e520ae5cfb899bf38b564249bb  /tmp/Longbench.zip
++ unzip -q /tmp/Longbench.zip -d data
+gpu_setup.sh: line 29: unzip: command not found
++ echo SETUP_FAILED data
+SETUP_FAILED data
++ exit 1
+=== end of gpu_setup_1
+=== [gpu] $ bash gpu_setup_data.sh (data + model re-run after E3)  (full script log follows; script: vmfiles/gpu_setup_data*.sh kept locally, steps traced with set -x)
++ cd /home/user/reattention/opencompass
++ . /home/user/reattention/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
++ mkdir -p data
++ step data
+++ date -u +%FT%TZ
++ echo '=== STEP data 2027-01-01T02:33:56Z'
+=== STEP data 2027-01-01T02:33:56Z
++ '[' -d data/Longbench ']'
++ curl -sSfL -o /tmp/Longbench.zip http://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/Longbench.zip
++ md5sum /tmp/Longbench.zip
+ab0cb9e520ae5cfb899bf38b564249bb  /tmp/Longbench.zip
++ python3 -m zipfile -e /tmp/Longbench.zip data
++ rm /tmp/Longbench.zip
++ ls data/Longbench
+Longbench.py
+data
++ ls data/Longbench/data
++ wc -l
+34
++ step model
+++ date -u +%FT%TZ
++ echo '=== STEP model 2027-01-01T02:34:10Z'
+=== STEP model 2027-01-01T02:34:10Z
++ python -c 'from huggingface_hub import snapshot_download; print(snapshot_download('\''Qwen/Qwen2.5-1.5B'\''))'
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2013.01it/s]
+/home/user/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323
++ df -h /
++ tail -1
+/dev/root       146G  137G  9.0G  94% /
++ echo SETUP_OK
+SETUP_OK
+=== end of gpu_setup_data
+=== [tpu] $ bash tpu_setup.sh base (attempt 0, failed: E1, E2)  (full script log follows; script: vmfiles/tpu_setup*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ step clone
+++ date -u +%FT%TZ
++ echo '=== STEP clone 2027-01-01T02:31:03Z'
+=== STEP clone 2027-01-01T02:31:03Z
++ '[' -d ReAttention ']'
++ git clone -q https://github.com/Sunhui26yeah/reattention-torchTPU-run.git ReAttention
++ cd ReAttention
++ git fetch -q
++ git checkout -q -f origin/main
++ git rev-parse HEAD
+2d2e4bef3f67d9857fb572b9271ab74f56ec9bdb
++ '[' -d opencompass ']'
++ git clone -q --depth 1 --branch 0.4.2 https://github.com/open-compass/opencompass.git
+Note: switching to 'dc8deb6af0d452c3134ce72693b460c1e1774ed6'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ cd opencompass
++ git rev-parse HEAD
+dc8deb6af0d452c3134ce72693b460c1e1774ed6
++ step venv
+++ date -u +%FT%TZ
++ echo '=== STEP venv 2027-01-01T02:31:04Z'
+=== STEP venv 2027-01-01T02:31:04Z
++ rm -rf venv
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ python --version
+Python 3.12.16
++ pip install --no-cache-dir -q -U pip setuptools wheel
++ step torch_tpu
+++ date -u +%FT%TZ
++ echo '=== STEP torch_tpu 2027-01-01T02:31:09Z'
+=== STEP torch_tpu 2027-01-01T02:31:09Z
++ pip install --no-cache-dir torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, pyzmq, psutil, protobuf, pillow, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.6.0 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.16.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+Traceback (most recent call last):
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/user/reattention/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
++ TV=
++ echo 'torch '
+torch 
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:31:49Z'
+=== STEP opencompass 2027-01-01T02:31:49Z
++ pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch== --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+ERROR: Invalid requirement: 'torch==': Expected semicolon (after name with no version specifier) or end
+    torch==
+         ^
++ echo SETUP_FAILED opencompass
+SETUP_FAILED opencompass
++ exit 1
+=== end of tpu_setup_base_1
+=== [tpu] $ bash tpu_setup.sh base (attempt 1, failed: E5)  (full script log follows; script: vmfiles/tpu_setup*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ step clone
+++ date -u +%FT%TZ
++ echo '=== STEP clone 2027-01-01T02:33:56Z'
+=== STEP clone 2027-01-01T02:33:56Z
++ '[' -d ReAttention ']'
++ cd ReAttention
++ git fetch -q
++ git checkout -q -f origin/main
++ git rev-parse HEAD
+2d2e4bef3f67d9857fb572b9271ab74f56ec9bdb
++ '[' -d opencompass ']'
++ cd opencompass
++ git rev-parse HEAD
+dc8deb6af0d452c3134ce72693b460c1e1774ed6
++ step venv
+++ date -u +%FT%TZ
++ echo '=== STEP venv 2027-01-01T02:33:56Z'
+=== STEP venv 2027-01-01T02:33:56Z
++ rm -rf venv
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ python --version
+Python 3.12.16
++ pip install --no-cache-dir -q -U pip setuptools wheel
++ step torch_tpu
+++ date -u +%FT%TZ
++ echo '=== STEP torch_tpu 2027-01-01T02:34:02Z'
+=== STEP torch_tpu 2027-01-01T02:34:02Z
++ pip install --no-cache-dir torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, pyzmq, psutil, protobuf, pillow, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.6.0 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798770880.211094    3208 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798770881.702149    3208 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798770881.703680    3208 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
++ TV=2.15.0
++ echo 'torch 2.15.0'
+torch 2.15.0
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:34:42Z'
+=== STEP opencompass 2027-01-01T02:34:42Z
++ pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'pandas' when getting requirements to build wheel
++ echo SETUP_FAILED opencompass
+SETUP_FAILED opencompass
++ exit 1
+=== end of tpu_setup_base_2
+=== [tpu] $ bash tpu_setup.sh base (attempt 2, failed: E9)  (full script log follows; script: vmfiles/tpu_setup*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ step clone
+++ date -u +%FT%TZ
++ echo '=== STEP clone 2027-01-01T02:38:16Z'
+=== STEP clone 2027-01-01T02:38:16Z
++ '[' -d ReAttention ']'
++ cd ReAttention
++ git fetch -q
++ git checkout -q -f origin/main
++ git rev-parse HEAD
+2d2e4bef3f67d9857fb572b9271ab74f56ec9bdb
++ '[' -d opencompass ']'
++ cd opencompass
++ git rev-parse HEAD
+dc8deb6af0d452c3134ce72693b460c1e1774ed6
++ step venv
+++ date -u +%FT%TZ
++ echo '=== STEP venv 2027-01-01T02:38:16Z'
+=== STEP venv 2027-01-01T02:38:16Z
++ rm -rf venv
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ python --version
+Python 3.12.16
++ pip install --no-cache-dir -q -U pip setuptools wheel
++ step torch_tpu
+++ date -u +%FT%TZ
++ echo '=== STEP torch_tpu 2027-01-01T02:38:22Z'
+=== STEP torch_tpu 2027-01-01T02:38:22Z
++ pip install --no-cache-dir torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, pyzmq, psutil, protobuf, pillow, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.6.0 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771140.226000    3426 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771141.530778    3426 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771141.532346    3426 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
++ TV=2.15.0
++ echo 'torch 2.15.0'
+torch 2.15.0
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:39:02Z'
+=== STEP opencompass 2027-01-01T02:39:02Z
++ sed -e 's/^pandas<2.0.0$/pandas/' opencompass/requirements/runtime.txt
++ diff opencompass/requirements/runtime.txt req_tpu.txt
+24c24
+< pandas<2.0.0
+---
+> pandas
++ pip install --no-cache-dir -e ./opencompass --no-deps
++ tail -1
+Successfully installed opencompass-0.4.2
++ pip install --no-cache-dir -r req_tpu.txt transformers==4.51.0 triton==3.2.0 torch==2.15.0 datasets==3.2.0 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'pyext' when getting requirements to build wheel
++ echo SETUP_FAILED opencompass_req
+SETUP_FAILED opencompass_req
++ exit 1
+=== end of tpu_setup_base_3
+=== [tpu] $ bash tpu_setup.sh resume (attempt 3, failed: E10)  (full script log follows; script: vmfiles/tpu_setup*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ '[' resume = base ']'
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+++ tail -1
++ TV=2.15.0
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:43:05Z'
+=== STEP opencompass 2027-01-01T02:43:05Z
++ sed -e 's/^pandas<2.0.0$/pandas/' -e '/^pyext$/d' opencompass/requirements/runtime.txt
++ pip uninstall -y opencompass
+Found existing installation: opencompass 0.4.2
+Uninstalling opencompass-0.4.2:
+  Successfully uninstalled opencompass-0.4.2
++ echo /home/user/reattention/opencompass
+++ python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])'
++ pip install --no-cache-dir -r req_tpu.txt transformers==4.51.0 triton==3.2.0 torch==2.15.0 datasets==3.2.0 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torch-tpu 0.3.0 requires numpy>=2, but you have numpy 1.26.4 which is incompatible.
+Successfully installed Levenshtein-0.28.0 OpenCC-1.4.2 accelerate-1.16.0 addict-2.4.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-doc-0.0.7 annotated-types-0.9.0 anyio-4.17.0 attrs-26.2.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorama-0.4.6 contourpy-1.3.3 cpm_kernels-1.0.11 cycler-0.12.1 datasets-3.2.0 defusedxml-0.7.1 dill-0.3.8 einops-0.8.2 evaluate-0.4.6 fonttools-4.69.1 frozenlist-1.8.0 fsspec-2024.9.0 func_timeout-4.3.5 fuzzywuzzy-0.18.0 gradio-client-2.7.1 h11-0.16.0 h5py-3.16.0 hf-xet-1.8.2 httpcore-1.0.9 httpcore2-2.18.4 httpx-0.27.2 httpx2-2.18.4 huggingface_hub-0.36.2 idna-3.22 importlib-metadata-10.2.0 jieba-0.42.1 jiter-0.21.0 joblib-1.6.0 json5-0.18.0 jsonlines-4.0.0 kiwisolver-1.5.1 lazy-importer-0.1.0 lxml-6.2.1 markdown-it-py-4.4.0 matplotlib-3.11.2 mdurl-0.1.2 mmengine-lite-0.10.7 multidict-7.3.0 multiprocess-0.70.16 nltk-3.10.4 numpy-1.26.4 openai-3.77.0 opencv-python-headless-4.11.0.86 pandas-3.0.6 platformdirs-4.16.0 portalocker-4.5.0 prettytable-3.19.0 propcache-0.5.4 pyarrow-27.0.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 pyparsing-3.3.4 python-Levenshtein-0.28.0 python-dateutil-4.0.0 pyyaml-6.0.5 rank_bm25-0.2.2 rapidfuzz-4.0.1 regex-2026.12.32 requests-2.34.2 retrying-1.4.2 rich-15.0.0 rouge-1.0.1 rouge_chinese-1.0.3 rouge_score-0.1.2 sacrebleu-2.6.0 safetensors-0.8.0 scikit_learn-1.5.0 scipy-1.17.1 seaborn-0.13.2 sentence_transformers-5.7.0 setuptools-80.10.2 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 tabulate-0.10.0 termcolor-3.4.0 threadpoolctl-3.8.0 tiktoken-0.14.0 timeout_decorator-0.5.0 tokenizers-0.21.4 tqdm-4.70.2 transformers-4.51.0 tree-sitter-0.21.3 tree_sitter_languages-1.10.2 triton-3.2.0 truststore-0.10.5 typer-0.35.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 wcwidth-0.9.7 xxhash-4.1.0 yapf-0.43.0 yarl-1.25.1 zipp-4.1.2
++ step check
+++ date -u +%FT%TZ
++ echo '=== STEP check 2027-01-01T02:44:19Z'
+=== STEP check 2027-01-01T02:44:19Z
++ cd /home/user
++ python -c 'import torch,torch_tpu,transformers,opencompass,opencompass.datasets; from mmengine.utils import get_installed_path as g; print(g('\''opencompass'\'')); print(torch.__version__,transformers.__version__); x=torch.ones(3,device='\''tpu'\''); print((x+1).cpu())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771461.725872    3750 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771462.965471    3750 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771462.967091    3750 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/user/reattention/opencompass/opencompass/datasets/__init__.py", line 1, in <module>
+    from .advglue import *  # noqa: F401, F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/datasets/advglue.py", line 4, in <module>
+    from datasets import Dataset, concatenate_datasets
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/datasets/__init__.py", line 17, in <module>
+    from .arrow_dataset import Dataset
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/datasets/arrow_dataset.py", line 60, in <module>
+    import pyarrow as pa
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/pyarrow/__init__.py", line 59, in <module>
+    from pyarrow.lib import (BuildInfo, CppBuildInfo, RuntimeInfo, set_timezone_db_path,
+  File "pyarrow/lib.pyx", line 42, in init pyarrow.lib
+ImportError: pyarrow requires NumPy 2.0 or newer, found 1.26.4
++ echo SETUP_FAILED check
+SETUP_FAILED check
++ exit 1
+=== end of tpu_setup_base_4
+=== [tpu] $ bash tpu_setup.sh resume (successful setup: pyarrow==19.0.1)  (full script log follows; script: vmfiles/tpu_setup*.sh kept locally, steps traced with set -x)
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ '[' resume = base ']'
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+++ tail -1
++ TV=2.15.0
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:45:52Z'
+=== STEP opencompass 2027-01-01T02:45:52Z
++ sed -e 's/^pandas<2.0.0$/pandas/' -e '/^pyext$/d' opencompass/requirements/runtime.txt
++ pip uninstall -y opencompass
++ echo /home/user/reattention/opencompass
+++ python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])'
++ pip install --no-cache-dir -r req_tpu.txt transformers==4.51.0 triton==3.2.0 torch==2.15.0 datasets==3.2.0 'setuptools<81' pyarrow==19.0.1 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+      Successfully uninstalled pyarrow-27.0.0
+
+Successfully installed pyarrow-19.0.1 rouge_chinese-1.0.3
++ step check
+++ date -u +%FT%TZ
++ echo '=== STEP check 2027-01-01T02:45:58Z'
+=== STEP check 2027-01-01T02:45:58Z
++ cd /home/user
++ python -c 'import torch,torch_tpu,transformers,opencompass,opencompass.datasets; from mmengine.utils import get_installed_path as g; print(g('\''opencompass'\'')); print(torch.__version__,transformers.__version__); x=torch.ones(3,device='\''tpu'\''); print((x+1).cpu())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771561.011556    3879 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771562.330334    3879 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771562.331934    3879 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:79: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:80: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*：\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:81: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*:\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:82: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选项应?该?是\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:83: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选项应?该?为\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:84: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该?是\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:85: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该?选\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:86: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选项为?\s*：\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:87: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选项为?\s+\(?\*?\*?([{options}])\*?\*?\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:87: SyntaxWarning: invalid escape sequence '\*'
+  f'答案选项为?\s+\(?\*?\*?([{options}])\*?\*?\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:88: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选项是?\s*:\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:89: SyntaxWarning: invalid escape sequence '\s'
+  f'答案为\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:90: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:91: SyntaxWarning: invalid escape sequence '\s'
+  f'选择?\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:92: SyntaxWarning: invalid escape sequence '\s'
+  f'故选?\s*([{options}])'
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:93: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?对',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:93: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?对',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:94: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?错',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:94: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?错',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:95: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?不?正确',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:95: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?不?正确',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:96: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?错误',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:96: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?错误',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:97: SyntaxWarning: invalid escape sequence '\s'
+  f'说法不?对选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:98: SyntaxWarning: invalid escape sequence '\s'
+  f'说法不?正确选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:99: SyntaxWarning: invalid escape sequence '\s'
+  f'说法错误选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:100: SyntaxWarning: invalid escape sequence '\s'
+  f'([{options}])\s?是正确的',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:101: SyntaxWarning: invalid escape sequence '\s'
+  f'([{options}])\s?是正确答案',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:102: SyntaxWarning: invalid escape sequence '\s'
+  f'选项\s?([{options}])\s?正确',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:102: SyntaxWarning: invalid escape sequence '\s'
+  f'选项\s?([{options}])\s?正确',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:103: SyntaxWarning: invalid escape sequence '\s'
+  f'所以答\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:104: SyntaxWarning: invalid escape sequence '\s'
+  f'所以\s?([{options}][.。$]?$)',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:105: SyntaxWarning: invalid escape sequence '\s'
+  f'所有\s?([{options}][.。$]?$)',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:106: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，：:,]([{options}])[。，,\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:106: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，：:,]([{options}])[。，,\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:107: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，,：:][故即]([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:107: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，,：:][故即]([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:108: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，,：:]因此([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:108: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，,：:]因此([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:109: SyntaxWarning: invalid escape sequence '\s'
+  f'[是为。]\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:109: SyntaxWarning: invalid escape sequence '\.'
+  f'[是为。]\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:110: SyntaxWarning: invalid escape sequence '\s'
+  f'因此\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:110: SyntaxWarning: invalid escape sequence '\.'
+  f'因此\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:111: SyntaxWarning: invalid escape sequence '\s'
+  f'显然\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:111: SyntaxWarning: invalid escape sequence '\.'
+  f'显然\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:112: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:113: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该是\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:114: SyntaxWarning: invalid escape sequence '\s'
+  f'答案为\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:115: SyntaxWarning: invalid escape sequence '\s'
+  f'(?i)ANSWER\s*:\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:116: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:116: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:117: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer is:?\s+\(?\*?\*?([{options}])\*?\*?\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:117: SyntaxWarning: invalid escape sequence '\*'
+  f'[Tt]he answer is:?\s+\(?\*?\*?([{options}])\*?\*?\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:118: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:118: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:119: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:119: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:120: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:120: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:124: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:124: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:125: SyntaxWarning: invalid escape sequence '\s'
+  f'^选项\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:126: SyntaxWarning: invalid escape sequence '\s'
+  f'^([{options}])\s?选?项',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:127: SyntaxWarning: invalid escape sequence '\s'
+  f'(\s|^)[{options}][\s。，,：:\.$]',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:127: SyntaxWarning: invalid escape sequence '\s'
+  f'(\s|^)[{options}][\s。，,：:\.$]',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:128: SyntaxWarning: invalid escape sequence '\s'
+  f'1.\s?(.*?)$',
+/home/user/reattention/opencompass/opencompass/utils/text_postprocessors.py:129: SyntaxWarning: invalid escape sequence '\s'
+  f'1.\s?([{options}])[.。$]?$',
+/home/user/reattention/venv/lib/python3.12/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/home/user/reattention/venv/src/rouge-chinese/rouge_chinese/rouge.py:93: SyntaxWarning: invalid escape sequence '\?'
+  para = re.sub('([。！？\?])([^”’])', r"\1\n\2", para)
+/home/user/reattention/venv/src/rouge-chinese/rouge_chinese/rouge.py:94: SyntaxWarning: invalid escape sequence '\.'
+  para = re.sub('(\.{6})([^”’])', r"\1\n\2", para)
+/home/user/reattention/venv/src/rouge-chinese/rouge_chinese/rouge.py:96: SyntaxWarning: invalid escape sequence '\?'
+  para = re.sub('([。！？\?][”’])([^，。！？\?])', r'\1\n\2', para)
+/home/user/reattention/opencompass/opencompass/datasets/agieval/math_equivalence.py:112: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace('\%', '')
+/home/user/reattention/opencompass/opencompass/datasets/agieval/post_process.py:138: SyntaxWarning: invalid escape sequence '\$'
+  first_pattern = '\$(.*)\$'
+/home/user/reattention/opencompass/opencompass/datasets/agieval/post_process.py:154: SyntaxWarning: invalid escape sequence '\d'
+  pattern = '(?:\\$)?\d+(?:\.\d+)?(?![\w\d])'
+/home/user/reattention/opencompass/opencompass/datasets/agieval/post_process.py:173: SyntaxWarning: invalid escape sequence '\('
+  pattern = '\(*([A-Z])\)*'
+/home/user/reattention/opencompass/opencompass/datasets/math.py:62: SyntaxWarning: invalid escape sequence '\{'
+  match = re.match('^\{(.*)\}$', answer)  # noqa: W605
+/home/user/reattention/opencompass/opencompass/datasets/math.py:330: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace('\%', '')  # noqa: W605
+/home/user/reattention/opencompass/opencompass/datasets/math.py:409: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace('\%', '')  # noqa: W605
+/home/user/reattention/opencompass/opencompass/datasets/math_intern.py:59: SyntaxWarning: invalid escape sequence '\{'
+  match = re.match('^\{(.*)\}$', answer)  # noqa: W605
+/home/user/reattention/opencompass/opencompass/datasets/math_intern.py:287: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace('\%', '')  # noqa: W605
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:160: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:161: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*：\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:162: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是?\s*:\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:163: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该?是\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:164: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该?选\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:165: SyntaxWarning: invalid escape sequence '\s'
+  f'答案为\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:166: SyntaxWarning: invalid escape sequence '\s'
+  f'答案选\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:167: SyntaxWarning: invalid escape sequence '\s'
+  f'选择?\s*([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:168: SyntaxWarning: invalid escape sequence '\s'
+  f'故选?\s*([{options}])'
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:169: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?对',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:169: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?对',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:170: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?错',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:170: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?是?错',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:171: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?不?正确',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:171: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?不?正确',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:172: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?错误',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:172: SyntaxWarning: invalid escape sequence '\s'
+  f'只有选?项?\s?([{options}])\s?错误',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:173: SyntaxWarning: invalid escape sequence '\s'
+  f'说法不?对选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:174: SyntaxWarning: invalid escape sequence '\s'
+  f'说法不?正确选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:175: SyntaxWarning: invalid escape sequence '\s'
+  f'说法错误选?项?的?是\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:176: SyntaxWarning: invalid escape sequence '\s'
+  f'([{options}])\s?是正确的',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:177: SyntaxWarning: invalid escape sequence '\s'
+  f'([{options}])\s?是正确答案',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:178: SyntaxWarning: invalid escape sequence '\s'
+  f'选项\s?([{options}])\s?正确',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:178: SyntaxWarning: invalid escape sequence '\s'
+  f'选项\s?([{options}])\s?正确',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:179: SyntaxWarning: invalid escape sequence '\s'
+  f'所以答\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:180: SyntaxWarning: invalid escape sequence '\s'
+  f'所以\s?([{options}][.。$]?$)',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:181: SyntaxWarning: invalid escape sequence '\s'
+  f'所有\s?([{options}][.。$]?$)',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:182: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，：:,]([{options}])[。，,\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:182: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，：:,]([{options}])[。，,\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:183: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，,：:][故即]([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:183: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，,：:][故即]([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:184: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s，,：:]因此([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:184: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s，,：:]因此([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:185: SyntaxWarning: invalid escape sequence '\s'
+  f'[是为。]\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:185: SyntaxWarning: invalid escape sequence '\.'
+  f'[是为。]\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:186: SyntaxWarning: invalid escape sequence '\s'
+  f'因此\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:186: SyntaxWarning: invalid escape sequence '\.'
+  f'因此\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:187: SyntaxWarning: invalid escape sequence '\s'
+  f'显然\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:187: SyntaxWarning: invalid escape sequence '\.'
+  f'显然\s?([{options}])[。\.]?$',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:188: SyntaxWarning: invalid escape sequence '\s'
+  f'回答[\s：:]\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:189: SyntaxWarning: invalid escape sequence '\s'
+  f'Answer[\s：:]\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:190: SyntaxWarning: invalid escape sequence '\s'
+  f'答案是\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:191: SyntaxWarning: invalid escape sequence '\s'
+  f'答案应该是\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:192: SyntaxWarning: invalid escape sequence '\s'
+  f'答案为\s?(\S+)(?:。|$)',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:193: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:193: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:194: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:194: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:195: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:195: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he correct answer is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:196: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:196: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he correct answer is option:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:197: SyntaxWarning: invalid escape sequence '\s'
+  f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:197: SyntaxWarning: invalid escape sequence '\)'
+  f'[Tt]he answer to the question is:?\s+\(?([{options}])\)?',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:200: SyntaxWarning: invalid escape sequence '\s'
+  f'^选项\s?([{options}])',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:201: SyntaxWarning: invalid escape sequence '\s'
+  f'^([{options}])\s?选?项',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:203: SyntaxWarning: invalid escape sequence '\s'
+  f'[\s|^]([{options}])[。，,：:\.$]',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:203: SyntaxWarning: invalid escape sequence '\.'
+  f'[\s|^]([{options}])[。，,：:\.$]',
+/home/user/reattention/opencompass/opencompass/datasets/mathbench.py:204: SyntaxWarning: invalid escape sequence '\s'
+  f'1.\s?([{options}])[.。$]?$',
+/home/user/reattention/opencompass/opencompass/datasets/medbench/math_equivalence.py:112: SyntaxWarning: invalid escape sequence '\%'
+  string = string.replace('\%', '')
+/home/user/reattention/opencompass/opencompass/datasets/medbench/post_process.py:138: SyntaxWarning: invalid escape sequence '\$'
+  first_pattern = '\$(.*)\$'
+/home/user/reattention/opencompass/opencompass/datasets/medbench/post_process.py:154: SyntaxWarning: invalid escape sequence '\d'
+  pattern = '(?:\\$)?\d+(?:\.\d+)?(?![\w\d])'
+/home/user/reattention/opencompass/opencompass/datasets/medbench/post_process.py:175: SyntaxWarning: invalid escape sequence '\('
+  pattern = '\(*([A-Z])\)*'
+/home/user/reattention/opencompass/opencompass/datasets/subjective/alignbench.py:164: SyntaxWarning: invalid escape sequence '\d'
+  overall_number = re.findall('\d{1,2}', text)
+/home/user/reattention/opencompass/opencompass/datasets/subjective/compass_arena_subjective_bench.py:290: SyntaxWarning: invalid escape sequence '\['
+  if result := re.findall('\[\[([AB<>=]+)\]\]', s):
+/home/user/reattention/opencompass/opencompass/datasets/subjective/arena_hard.py:52: SyntaxWarning: invalid escape sequence '\['
+  if result := re.findall('\[\[([AB<>=]+)\]\]', s):
+/home/user/reattention/opencompass/opencompass/datasets/subjective/judgerbench.py:394: SyntaxWarning: invalid escape sequence '\['
+  if result := re.findall('\[\[([AB<>=]+)\]\]', judge):
+I0000 00:00:1798771566.680089    3879 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798771567.090264    3879 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798771567.103098    4069 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798771567.103118    4069 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798771568.369684    3879 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798771568.369710    3879 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+/home/user/reattention/opencompass/opencompass
+2.15.0+cpu 4.51.0
+tensor([2., 2., 2.])
++ step data
+++ date -u +%FT%TZ
++ echo '=== STEP data 2027-01-01T02:46:10Z'
+=== STEP data 2027-01-01T02:46:10Z
++ cd /home/user/reattention/opencompass
++ mkdir -p data
++ '[' -d data/Longbench ']'
++ curl -sSfL -o /tmp/Longbench.zip http://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/Longbench.zip
++ md5sum /tmp/Longbench.zip
+ab0cb9e520ae5cfb899bf38b564249bb  /tmp/Longbench.zip
++ python3 -m zipfile -e /tmp/Longbench.zip data
++ rm /tmp/Longbench.zip
++ ls data/Longbench/data
++ wc -l
+34
++ step model
+++ date -u +%FT%TZ
++ echo '=== STEP model 2027-01-01T02:46:25Z'
+=== STEP model 2027-01-01T02:46:25Z
++ python -c 'from huggingface_hub import snapshot_download; print(snapshot_download('\''Qwen/Qwen2.5-1.5B'\''))'
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 303.87it/s]
+/home/user/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B/snapshots/8faed761d45a263340a0528343f099c05c9a4323
++ df -h /
++ tail -1
+/dev/root        97G   84G   14G  87% /
++ echo SETUP_OK
+SETUP_OK
+=== end of tpu_setup_base_5
+=== NOTE 2027-01-01T02:47Z [tpu] flash-attn==2.7.4.post1 (README pin) deliberately NOT installed on the TPU VM: CUDA-only package; the TPU migration replaces its use. Not attempted, so not an attempt.

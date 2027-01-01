@@ -1,0 +1,66 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771655.083507    4227 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771656.227799    4227 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771656.229340    4227 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/user/reattention/opencompass/opencompass/summarizers/subjective/alignmentbench.py:63: SyntaxWarning: invalid escape sequence '\d'
+  overall_number = re.findall('\d{1,2}', text)
+/home/user/reattention/opencompass/opencompass/summarizers/subjective/arenahard.py:125: SyntaxWarning: invalid escape sequence '\['
+  if result := re.findall('\[\[([AB<>=]+)\]\]', s):
+/home/user/reattention/venv/lib/python3.12/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+01/01 02:47:40 - OpenCompass - WARNING - No previous results to reuse!
+01/01 02:47:40 - OpenCompass - INFO - Reusing experiements from 20270101_024740
+01/01 02:47:40 - OpenCompass - INFO - Current exp folder: ./outputs/reattn_long_icl_qwen1b_smoke/20270101_024740
+01/01 02:47:40 - OpenCompass - WARNING - SlurmRunner is not used, so the partition argument is ignored.
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 3849.61 examples/s]
+LongBench_trec test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 1984.37 examples/s]
+LongBench_triviaqa test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 2163.06 examples/s]
+LongBench_samsum test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 1941.53 examples/s]
+LongBench_lsht test 200
+01/01 02:47:50 - OpenCompass - INFO - Partitioned into 1 tasks.
+
+  0%|          | 0/1 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/home/user/reattention/opencompass/run.py", line 4, in <module>
+    main()
+  File "/home/user/reattention/opencompass/opencompass/cli/main.py", line 337, in main
+    runner(tasks)
+  File "/home/user/reattention/opencompass/opencompass/runners/base.py", line 39, in __call__
+    status_list = list(status)  # change into list format
+                  ^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/runners/local.py", line 166, in submit
+    assert len(gpus) >= num_gpus
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+
+=================== OpenCompass task logs (outputs/reattn_long_icl_qwen1b_smoke/20270101_024740/logs), appended by collect.sh ===================

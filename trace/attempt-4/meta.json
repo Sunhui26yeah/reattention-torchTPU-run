@@ -1,0 +1,16 @@
+{
+ "attempt": 4,
+ "type": "smoke",
+ "sha": "0d314ed3e85274e371a5405c76e2e2b6cc69d55a",
+ "branch": "attempt-4",
+ "pr": 15,
+ "start_utc": "2027-01-01T02:47:32Z",
+ "end_utc": "2027-01-01T02:47:51Z",
+ "exit_code": 1,
+ "wall_time_s": 19,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "AssertionError (opencompass/runners/local.py line 166: assert len(gpus) >= num_gpus)",
+ "fixes_issue": null,
+ "opened_issue": 17
+}
