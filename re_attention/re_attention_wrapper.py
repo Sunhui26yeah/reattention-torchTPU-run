@@ -22,6 +22,9 @@ import os
 
 PromptType = Union[PromptList, str]
 
+# TPU migration (E15): the model was moved with .cuda(); use CUDA when present, otherwise the TorchTPU device.
+_DEVICE = 'cuda' if torch.cuda.is_available() else 'tpu'
+
 from ..huggingface import HuggingFaceCausalLM, BaseModel
 from transformers.generation.utils import GenerationConfig
 
@@ -85,6 +88,10 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
         self.mode = mode
 
         self.re_attn_config = re_attn_config
+        from transformers.utils import is_flash_attn_2_available
+        if attn_implementation == 'flash_attention_2' and not is_flash_attn_2_available():
+            # TPU migration (E14): flash-attn is CUDA-only; use the flash-equivalent SDPA attention (Qwen2TPUAttention)
+            attn_implementation = 'sdpa'
         self.attn_implementation = attn_implementation
         self.model_type = model_type
 
@@ -157,7 +164,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             self._set_model_kwargs_torch_dtype(model_kwargs)
             self.model = LlamaForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
-                                                          attn_implementation=self.attn_implementation).cuda()
+                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
         elif model_type == 'llama+':
 
             from .cache_utils_v0921 import ReAttentionConfig
@@ -171,7 +178,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             self._set_model_kwargs_torch_dtype(model_kwargs)
             self.model = LlamaForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # name_dict,  # device,  # **model_kwargs,
                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
-                                                          attn_implementation=self.attn_implementation).cuda()
+                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
 
         elif model_type == 'internlm2':
             from .cache_utils_v0921 import ReAttentionConfig
@@ -186,7 +193,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             self._set_model_kwargs_torch_dtype(model_kwargs)            
             self.model = InternLM2ForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
                                                               config=self.config, trust_remote_code=True,  # local_files_only=True, 
-                                                              attn_implementation=self.attn_implementation).cuda()
+                                                              attn_implementation=self.attn_implementation).to(_DEVICE)
             
         elif model_type == 'qwen2':
             from .cache_utils_v0921 import ReAttentionConfig
@@ -201,7 +208,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             self._set_model_kwargs_torch_dtype(model_kwargs)
             self.model = Qwen2ForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
-                                                          attn_implementation=self.attn_implementation).cuda()
+                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
 
         elif model_type == 'mistral':
             from .cache_utils_v0921 import ReAttentionConfig
@@ -216,7 +223,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             self._set_model_kwargs_torch_dtype(model_kwargs)
             self.model = MistralForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
-                                                          attn_implementation=self.attn_implementation).cuda()
+                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
 
         else:
             self.re_attn_config = {

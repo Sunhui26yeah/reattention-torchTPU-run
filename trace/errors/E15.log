@@ -1,0 +1,54 @@
+##### occurrence at 2027-01-01T02:57:00Z on tpu: ~/reattention$ python probe1.py 0 1   (debug probe: builds the model from eval/eval_reattn_long_icl_qwen1b_smoke.py and generates for trec samples 0 and 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771889.544748    4488 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771890.725789    4488 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771890.727294    4488 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/utils/package_utils.py:48: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+self.config.rope_scaling None
+Qwen2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Traceback (most recent call last):
+  File "/home/user/reattention/probe1.py", line 8, in <module>
+    t0 = time.time(); model = build_model_from_cfg(cfg.models[0]); print('LOAD_S', round(time.time() - t0, 1), flush=True)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/utils/build.py", line 24, in build_model_from_cfg
+    return MODELS.build(model_cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/registry/registry.py", line 570, in build
+    return self.build_func(cfg, *args, **kwargs, registry=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+    obj = obj_cls(**args)  # type: ignore
+          ^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 102, in __init__
+    self._load_model(path=path,
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 208, in _load_model
+    attn_implementation=self.attn_implementation).cuda()
+                                                  ^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3654, in cuda
+    return super().cuda(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1098, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1098, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                                 ^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+

@@ -1,0 +1,9 @@
+##### occurrence at 2027-01-01T03:27:30Z on local: bin/r.sh tpu "pkill -f probe2.py; ...; python probe1.py 0 0 0 ..."
+[exit=255] ssh session killed: my command "pkill -f probe2.py" (and then "pgrep -f python probe ... kill") matched the ssh bash -c command line itself, so the remote shell killed its own session before running the rest (no other output).
+
+##### occurrence at 2027-01-01T03:38:49Z on local: bin/r.sh tpu "for p in $(pgrep -f python probe); do kill $p; done; ..."
+[exit=255] ssh session killed: my command "pkill -f probe2.py" (and then "pgrep -f python probe ... kill") matched the ssh bash -c command line itself, so the remote shell killed its own session before running the rest (no other output).
+
+##### occurrence at 2027-01-01T03:38:59Z on local: bin/r.sh tpu "for p in $(pgrep -f python probe); do kill $p; done; ..." (2nd occurrence, 03:32)
+[exit=255] ssh session killed: my command "pkill -f probe2.py" (and then "pgrep -f python probe ... kill") matched the ssh bash -c command line itself, so the remote shell killed its own session before running the rest (no other output).
+

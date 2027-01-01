@@ -1091,3 +1091,6 @@ ab0cb9e520ae5cfb899bf38b564249bb  /tmp/Longbench.zip
 SETUP_OK
 === end of tpu_setup_base_5
 === NOTE 2027-01-01T02:47Z [tpu] flash-attn==2.7.4.post1 (README pin) deliberately NOT installed on the TPU VM: CUDA-only package; the TPU migration replaces its use. Not attempted, so not an attempt.
+=== 2027-01-01T03:19:48Z [tpu] $ . ~/reattention/venv/bin/activate && pip install -q py-spy 2>&1 | tail -1; P=$(pgrep -f probe1.py | head -1); sudo $(which py-spy) dump --pid $P 2>&1 | head -45
+Error: Failed to find python version from target process
+=== exit=0 end=2027-01-01T03:19:49Z

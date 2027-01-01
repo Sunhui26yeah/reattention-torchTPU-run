@@ -16,7 +16,7 @@ from torch import nn
 from transformers.configuration_utils import PretrainedConfig
 from transformers.utils import logging
 
-from .einsum_topk_fuse20240907 import einsum_topk_func
+from .einsum_topk_fuse20240907 import einsum_topk_func, einsum_topk_torch_masked
 
 logger = logging.get_logger(__name__)
 
@@ -653,6 +653,103 @@ class DynamicCache(Cache):
             return torch.cat([key_global, key_select, key_local], dim=-2).contiguous(), \
                 torch.cat([value_global, value_select, value_local], dim=-2).contiguous(), \
                 position_ids_real[None, :], position_ids_for_pe
+
+    # ------------------------------------------------------------------------------------------------------------
+    # TPU migration: static-shape version of update() (used by Qwen2TPUAttention when flash-attn/CUDA is absent).
+    # TorchTPU compiles one program per tensor shape; the dynamic cache (torch.cat growth, data-dependent
+    # torch.unique sizes that differ per layer) made it recompile ~20 ops per layer per decode step. This path
+    # computes the same recall and attention inputs with bucketed shapes and validity masks:
+    #   - K/V live in a preallocated buffer (index_copy_), read through 512-bucketed slices / fixed-size gathers;
+    #   - top-k over the mid region uses the same scores, with keys beyond `mid` masked to -inf;
+    #   - unique / counts / recall_clip are done with sort + segment counts (fixed size, validity mask);
+    #   - span expansion + unique + sort of fetch ids likewise; invalid slots are masked in attention;
+    #   - RoPE positions are the index in the concatenated [global, recalled, local] key list (= cumsum of the
+    #     validity mask), exactly what the original gives with pe_original=False; queries take the last q_len.
+    # Returns keys, values (b, n_kv, S, d), key positions (S,), query positions (q_len,), key validity (S,).
+    # ------------------------------------------------------------------------------------------------------------
+    _TPU_BUCKET = 512
+    _TPU_CAP = 34816
+
+    def _tpu_t(self, v, device):
+        return torch.tensor(v, dtype=torch.long, device=device)
+
+    def _tpu_ar(self, n, device):
+        if not hasattr(self, '_tpu_ar_cache'):
+            self._tpu_ar_cache = {}
+        if n not in self._tpu_ar_cache:
+            self._tpu_ar_cache[n] = torch.arange(n, device=device)
+        return self._tpu_ar_cache[n]
+
+    def update_tpu(self, query_states, key_states, value_states, layer_idx):
+        b, n_kv, q, d = key_states.shape
+        dev = key_states.device
+        bucket = lambda x: ((x + self._TPU_BUCKET - 1) // self._TPU_BUCKET) * self._TPU_BUCKET
+        if layer_idx == 0:
+            self._seen_tokens += q
+        R = self._seen_tokens
+        if len(self.key_cache) <= layer_idx:
+            self.key_cache.append(key_states.new_zeros(b, n_kv, self._TPU_CAP, d))
+            self.value_cache.append(value_states.new_zeros(b, n_kv, self._TPU_CAP, d))
+        K, V = self.key_cache[layer_idx], self.value_cache[layer_idx]
+        assert R <= self._TPU_CAP - self._TPU_BUCKET
+        pos = self._tpu_ar(q, dev) + self._tpu_t(R - q, dev)
+        K.index_copy_(2, pos, key_states)
+        V.index_copy_(2, pos, value_states)
+        Rt = self._tpu_t(R, dev)
+        cfg = self.cache_config
+        if not self.check_recall(is_generate=(q == 1)):
+            Kb = bucket(R)
+            kpos = self._tpu_ar(Kb, dev)
+            qpos = Rt - q + self._tpu_ar(q, dev)
+            return K[..., :Kb, :], V[..., :Kb, :], kpos, qpos, kpos < Rt
+        assert cfg.mid_size > 0 and cfg.q_cache_len <= 1 and cfg.recall_type == 'qk', 'TPU path: only the configuration used here'
+        G, L, span = cfg.global_size, cfg.local_size, cfg.span_size
+        nq = query_states.shape[1]; grp = nq // n_kv
+        mod_len = (R - G - L) % 128
+        Lloc = L - (128 - mod_len)
+        mid = max(R - G - Lloc, 0)
+        Mb = bucket(mid)
+        midt = self._tpu_t(mid, dev)
+        kmid = K[..., G:G + Mb, :]
+        k_top = min(cfg.mid_size, mid)
+        if q != 1 and cfg.mid_size in [1, 4]:
+            idx = einsum_topk_torch_masked(query_states, kmid, k_top, mid)  # kernel semantics (block maxima)
+        else:
+            rq = query_states.reshape(b, n_kv, grp, q, d).reshape(grp * b, n_kv, q, d)
+            scores = torch.einsum("bnie,bnje->bnji", rq, kmid)
+            scores = scores.masked_fill((self._tpu_ar(Mb, dev) >= midt)[None, None, :, None], float('-inf'))
+            _, idx = torch.topk(scores, k_top, dim=-2)
+        # torch.unique(indices, return_counts=True) + recall_clip, fixed size
+        flat = idx.reshape(-1).long()
+        N = flat.numel()
+        srt, _ = torch.sort(flat)
+        first = torch.cat([torch.ones(1, dtype=torch.bool, device=dev), srt[1:] != srt[:-1]])
+        arN = self._tpu_ar(N, dev)
+        seg = torch.cummax(torch.where(first, arN, torch.zeros_like(arN)), 0).values
+        counts = torch.zeros(N, dtype=torch.long, device=dev).scatter_add_(0, seg, torch.ones_like(arN))
+        # torch.topk(counts) on CUDA keeps the lowest index among equal counts (checked on the L4, tiecheck.py);
+        # unique() is sorted ascending, so break ties by position (ascending value): key = count * 2^24 - position
+        rank = torch.where(first, counts * (1 << 24) - arN, torch.full_like(counts, -1))
+        C = N if cfg.recall_clip < 0 else min(N, cfg.recall_clip)
+        top_rank, top_i = torch.topk(rank, C)
+        cand, cvalid = srt[top_i], top_rank > 0
+        # recall_operation_for_full: span expansion, clamp, unique, sort (+ global_size)
+        offs = torch.arange(-span // 2, (span + 1) // 2, device=dev)
+        f = (cand[:, None] + offs[None, :]).reshape(-1)
+        f = torch.minimum(torch.clamp(f, min=0), self._tpu_t(R - 1 - G - Lloc, dev))
+        fvalid = cvalid[:, None].expand(-1, offs.numel()).reshape(-1)
+        SENT = self._TPU_CAP
+        f, _ = torch.sort(torch.where(fvalid, f, torch.full_like(f, SENT)))
+        fvalid = torch.cat([torch.ones(1, dtype=torch.bool, device=dev), f[1:] != f[:-1]]) & (f < SENT)
+        fidx = torch.where(fvalid, f + G, torch.zeros_like(f))
+        # local window: last Lloc tokens, read as a fixed-size window of L with the first L - Lloc masked
+        lidx = self._tpu_ar(L, dev) + self._tpu_t(R - L, dev)
+        lvalid = self._tpu_ar(L, dev) >= self._tpu_t(L - Lloc, dev)
+        keys = torch.cat([K[..., :G, :], K.index_select(2, fidx), K.index_select(2, lidx)], dim=-2)
+        values = torch.cat([V[..., :G, :], V.index_select(2, fidx), V.index_select(2, lidx)], dim=-2)
+        valid = torch.cat([torch.ones(G, dtype=torch.bool, device=dev), fvalid, lvalid])
+        kpos = torch.cumsum(valid.long(), 0) - 1
+        return keys, values, kpos, kpos[-q:], valid
 
     def update_score_w_pe(
         self,

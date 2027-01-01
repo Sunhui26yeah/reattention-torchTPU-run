@@ -1,0 +1,12 @@
+##### occurrence at 2027-01-01T03:04:30Z on gpu: python kcheck.py ~/reattention/einsum_topk_mig.py   (my check: PyTorch top-k vs original Triton kernel)
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Traceback (most recent call last):
+  File "/home/user/reattention/kcheck.py", line 5, in <module>
+    spec = importlib.util.spec_from_file_location('mig', sys.argv[1]); mig = importlib.util.module_from_spec(spec); spec.loader.exec_module(mig)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/user/reattention/einsum_topk_mig.py", line 4, in <module>
+    from .bitonic_merge_wrapper import bitonic_merge_wrapper
+ImportError: attempted relative import with no known parent package
+
