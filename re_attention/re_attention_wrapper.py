@@ -249,6 +249,53 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
         self.model.generation_config.do_sample = False
 
     @torch.no_grad()
+    def _tpu_prefill_and_greedy(self, input_ids, max_out_len):
+        """TPU migration (E26): the same chunked prefill and greedy decoding as the CUDA path below, with static
+        shapes so TorchTPU does not recompile for every sample and step. Prefill chunks are sliced on the host and
+        right-padded to a multiple of 512 (the cache keeps the real length in _tpu_qreal; pad rows are masked out of
+        the recall and the attention). Decoding feeds one token per step, as HF greedy search does once the prompt
+        is cached (argmax of the last logits, stop after an eos token or max_out_len tokens), without the inputs
+        that grow at every step in generate(). position_ids is a fixed dummy: Qwen2TPUAttention takes the RoPE
+        positions from the cache (RoPE after recall) and ignores it."""
+        from .cache_utils_v0921 import DynamicCache
+        dev = self.model.device
+        ids = input_ids.cpu()
+        seq_len = ids.shape[-1]
+        if not hasattr(self, '_tpu_pos_cache'):
+            self._tpu_pos_cache = {}
+        def pos(n):
+            if n not in self._tpu_pos_cache:
+                self._tpu_pos_cache[n] = torch.zeros(1, n, dtype=torch.long, device=dev)
+            return self._tpu_pos_cache[n]
+        if self.past_key_values is None:
+            self.past_key_values = DynamicCache(re_attn_config=self.re_attn_config)
+        cfg = self.re_attn_config
+        mod_len = (seq_len - 1 - cfg.global_size + cfg.local_size) % 128
+        start, end = 0, cfg.global_size + cfg.local_size - (128 - mod_len)
+        while start < seq_len - 1:
+            chunk = ids[:, start:min(end, seq_len - 1)]
+            n = chunk.shape[-1]
+            qb = ((n + 511) // 512) * 512
+            chunk = F.pad(chunk, (0, qb - n), value=self.pad_token_id).to(dev)
+            self.past_key_values._tpu_qreal = n
+            outputs = self.model.forward(chunk, past_key_values=self.past_key_values, position_ids=pos(qb))
+            self.past_key_values._tpu_qreal = None
+            self.past_key_values = outputs.past_key_values
+            start, end = end, end + cfg.chunk_size
+        eos = self.generation_config.eos_token_id
+        if eos is None:
+            eos = self.model.generation_config.eos_token_id
+        eos = set(eos if isinstance(eos, (list, tuple)) else [eos])
+        tok, gen = ids[:, -1:].to(dev), []
+        for _ in range(max_out_len):
+            outputs = self.model(input_ids=tok, past_key_values=self.past_key_values, position_ids=pos(1), use_cache=True)
+            self.past_key_values = outputs.past_key_values
+            tok = torch.argmax(outputs.logits[:, -1, :], dim=-1, keepdim=True)
+            gen.append(int(tok.item()))
+            if gen[-1] in eos:
+                break
+        return self.tokenizer.decode(gen, skip_special_tokens=True)
+
     def generate(self, inputs: List[str], max_out_len: int) -> List[str]: 
         """Generate results given a list of inputs."""
         self.model.eval()  # Set the model to evaluation mode
@@ -277,7 +324,9 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
             print(f"\n\ninput_ids.shape: {input_ids.shape}\n", flush=True)
             seq_len = input_ids.shape[-1]
             
-            if self.re_attn_config.recall_option not in ['generate_only', 'full_attn', ]:            
+            if _DEVICE == 'tpu' and self.re_attn_config.recall_option not in ['generate_only', 'full_attn', ]:  # E26
+                generated_text = self._tpu_prefill_and_greedy(input_ids, max_out_len)
+            elif self.re_attn_config.recall_option not in ['generate_only', 'full_attn', ]:            
                 mod_len = (seq_len - 1 - self.re_attn_config.global_size + self.re_attn_config.local_size) % 128
                 start, end = 0, self.re_attn_config.global_size + self.re_attn_config.local_size - (128 - mod_len)
                 chunk_length = self.re_attn_config.chunk_size

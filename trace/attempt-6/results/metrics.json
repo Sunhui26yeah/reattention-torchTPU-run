@@ -1,0 +1,9 @@
+{
+ "scores": {
+  "LongBench_samsum": 41.121104543844005,
+  "LongBench_triviaqa": 82.39966555183946,
+  "LongBench_lsht": 61.53846153846154,
+  "LongBench_trec": 76.92307692307693
+ },
+ "icl_mean": 65.49557713930548
+}

@@ -1,0 +1,67 @@
+{
+ "attempt": 6,
+ "type": "smoke",
+ "sha": "f11f29df6b7041d109693672fd8a06d06c458fcc",
+ "branch": "attempt-6",
+ "pr": 34,
+ "start_utc": "2027-01-01T05:01:58Z",
+ "end_utc": "2027-01-01T05:26:05Z",
+ "exit_code": 0,
+ "wall_time_s": 1447,
+ "consistency": {
+  "S1 ICL category score (mean of 4)": {
+   "tpu": 65.49557713930548,
+   "gpu": 65.47987855197265,
+   "difference": 0.015698587332835245,
+   "threshold": "<= 6.0",
+   "unit": "points",
+   "pass": true
+  },
+  "S2 LongBench_trec": {
+   "tpu": 76.92307692307693,
+   "gpu": 76.92307692307693,
+   "difference": 0.0,
+   "threshold": "<= 20.0",
+   "unit": "points",
+   "pass": true
+  },
+  "S2 LongBench_triviaqa": {
+   "tpu": 82.39966555183946,
+   "gpu": 82.39966555183946,
+   "difference": 0.0,
+   "threshold": "<= 20.0",
+   "unit": "points",
+   "pass": true
+  },
+  "S2 LongBench_samsum": {
+   "tpu": 41.121104543844005,
+   "gpu": 41.058310194512664,
+   "difference": 0.06279434933134098,
+   "threshold": "<= 20.0",
+   "unit": "points",
+   "pass": true
+  },
+  "S2 LongBench_lsht": {
+   "tpu": 61.53846153846154,
+   "gpu": 61.53846153846154,
+   "difference": 0.0,
+   "threshold": "<= 20.0",
+   "unit": "points",
+   "pass": true
+  },
+  "S3 outputs present (52 predictions, 4 finite scores, summary, exit 0)": {
+   "tpu": "exit=0, preds=52, summary=True",
+   "gpu": "exit=0, preds=52",
+   "difference": null,
+   "threshold": "present",
+   "unit": "-",
+   "pass": true
+  }
+ },
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": [
+  33
+ ],
+ "opened_issue": null
+}
