@@ -13,3 +13,8 @@ _MODEL = 'qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat'
 datasets = [d for d in datasets if d['abbr'] in _ICL]
 models = [m for m in models if m['abbr'] == _MODEL]
 work_dir = './outputs/reattn_long_icl_qwen1b/'
+
+# TPU migration (E11): OpenCompass LocalRunner only counts CUDA GPUs and asserts num_gpus <= that count.
+# On the TPU VM there are none; request 0 so the task is launched, the model code places the model on the TPU.
+for _m in models:
+    _m['run_cfg']['num_gpus'] = 0
