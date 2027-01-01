@@ -580,6 +580,28 @@ class Qwen2TPUAttention(Qwen2FlashAttention2):
         super().__init__(*args, **kwargs)
         self._flash_attn_uses_top_left_mask = False
 
+    def forward(self, hidden_states, attention_mask=None, position_ids=None, past_key_value=None,
+                output_attentions=False, use_cache=False):
+        """Static-shape TPU forward: same projections, ReAttention recall, RoPE-after-recall and causal attention as
+        Qwen2FlashAttention2.forward, using DynamicCache.update_tpu (bucketed keys + validity mask + explicit
+        RoPE positions)."""
+        bsz, q_len, _ = hidden_states.size()
+        query_states = self.q_proj(hidden_states).view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
+        key_states = self.k_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        value_states = self.v_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
+        assert attention_mask is None and not self.config.re_attn_config.score_record
+        key_states, value_states, kpos, qpos, kvalid = past_key_value.update_tpu(query_states, key_states, value_states, self.layer_idx)
+        cos_k, sin_k = self.rotary_emb(value_states, kpos[None, :])
+        cos_q, sin_q = self.rotary_emb(value_states, qpos[None, :])
+        query_states = (query_states * cos_q.unsqueeze(1)) + (rotate_half(query_states) * sin_q.unsqueeze(1))
+        key_states = (key_states * cos_k.unsqueeze(1)) + (rotate_half(key_states) * sin_k.unsqueeze(1))
+        key_states = repeat_kv(key_states, self.num_key_value_groups)
+        value_states = repeat_kv(value_states, self.num_key_value_groups)
+        mask = kvalid[None, :] & (kpos[None, :] <= qpos[:, None])  # validity + causal (bottom-right, as flash-attn)
+        attn_output = torch.nn.functional.scaled_dot_product_attention(query_states, key_states, value_states, attn_mask=mask)
+        attn_output = attn_output.transpose(1, 2).reshape(bsz, q_len, self.hidden_size).contiguous()
+        return self.o_proj(attn_output), None, past_key_value
+
     def _flash_attention_forward(self, query_states, key_states, value_states, attention_mask, query_length,
                                  dropout=0.0, softmax_scale=None, use_sliding_windows=False):
         assert attention_mask is None, "padding masks are not used (batch_size=1, batch_padding=False)"

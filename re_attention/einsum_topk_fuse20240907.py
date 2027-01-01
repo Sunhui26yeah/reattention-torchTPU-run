@@ -194,6 +194,25 @@ def einsum_topk_torch(q: torch.Tensor, k: torch.Tensor, topk: int, block_n: int 
     return idx.to(torch.int32)
 
 
+def einsum_topk_torch_masked(q: torch.Tensor, k: torch.Tensor, topk: int, n_valid: int, block_n: int = 128) -> torch.Tensor:
+    """TPU migration: einsum_topk_torch over the first `n_valid` keys of a bucketed (padded) key tensor `k`.
+    Blocks at or beyond n_valid are excluded (block max = -inf); n_valid is a multiple of block_n here."""
+    batch, num_heads, seqlen_q, d = q.shape
+    num_heads_k, seqlen_k = k.shape[1], k.shape[2]
+    kk = k[:, torch.arange(num_heads, device=k.device) // (num_heads // num_heads_k)]
+    qk = torch.matmul(q.float(), kk.float().transpose(-1, -2))
+    n_blk, n_valid_blk = seqlen_k // block_n, n_valid // block_n
+    blk_max, blk_arg = qk.view(batch, num_heads, seqlen_q, n_blk, block_n).max(dim=-1)
+    blk_ok = torch.arange(n_blk, device=k.device) < torch.tensor(n_valid_blk, device=k.device)
+    blk_max = blk_max.masked_fill(~blk_ok, float('-inf'))
+    kk_ = min(topk, n_valid_blk)
+    _, top_blk = torch.topk(blk_max, kk_, dim=-1)
+    idx = torch.gather(blk_arg, -1, top_blk) + top_blk * block_n
+    if kk_ < topk:
+        idx = torch.cat([idx, idx.new_zeros(batch, num_heads, seqlen_q, topk - kk_)], dim=-1)
+    return idx.to(torch.int32)
+
+
 def einsum_topk_func(q: torch.Tensor, k: torch.Tensor, topk: int) -> torch.Tensor:
     if not q.is_cuda:  # TPU migration (E20): Triton kernels need CUDA
         return einsum_topk_torch(q, k, topk)
