@@ -1,0 +1,11 @@
+##### occurrence at 2027-01-01T02:35:30Z on tpu: pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ echo '=== STEP opencompass 2027-01-01T02:34:42Z'
+=== STEP opencompass 2027-01-01T02:34:42Z
++ pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'pandas' when getting requirements to build wheel
++ echo SETUP_FAILED opencompass
+SETUP_FAILED opencompass
+

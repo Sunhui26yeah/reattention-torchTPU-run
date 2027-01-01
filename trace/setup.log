@@ -1,0 +1,114 @@
+=== 2027-01-01T02:25:44Z [gpu] $ hostname; python3 --version; nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv; df -h / | tail -1; ls ~; du -sh ~/* 2>/dev/null | sort -h | tail; ls ~/.cache/huggingface 2>/dev/null
+issta-g2
+Python 3.10.12
+name, memory.total [MiB], driver_version
+NVIDIA L4, 23034 MiB, 580.196.07
+/dev/root       146G  130G   17G  89% /
+biglittledecoder
+bitfit
+cola
+ddpo
+flora
+gpu_setup.sh
+gpu_setup2.sh
+gralora
+loro
+mlact
+req_common.txt
+runs
+sparseadapter
+stata
+venv_cola
+wandb_history.py
+3.4G	/home/user/flora
+4.1G	/home/user/bitfit
+5.6G	/home/user/venv_cola
+6.0G	/home/user/sparseadapter
+8.2G	/home/user/stata
+9.6G	/home/user/biglittledecoder
+10G	/home/user/ddpo
+11G	/home/user/loro
+15G	/home/user/gralora
+18G	/home/user/mlact
+datasets
+hub
+metrics
+modules
+token
+transformers
+xet
+=== exit=0 end=2027-01-01T02:25:57Z
+=== 2027-01-01T02:25:57Z [tpu] $ hostname; python3 --version; which python3.12 uv; df -h / | tail -1; ls ~; du -sh ~/* 2>/dev/null | sort -h | tail
+t1v-n-5a2514ba-w-0
+Python 3.10.12
+/usr/bin/python3.12
+/dev/root        97G   95G  2.5G  98% /
+biglittledecoder
+bitfit
+cola
+ddpo
+flora
+gralora
+loro
+mlact
+probe1.py
+req_common.txt
+runs
+snap
+sparseadapter
+stata
+tpu_setup.sh
+venv_cola_tpu
+wandb_history.py
+2.3G	/home/user/flora
+2.6G	/home/user/venv_cola_tpu
+2.9G	/home/user/stata
+3.0G	/home/user/bitfit
+7.3G	/home/user/ddpo
+8.0G	/home/user/loro
+8.1G	/home/user/biglittledecoder
+8.1G	/home/user/sparseadapter
+12G	/home/user/gralora
+15G	/home/user/mlact
+=== exit=0 end=2027-01-01T02:27:13Z
+=== 2027-01-01T02:28:00Z [tpu] $ C=~/.cache/huggingface/datasets; for p in ~/bitfit/hf/datasets $C/glue ~/flora/hf/datasets ~/biglittledecoder/hf/datasets $C/zwhe99___commonsense_170k $C/downloads $C/c4; do s=$(du -sh $p | cut -f1); rm -rf $p && echo "DELETED $(date -u +%FT%TZ) $s $p"; done; rm -f $C/*.lock; df -h / | tail -1
+DELETED 2027-01-01T02:28:01Z 8.0M /home/user/bitfit/hf/datasets
+DELETED 2027-01-01T02:28:01Z 23M /home/user/.cache/huggingface/datasets/glue
+DELETED 2027-01-01T02:28:01Z 71M /home/user/flora/hf/datasets
+DELETED 2027-01-01T02:28:01Z 104M /home/user/biglittledecoder/hf/datasets
+DELETED 2027-01-01T02:28:01Z 78M /home/user/.cache/huggingface/datasets/zwhe99___commonsense_170k
+DELETED 2027-01-01T02:28:01Z 30M /home/user/.cache/huggingface/datasets/downloads
+DELETED 2027-01-01T02:28:03Z 15G /home/user/.cache/huggingface/datasets/c4
+/dev/root        97G   80G   18G  83% /
+=== exit=0 end=2027-01-01T02:28:03Z
+=== 2027-01-01T02:35:57Z [gpu] $ . ~/reattention/venv/bin/activate && pip install --no-cache-dir datasets==3.2.0 2>&1 | tail -2 && python -c 'import datasets,huggingface_hub,fsspec;print(datasets.__version__,huggingface_hub.__version__,fsspec.__version__)' && pip freeze > ~/reattention/pip_freeze.txt
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+Successfully installed datasets-3.2.0 dill-0.3.8 fsspec-2024.9.0 multiprocess-0.70.16
+3.2.0 0.36.2 2024.9.0
+=== exit=0 end=2027-01-01T02:36:00Z
+=== 2027-01-01T02:37:35Z [gpu] $ . ~/reattention/venv/bin/activate && pip install --no-cache-dir 'setuptools<81' 2>&1 | tail -1 && python -c 'import pkg_resources; print("ok")' && pip freeze > ~/reattention/pip_freeze.txt
+Successfully installed setuptools-80.10.2
+<string>:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+ok
+=== exit=0 end=2027-01-01T02:37:38Z
+=== 2027-01-01T02:38:58Z [gpu] $ . ~/reattention/venv/bin/activate && cd ~/reattention && SETUPTOOLS_ENABLE_FEATURES=legacy-editable pip install --no-cache-dir --no-build-isolation -e ./opencompass --no-deps 2>&1 | tail -2 && python -c 'from mmengine.utils import get_installed_path as g; import os; p=g("opencompass"); print(p, os.path.isdir(p+"/configs/datasets/longbench"))' && pip freeze > ~/reattention/pip_freeze.txt
+      Successfully uninstalled opencompass-0.4.2
+Successfully installed opencompass-0.4.2
+/home/user/reattention/venv/lib/python3.10/site-packages/opencompass False
+/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/utils/package_utils.py:48: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+=== exit=0 end=2027-01-01T02:39:01Z
+=== 2027-01-01T02:39:11Z [gpu] $ . ~/reattention/venv/bin/activate && cd ~/reattention/opencompass && pip uninstall -y opencompass 2>&1 | tail -1 && python setup.py develop --no-deps > /tmp/dev.log 2>&1; echo develop_exit=$?; tail -3 /tmp/dev.log; cd ~ && python -W ignore -c 'from mmengine.utils import get_installed_path as g; import os, opencompass; p=g("opencompass"); print(p, os.path.isdir(p+"/configs/datasets/longbench"), opencompass.__file__); from opencompass.models import ReAttentionCausalLM; print("ok")' && pip freeze > ~/reattention/pip_freeze.txt
+  Successfully uninstalled opencompass-0.4.2
+develop_exit=0
+Successfully built opencompass
+Installing collected packages: opencompass
+Successfully installed opencompass-0.4.2
+/home/user/reattention/venv/lib/python3.10/site-packages/opencompass False /home/user/reattention/opencompass/opencompass/__init__.py
+ok
+=== exit=0 end=2027-01-01T02:39:26Z
+=== 2027-01-01T02:39:35Z [gpu] $ . ~/reattention/venv/bin/activate && pip uninstall -y opencompass 2>&1 | tail -1; SP=$(python -c 'import sysconfig;print(sysconfig.get_paths()["purelib"])'); ls $SP | grep -i opencompass; echo $HOME/reattention/opencompass > $SP/opencompass_src.pth; cd ~ && python -W ignore -c 'from mmengine.utils import get_installed_path as g; import os, opencompass; p=g("opencompass"); print(p, os.path.isdir(p+"/configs/datasets/longbench")); from opencompass.models import ReAttentionCausalLM; print("ok")' && pip freeze > ~/reattention/pip_freeze.txt
+  Successfully uninstalled opencompass-0.4.2
+/home/user/reattention/opencompass/opencompass True
+ok
+=== exit=0 end=2027-01-01T02:39:44Z

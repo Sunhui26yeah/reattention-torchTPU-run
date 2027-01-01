@@ -1,0 +1,22 @@
+##### occurrence at 2027-01-01T02:36:12Z on gpu: python run.py eval/eval_reattn_long_icl_qwen1b_smoke.py --dump-eval-details -r   (GPU smoke, original code)
+Traceback (most recent call last):
+  File "/home/user/reattention/opencompass/run.py", line 4, in <module>
+    main()
+  File "/home/user/reattention/opencompass/opencompass/cli/main.py", line 247, in main
+    cfg = get_config_from_arg(args)
+  File "/home/user/reattention/opencompass/opencompass/utils/run.py", line 97, in get_config_from_arg
+    config = Config.fromfile(args.config, format_python_code=False)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 494, in fromfile
+    raise e
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 492, in fromfile
+    cfg_dict, imported_names = Config._parse_lazy_import(filename)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1081, in _parse_lazy_import
+    _base_cfg_dict, _base_imported_names = Config._parse_lazy_import(  # noqa: E501
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1081, in _parse_lazy_import
+    _base_cfg_dict, _base_imported_names = Config._parse_lazy_import(  # noqa: E501
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1071, in _parse_lazy_import
+    root_path = get_installed_path(package)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/utils/package_utils.py", line 48, in get_installed_path
+    from pkg_resources import DistributionNotFound, get_distribution
+ModuleNotFoundError: No module named 'pkg_resources'
+

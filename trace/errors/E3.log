@@ -1,0 +1,14 @@
+##### occurrence at 2027-01-01T02:32:30Z on gpu: curl -sSfL -o /tmp/Longbench.zip http://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/Longbench.zip && unzip -q /tmp/Longbench.zip -d data
++ echo '=== STEP data 2027-01-01T02:31:46Z'
+=== STEP data 2027-01-01T02:31:46Z
++ cd /home/user/reattention/opencompass
++ mkdir -p data
++ '[' -d data/Longbench ']'
++ curl -sSfL -o /tmp/Longbench.zip http://opencompass.oss-cn-shanghai.aliyuncs.com/datasets/data/Longbench.zip
++ md5sum /tmp/Longbench.zip
+ab0cb9e520ae5cfb899bf38b564249bb  /tmp/Longbench.zip
++ unzip -q /tmp/Longbench.zip -d data
+gpu_setup.sh: line 29: unzip: command not found
++ echo SETUP_FAILED data
+SETUP_FAILED data
+

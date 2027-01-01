@@ -1,0 +1,22 @@
+##### occurrence at 2027-01-01T02:38:10Z on gpu: python run.py eval/eval_reattn_long_icl_qwen1b_smoke.py --dump-eval-details -r   (GPU smoke, original code)
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Traceback (most recent call last):
+  File "/home/user/reattention/opencompass/run.py", line 4, in <module>
+    main()
+  File "/home/user/reattention/opencompass/opencompass/cli/main.py", line 247, in main
+    cfg = get_config_from_arg(args)
+  File "/home/user/reattention/opencompass/opencompass/utils/run.py", line 97, in get_config_from_arg
+    config = Config.fromfile(args.config, format_python_code=False)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 494, in fromfile
+    raise e
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 492, in fromfile
+    cfg_dict, imported_names = Config._parse_lazy_import(filename)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1081, in _parse_lazy_import
+    _base_cfg_dict, _base_imported_names = Config._parse_lazy_import(  # noqa: E501
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1081, in _parse_lazy_import
+    _base_cfg_dict, _base_imported_names = Config._parse_lazy_import(  # noqa: E501
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/mmengine/config/config.py", line 1074, in _parse_lazy_import
+    raise ConfigParsingError(
+mmengine.config.utils.ConfigParsingError: /home/user/reattention/venv/lib/python3.10/site-packages/opencompass/configs/datasets/longbench/longbenchnarrativeqa/longbench_narrativeqa_gen.py not found! It means that incorrect module is defined in `with read_base(): = from opencompass.configs.datasets.longbench.longbenchnarrativeqa.longbench_narrativeqa_gen import ...`, please make sure the base config module is valid and is consistent with the prior import logic
+

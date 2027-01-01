@@ -1,0 +1,186 @@
+##### occurrence at 2027-01-01T02:40:30Z on gpu: python run.py eval/eval_reattn_long_icl_qwen1b_smoke.py --dump-eval-details -r   (GPU smoke, original code; error in the OpenICLInfer task log)
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+01/01 02:40:04 - OpenCompass - WARNING - No previous results to reuse!
+01/01 02:40:04 - OpenCompass - INFO - Reusing experiements from 20270101_024004
+01/01 02:40:04 - OpenCompass - INFO - Current exp folder: ./outputs/reattn_long_icl_qwen1b_smoke/20270101_024004
+01/01 02:40:04 - OpenCompass - WARNING - SlurmRunner is not used, so the partition argument is ignored.
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 3508.63 examples/s]
+LongBench_trec test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 1696.27 examples/s]
+LongBench_triviaqa test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 2069.71 examples/s]
+LongBench_samsum test 200
+
+Generating test split: 0 examples [00:00, ? examples/s]
+Generating test split: 200 examples [00:00, 1665.83 examples/s]
+LongBench_lsht test 200
+01/01 02:40:12 - OpenCompass - INFO - Partitioned into 1 tasks.
+
+  0%|          | 0/1 [00:00<?, ?it/s]
+                                     
+launch OpenICLInfer[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht] on GPU 0
+
+  0%|          | 0/1 [00:00<?, ?it/s]01/01 02:40:47 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/runners/local.py - _launch - 241 - task OpenICLInfer[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht] fail, see
+./outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/infer/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec.out
+
+100%|██████████| 1/1 [00:35<00:00, 35.29s/it]
+100%|██████████| 1/1 [00:35<00:00, 35.29s/it]
+01/01 02:40:47 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/runners/base.py - summarize - 64 - OpenICLInfer[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht] failed with code 1
+01/01 02:40:47 - OpenCompass - INFO - Partitioned into 4 tasks.
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+                                     
+launch OpenICLEval[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec] on CPU 
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+                                     
+launch OpenICLEval[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa] on CPU 
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+                                     
+launch OpenICLEval[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum] on CPU 
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+                                     
+launch OpenICLEval[qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht] on CPU 
+
+  0%|          | 0/4 [00:00<?, ?it/s]
+ 25%|██▌       | 1/4 [00:12<00:36, 12.11s/it]
+ 50%|█████     | 2/4 [00:12<00:10,  5.17s/it]
+ 75%|███████▌  | 3/4 [00:13<00:03,  3.21s/it]
+100%|██████████| 4/4 [00:13<00:00,  2.09s/it]
+100%|██████████| 4/4 [00:13<00:00,  3.42s/it]
+dataset             version    metric    mode    qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat
+------------------  ---------  --------  ------  -------------------------------------------------------
+LongBench_trec      -          -         -       -
+LongBench_triviaqa  -          -         -       -
+LongBench_samsum    -          -         -       -
+LongBench_lsht      -          -         -       -
+01/01 02:41:01 - OpenCompass - INFO - write summary to /home/user/reattention/opencompass/outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/summary/summary_20270101_024004.txt
+01/01 02:41:01 - OpenCompass - INFO - write csv to /home/user/reattention/opencompass/outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/summary/summary_20270101_024004.csv
+
+
+The markdown format results is as below:
+
+| dataset | version | metric | mode | qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat |
+|----- | ----- | ----- | ----- | -----|
+| LongBench_trec | - | - | - | - |
+| LongBench_triviaqa | - | - | - | - |
+| LongBench_samsum | - | - | - | - |
+| LongBench_lsht | - | - | - | - |
+
+01/01 02:41:01 - OpenCompass - INFO - write markdown summary to /home/user/reattention/opencompass/outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/summary/summary_20270101_024004.md
+
+=================== OpenCompass task logs (outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs), appended by collect.sh ===================
+----- outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/eval/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht.out
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+LongBench_lsht test 200
+01/01 02:40:59 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/tasks/openicl_eval.py - _score - 298 - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]: No predictions found.
+01/01 02:40:59 - OpenCompass - INFO - time elapsed: 8.23s
+----- outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/eval/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum.out
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+LongBench_samsum test 200
+01/01 02:41:00 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/tasks/openicl_eval.py - _score - 298 - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum]: No predictions found.
+01/01 02:41:00 - OpenCompass - INFO - time elapsed: 5.14s
+----- outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/eval/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec.out
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+LongBench_trec test 200
+01/01 02:40:58 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/tasks/openicl_eval.py - _score - 298 - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec]: No predictions found.
+01/01 02:40:58 - OpenCompass - INFO - time elapsed: 4.40s
+----- outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/eval/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa.out
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+LongBench_triviaqa test 200
+01/01 02:41:00 - OpenCompass - ERROR - /home/user/reattention/opencompass/opencompass/tasks/openicl_eval.py - _score - 298 - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa]: No predictions found.
+01/01 02:41:00 - OpenCompass - INFO - time elapsed: 5.77s
+----- outputs/reattn_long_icl_qwen1b_smoke/20270101_024004/logs/infer/qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec.out
+01/01 02:40:16 - OpenCompass - INFO - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+self.config.rope_scaling None
+You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.
+Qwen2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+LongBench_trec test 200
+01/01 02:40:38 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec]
+[2027-01-01 02:40:38,356] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 02:40:38,356] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 5003])
+
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+cleared cache.
+cleared cache.
+
+  8%|▊         | 1/13 [00:04<00:48,  4.05s/it]
+
+input_ids.shape: torch.Size([1, 10287])
+
+
+  8%|▊         | 1/13 [00:08<01:36,  8.06s/it]
+Traceback (most recent call last):
+  File "/home/user/reattention/opencompass/opencompass/tasks/openicl_infer.py", line 161, in <module>
+    inferencer.run()
+  File "/home/user/reattention/opencompass/opencompass/tasks/openicl_infer.py", line 89, in run
+    self._inference()
+  File "/home/user/reattention/opencompass/opencompass/tasks/openicl_infer.py", line 134, in _inference
+    inferencer.inference(retriever,
+  File "/home/user/reattention/opencompass/opencompass/openicl/icl_inferencer/icl_gen_inferencer.py", line 153, in inference
+    results = self.model.generate_from_template(
+  File "/home/user/reattention/opencompass/opencompass/models/base.py", line 201, in generate_from_template
+    return self.generate(inputs, max_out_len=max_out_len, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 281, in generate
+    outputs = self.model.forward(input_chunk, past_key_values=self.past_key_values)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 1028, in forward
+    outputs = self.model(
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 911, in forward
+    layer_outputs = decoder_layer(
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 623, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 362, in forward
+    key_states, value_states, position_ids_real, position_ids_for_pe = past_key_value.update(query_states, key_states, value_states, self.layer_idx)
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/cache_utils_v0921.py", line 619, in update
+    indices = einsum_topk_func(recall_q, recall_k[..., global_size:-local_size, :],
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/einsum_topk_fuse20240907.py", line 217, in einsum_topk_func
+    _einsum_topk_4_kernel[grid](
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/triton/runtime/jit.py", line 330, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/triton/runtime/autotuner.py", line 385, in run
+    return self.fn.run(*args, **kwargs)
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/triton/runtime/jit.py", line 653, in run
+    kernel.run(grid_0, grid_1, grid_2, stream, kernel.function, kernel.packed_metadata, launch_metadata,
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/triton/compiler/compiler.py", line 395, in __getattribute__
+    self._init_handles()
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/triton/compiler/compiler.py", line 388, in _init_handles
+    raise OutOfResources(self.metadata.shared, max_shared, "shared memory")
+triton.runtime.errors.OutOfResources: out of resource: shared memory, Required: 102400, Hardware limit: 101376. Reducing block sizes or `num_stages` may help.
+

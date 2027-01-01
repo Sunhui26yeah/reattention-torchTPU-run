@@ -1,0 +1,11 @@
+##### occurrence at 2027-01-01T02:31:49Z on tpu: pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch==$TV --extra-index-url https://download.pytorch.org/whl/cpu
++ echo '=== STEP opencompass 2027-01-01T02:31:49Z'
+=== STEP opencompass 2027-01-01T02:31:49Z
++ pip install --no-cache-dir -e ./opencompass transformers==4.51.0 triton==3.2.0 torch== --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+ERROR: Invalid requirement: 'torch==': Expected semicolon (after name with no version specifier) or end
+    torch==
+         ^
++ echo SETUP_FAILED opencompass
+SETUP_FAILED opencompass
+

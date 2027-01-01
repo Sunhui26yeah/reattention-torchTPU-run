@@ -1,0 +1,18 @@
+##### occurrence at 2027-01-01T02:35:12Z on gpu: python run.py eval/eval_reattn_long_icl_qwen1b_smoke.py --dump-eval-details -r   (GPU smoke, original code)
+Traceback (most recent call last):
+  File "/home/user/reattention/opencompass/run.py", line 1, in <module>
+    from opencompass.cli.main import main
+  File "/home/user/reattention/opencompass/opencompass/cli/main.py", line 17, in <module>
+    from opencompass.utils.run import (fill_eval_cfg, fill_infer_cfg,
+  File "/home/user/reattention/opencompass/opencompass/utils/run.py", line 9, in <module>
+    from opencompass.datasets.custom import make_custom_dataset_config
+  File "/home/user/reattention/opencompass/opencompass/datasets/__init__.py", line 1, in <module>
+    from .advglue import *  # noqa: F401, F403
+  File "/home/user/reattention/opencompass/opencompass/datasets/advglue.py", line 4, in <module>
+    from datasets import Dataset, concatenate_datasets
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/datasets/__init__.py", line 17, in <module>
+    from .arrow_dataset import Column, Dataset
+  File "/home/user/reattention/venv/lib/python3.10/site-packages/datasets/arrow_dataset.py", line 74, in <module>
+    from huggingface_hub.errors import BucketNotFoundError
+ImportError: cannot import name 'BucketNotFoundError' from 'huggingface_hub.errors' (/home/user/reattention/venv/lib/python3.10/site-packages/huggingface_hub/errors.py)
+
