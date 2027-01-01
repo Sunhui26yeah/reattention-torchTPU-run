@@ -1,0 +1,92 @@
++ mkdir -p /home/user/reattention
++ cd /home/user/reattention
++ case "$1" in
++ step clone
+++ date -u +%FT%TZ
++ echo '=== STEP clone 2027-01-01T02:38:16Z'
+=== STEP clone 2027-01-01T02:38:16Z
++ '[' -d ReAttention ']'
++ cd ReAttention
++ git fetch -q
++ git checkout -q -f origin/main
++ git rev-parse HEAD
+2d2e4bef3f67d9857fb572b9271ab74f56ec9bdb
++ '[' -d opencompass ']'
++ cd opencompass
++ git rev-parse HEAD
+dc8deb6af0d452c3134ce72693b460c1e1774ed6
++ step venv
+++ date -u +%FT%TZ
++ echo '=== STEP venv 2027-01-01T02:38:16Z'
+=== STEP venv 2027-01-01T02:38:16Z
++ rm -rf venv
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/reattention/venv
+++ VIRTUAL_ENV=/home/user/reattention/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/reattention/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ python --version
+Python 3.12.16
++ pip install --no-cache-dir -q -U pip setuptools wheel
++ step torch_tpu
+++ date -u +%FT%TZ
++ echo '=== STEP torch_tpu 2027-01-01T02:38:22Z'
+=== STEP torch_tpu 2027-01-01T02:38:22Z
++ pip install --no-cache-dir torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+Installing collected packages: mpmath, typing-extensions, tensorboard-data-server, sympy, pyzmq, psutil, protobuf, pillow, numpy, networkx, markupsafe, markdown, libtpu, immutabledict, fsspec, frozendict, filelock, absl-py, werkzeug, portpicker, jinja2, grpcio, torch, tensorboard, torch_tpu
+
+Successfully installed absl-py-2.5.1 filelock-4.7.0 frozendict-2.5.1 fsspec-2026.9.0 grpcio-1.86.1 immutabledict-4.3.1 jinja2-3.1.6 libtpu-0.0.55 markdown-3.11.5 markupsafe-3.0.4 mpmath-1.3.0 networkx-3.7 numpy-2.6.0 pillow-13.0.0 portpicker-1.6.0 protobuf-7.37.1 psutil-7.2.2 pyzmq-27.3.0 sympy-1.14.0 tensorboard-2.22.0 tensorboard-data-server-0.7.2 torch-2.15.0+cpu torch_tpu-0.3.0 typing-extensions-4.16.0 werkzeug-3.1.9
+++ python -c 'import torch;print(torch.__version__.split('\''+'\'')[0])'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771140.226000    3426 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771141.530778    3426 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771141.532346    3426 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
++ TV=2.15.0
++ echo 'torch 2.15.0'
+torch 2.15.0
++ step opencompass
+++ date -u +%FT%TZ
++ echo '=== STEP opencompass 2027-01-01T02:39:02Z'
+=== STEP opencompass 2027-01-01T02:39:02Z
++ sed -e 's/^pandas<2.0.0$/pandas/' opencompass/requirements/runtime.txt
++ diff opencompass/requirements/runtime.txt req_tpu.txt
+24c24
+< pandas<2.0.0
+---
+> pandas
++ pip install --no-cache-dir -e ./opencompass --no-deps
++ tail -1
+Successfully installed opencompass-0.4.2
++ pip install --no-cache-dir -r req_tpu.txt transformers==4.51.0 triton==3.2.0 torch==2.15.0 datasets==3.2.0 'setuptools<81' --extra-index-url https://download.pytorch.org/whl/cpu
++ tail -3
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+ERROR: Failed to build 'pyext' when getting requirements to build wheel
++ echo SETUP_FAILED opencompass_req
+SETUP_FAILED opencompass_req
++ exit 1

@@ -1,0 +1,18 @@
+{
+ "attempt": 2,
+ "type": "setup",
+ "sha": "2d2e4be (main; not used, setup only)",
+ "branch": null,
+ "pr": null,
+ "start_utc": "2027-01-01T02:38:16Z",
+ "end_utc": "2027-01-01T02:39:40Z",
+ "exit_code": 1,
+ "wall_time_s": 84,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ERROR: Failed to build 'pyext' when getting requirements to build wheel",
+ "fixes_issue": [
+  8
+ ],
+ "opened_issue": 12
+}
