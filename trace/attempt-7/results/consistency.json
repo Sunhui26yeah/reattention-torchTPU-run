@@ -1,0 +1,63 @@
+{
+ "checks": {
+  "F1 ICL category score (mean of 4)": {
+   "tpu": 57.572672211938006,
+   "gpu": 57.77804830159681,
+   "difference": -0.20537608965880594,
+   "threshold": "<= 0.5",
+   "unit": "points",
+   "pass": true
+  },
+  "F2 LongBench_trec": {
+   "tpu": 71.5,
+   "gpu": 71.5,
+   "difference": 0.0,
+   "threshold": "<= 2.0",
+   "unit": "points",
+   "pass": true
+  },
+  "F2 LongBench_triviaqa": {
+   "tpu": 78.64816611687321,
+   "gpu": 78.88297131167839,
+   "difference": -0.23480519480517614,
+   "threshold": "<= 2.0",
+   "unit": "points",
+   "pass": true
+  },
+  "F2 LongBench_samsum": {
+   "tpu": 42.64252273087881,
+   "gpu": 42.72922189470886,
+   "difference": -0.08669916383004761,
+   "threshold": "<= 2.0",
+   "unit": "points",
+   "pass": true
+  },
+  "F2 LongBench_lsht": {
+   "tpu": 37.5,
+   "gpu": 38.0,
+   "difference": -0.5,
+   "threshold": "<= 2.0",
+   "unit": "points",
+   "pass": true
+  },
+  "F3 outputs present (800 predictions, 4 finite scores, summary, exit 0)": {
+   "tpu": "exit=0, preds=800, summary=True",
+   "gpu": "exit=0, preds=800",
+   "difference": null,
+   "threshold": "present",
+   "unit": "-",
+   "pass": true
+  }
+ },
+ "informational": {
+  "identical_predictions": 652,
+  "compared_predictions": 800,
+  "identical_fraction": 0.815,
+  "per_dataset_identical": {
+   "LongBench_trec": 183,
+   "LongBench_triviaqa": 175,
+   "LongBench_samsum": 145,
+   "LongBench_lsht": 149
+  }
+ }
+}

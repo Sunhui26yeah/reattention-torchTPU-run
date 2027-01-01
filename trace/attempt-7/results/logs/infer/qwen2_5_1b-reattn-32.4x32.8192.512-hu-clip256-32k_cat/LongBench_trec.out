@@ -1,0 +1,4060 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798781716.113661    2818 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798781717.246580    2818 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798781717.248095    2818 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+01/01 05:35:17 - OpenCompass - INFO - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]
+/home/huisun/reattention/venv/lib/python3.12/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+self.config.rope_scaling None
+Qwen2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+I0000 00:00:1798781786.863609    2818 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798781789.984929    2818 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+LongBench_trec test 200
+01/01 05:36:36 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec]
+[2027-01-01 05:36:36,095] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 05:36:36,095] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+  0%|          | 0/200 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 5003])
+
+I0000 00:00:1798781796.508632    3034 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798781796.508654    3034 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+/home/huisun/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py:601: UserWarning: //TorchTpu/Performance// TorchTPU only supports FLASH_ATTENTION SDPBackend for scaled_dot_product_attention when these conditions are met:
+- inputs have static shapes
+- dropout_p is in [0.0, 1.0) (current: 0)
+- inputs are float32 or bfloat16 (current: Half)
+- inputs have the same rank (query: 4, key: 4, value: 4)
+- query rank is at least 4 (current: 4)
+- batch size is at least 1
+- Head dimension (dim - 1) is less than 128 or divisible by 128
+(query shape: [1, 12, 5120, 128])
+- attn_mask does not require gradient (current: 0) (Triggered internally at csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc:264.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(query_states, key_states, value_states, attn_mask=mask)
+cleared cache.
+  0%|          | 1/200 [00:18<1:00:47, 18.33s/it]
+
+input_ids.shape: torch.Size([1, 10287])
+
+cleared cache.
+  1%|          | 2/200 [01:09<2:04:12, 37.64s/it]
+
+input_ids.shape: torch.Size([1, 5530])
+
+cleared cache.
+  2%|▏         | 3/200 [01:24<1:30:19, 27.51s/it]
+
+input_ids.shape: torch.Size([1, 8045])
+
+cleared cache.
+  2%|▏         | 4/200 [01:48<1:24:12, 25.78s/it]
+
+input_ids.shape: torch.Size([1, 7172])
+
+cleared cache.
+  2%|▎         | 5/200 [02:10<1:19:36, 24.49s/it]
+
+input_ids.shape: torch.Size([1, 11183])
+
+cleared cache.
+  3%|▎         | 6/200 [02:47<1:32:39, 28.65s/it]
+
+input_ids.shape: torch.Size([1, 2790])
+
+cleared cache.
+  4%|▎         | 7/200 [02:58<1:14:10, 23.06s/it]
+
+input_ids.shape: torch.Size([1, 5952])
+
+cleared cache.
+  4%|▍         | 8/200 [03:15<1:07:11, 21.00s/it]
+
+input_ids.shape: torch.Size([1, 6370])
+
+cleared cache.
+  4%|▍         | 9/200 [03:33<1:04:24, 20.23s/it]
+
+input_ids.shape: torch.Size([1, 3496])
+
+cleared cache.
+  5%|▌         | 10/200 [03:45<55:57, 17.67s/it] 
+
+input_ids.shape: torch.Size([1, 7214])
+
+cleared cache.
+  6%|▌         | 11/200 [04:06<58:23, 18.54s/it]
+
+input_ids.shape: torch.Size([1, 7138])
+
+cleared cache.
+  6%|▌         | 12/200 [04:26<59:47, 19.08s/it]
+
+input_ids.shape: torch.Size([1, 6692])
+
+cleared cache.
+  6%|▋         | 13/200 [04:44<58:49, 18.88s/it]
+
+input_ids.shape: torch.Size([1, 10414])
+
+cleared cache.
+  7%|▋         | 14/200 [05:16<1:10:22, 22.70s/it]
+
+input_ids.shape: torch.Size([1, 7208])
+
+cleared cache.
+  8%|▊         | 15/200 [05:36<1:07:27, 21.88s/it]
+
+input_ids.shape: torch.Size([1, 5853])
+
+cleared cache.
+  8%|▊         | 16/200 [05:51<1:00:35, 19.76s/it]
+
+input_ids.shape: torch.Size([1, 6154])
+
+cleared cache.
+  8%|▊         | 17/200 [06:07<57:19, 18.79s/it]  
+
+input_ids.shape: torch.Size([1, 7311])
+
+cleared cache.
+  9%|▉         | 18/200 [06:28<58:23, 19.25s/it]
+
+input_ids.shape: torch.Size([1, 2058])
+
+cleared cache.
+ 10%|▉         | 19/200 [06:39<50:57, 16.89s/it]
+
+input_ids.shape: torch.Size([1, 3061])
+
+cleared cache.
+ 10%|█         | 20/200 [06:49<44:21, 14.79s/it]
+
+input_ids.shape: torch.Size([1, 11060])
+
+cleared cache.
+ 10%|█         | 21/200 [07:21<59:19, 19.89s/it]
+
+input_ids.shape: torch.Size([1, 3682])
+
+cleared cache.
+ 11%|█         | 22/200 [07:33<52:40, 17.76s/it]
+
+input_ids.shape: torch.Size([1, 4856])
+
+cleared cache.
+ 12%|█▏        | 23/200 [07:46<47:24, 16.07s/it]
+
+input_ids.shape: torch.Size([1, 5023])
+
+cleared cache.
+ 12%|█▏        | 24/200 [07:58<43:53, 14.97s/it]
+
+input_ids.shape: torch.Size([1, 2483])
+
+cleared cache.
+ 12%|█▎        | 25/200 [08:07<38:30, 13.20s/it]
+
+input_ids.shape: torch.Size([1, 8861])
+
+cleared cache.
+ 13%|█▎        | 26/200 [08:26<43:41, 15.07s/it]
+
+input_ids.shape: torch.Size([1, 10024])
+
+cleared cache.
+ 14%|█▎        | 27/200 [08:59<58:21, 20.24s/it]
+
+input_ids.shape: torch.Size([1, 6337])
+
+cleared cache.
+ 14%|█▍        | 28/200 [09:15<54:49, 19.12s/it]
+
+input_ids.shape: torch.Size([1, 5334])
+
+cleared cache.
+ 14%|█▍        | 29/200 [09:29<49:52, 17.50s/it]
+
+input_ids.shape: torch.Size([1, 8064])
+
+cleared cache.
+ 15%|█▌        | 30/200 [09:52<54:00, 19.06s/it]
+
+input_ids.shape: torch.Size([1, 3372])
+
+cleared cache.
+ 16%|█▌        | 31/200 [10:01<45:43, 16.24s/it]
+
+input_ids.shape: torch.Size([1, 8600])
+
+cleared cache.
+ 16%|█▌        | 32/200 [10:19<46:38, 16.66s/it]
+
+input_ids.shape: torch.Size([1, 3030])
+
+cleared cache.
+ 16%|█▋        | 33/200 [10:28<40:21, 14.50s/it]
+
+input_ids.shape: torch.Size([1, 9643])
+
+cleared cache.
+ 17%|█▋        | 34/200 [11:01<55:05, 19.91s/it]
+
+input_ids.shape: torch.Size([1, 2477])
+
+cleared cache.
+ 18%|█▊        | 35/200 [11:10<45:48, 16.66s/it]
+
+input_ids.shape: torch.Size([1, 4976])
+
+cleared cache.
+ 18%|█▊        | 36/200 [11:22<41:57, 15.35s/it]
+
+input_ids.shape: torch.Size([1, 2603])
+
+cleared cache.
+ 18%|█▊        | 37/200 [11:32<36:54, 13.59s/it]
+
+input_ids.shape: torch.Size([1, 6376])
+
+cleared cache.
+ 19%|█▉        | 38/200 [11:48<38:55, 14.42s/it]
+
+input_ids.shape: torch.Size([1, 4295])
+
+cleared cache.
+ 20%|█▉        | 39/200 [12:01<37:44, 14.07s/it]
+
+input_ids.shape: torch.Size([1, 7386])
+
+cleared cache.
+ 20%|██        | 40/200 [12:22<42:35, 15.97s/it]
+
+input_ids.shape: torch.Size([1, 10161])
+
+cleared cache.
+ 20%|██        | 41/200 [12:53<54:35, 20.60s/it]
+
+input_ids.shape: torch.Size([1, 10399])
+
+cleared cache.
+ 21%|██        | 42/200 [13:11<52:17, 19.86s/it]
+
+input_ids.shape: torch.Size([1, 8932])
+
+cleared cache.
+ 22%|██▏       | 43/200 [13:42<1:00:30, 23.13s/it]
+
+input_ids.shape: torch.Size([1, 3717])
+
+cleared cache.
+ 22%|██▏       | 44/200 [13:53<50:22, 19.38s/it]  
+
+input_ids.shape: torch.Size([1, 8074])
+
+cleared cache.
+ 22%|██▎       | 45/200 [14:16<52:53, 20.47s/it]
+
+input_ids.shape: torch.Size([1, 4129])
+
+cleared cache.
+ 23%|██▎       | 46/200 [14:27<45:35, 17.76s/it]
+
+input_ids.shape: torch.Size([1, 9239])
+
+cleared cache.
+ 24%|██▎       | 47/200 [14:45<45:12, 17.73s/it]
+
+input_ids.shape: torch.Size([1, 9112])
+
+cleared cache.
+ 24%|██▍       | 48/200 [15:02<44:30, 17.57s/it]
+
+input_ids.shape: torch.Size([1, 4172])
+
+cleared cache.
+ 24%|██▍       | 49/200 [15:13<39:30, 15.70s/it]
+
+input_ids.shape: torch.Size([1, 2726])
+
+cleared cache.
+ 25%|██▌       | 50/200 [15:23<34:43, 13.89s/it]
+
+input_ids.shape: torch.Size([1, 4356])
+
+cleared cache.
+ 26%|██▌       | 51/200 [15:34<32:26, 13.06s/it]
+
+input_ids.shape: torch.Size([1, 8590])
+
+cleared cache.
+ 26%|██▌       | 52/200 [15:51<34:49, 14.12s/it]
+
+input_ids.shape: torch.Size([1, 6150])
+
+cleared cache.
+ 26%|██▋       | 53/200 [16:07<36:16, 14.80s/it]
+
+input_ids.shape: torch.Size([1, 9219])
+
+cleared cache.
+ 27%|██▋       | 54/200 [16:25<37:57, 15.60s/it]
+
+input_ids.shape: torch.Size([1, 5659])
+
+cleared cache.
+ 28%|██▊       | 55/200 [16:40<37:24, 15.48s/it]
+
+input_ids.shape: torch.Size([1, 1955])
+
+cleared cache.
+ 28%|██▊       | 56/200 [16:51<33:59, 14.17s/it]
+
+input_ids.shape: torch.Size([1, 6527])
+
+cleared cache.
+ 28%|██▊       | 57/200 [17:08<35:32, 14.91s/it]
+
+input_ids.shape: torch.Size([1, 3738])
+
+cleared cache.
+ 29%|██▉       | 58/200 [17:18<32:22, 13.68s/it]
+
+input_ids.shape: torch.Size([1, 1893])
+
+cleared cache.
+ 30%|██▉       | 59/200 [17:27<28:53, 12.30s/it]
+
+input_ids.shape: torch.Size([1, 9949])
+
+cleared cache.
+ 30%|███       | 60/200 [17:59<42:01, 18.01s/it]
+
+input_ids.shape: torch.Size([1, 2863])
+
+cleared cache.
+ 30%|███       | 61/200 [18:08<35:54, 15.50s/it]
+
+input_ids.shape: torch.Size([1, 2772])
+
+cleared cache.
+ 31%|███       | 62/200 [18:18<31:33, 13.72s/it]
+
+input_ids.shape: torch.Size([1, 11056])
+
+cleared cache.
+ 32%|███▏      | 63/200 [18:51<44:13, 19.37s/it]
+
+input_ids.shape: torch.Size([1, 2703])
+
+cleared cache.
+ 32%|███▏      | 64/200 [19:00<37:20, 16.48s/it]
+
+input_ids.shape: torch.Size([1, 10998])
+
+cleared cache.
+ 32%|███▎      | 65/200 [19:33<47:43, 21.21s/it]
+
+input_ids.shape: torch.Size([1, 2027])
+
+cleared cache.
+ 33%|███▎      | 66/200 [19:42<39:21, 17.62s/it]
+
+input_ids.shape: torch.Size([1, 4950])
+
+cleared cache.
+ 34%|███▎      | 67/200 [19:54<35:23, 15.96s/it]
+
+input_ids.shape: torch.Size([1, 8167])
+
+cleared cache.
+ 34%|███▍      | 68/200 [20:17<39:49, 18.10s/it]
+
+input_ids.shape: torch.Size([1, 4139])
+
+cleared cache.
+ 34%|███▍      | 69/200 [20:28<35:10, 16.11s/it]
+
+input_ids.shape: torch.Size([1, 5618])
+
+cleared cache.
+ 35%|███▌      | 70/200 [20:42<33:28, 15.45s/it]
+
+input_ids.shape: torch.Size([1, 9232])
+
+cleared cache.
+ 36%|███▌      | 71/200 [21:00<34:20, 15.97s/it]
+
+input_ids.shape: torch.Size([1, 10653])
+
+cleared cache.
+ 36%|███▌      | 72/200 [21:18<35:37, 16.70s/it]
+
+input_ids.shape: torch.Size([1, 6381])
+
+cleared cache.
+ 36%|███▋      | 73/200 [21:34<35:08, 16.60s/it]
+
+input_ids.shape: torch.Size([1, 10205])
+
+cleared cache.
+ 37%|███▋      | 74/200 [22:06<44:12, 21.05s/it]
+
+input_ids.shape: torch.Size([1, 3088])
+
+cleared cache.
+ 38%|███▊      | 75/200 [22:16<37:02, 17.78s/it]
+
+input_ids.shape: torch.Size([1, 3844])
+
+cleared cache.
+ 38%|███▊      | 76/200 [22:27<32:31, 15.74s/it]
+
+input_ids.shape: torch.Size([1, 10857])
+
+cleared cache.
+ 38%|███▊      | 77/200 [22:59<42:02, 20.51s/it]
+
+input_ids.shape: torch.Size([1, 11379])
+
+cleared cache.
+ 39%|███▉      | 78/200 [23:35<51:36, 25.38s/it]
+
+input_ids.shape: torch.Size([1, 4407])
+
+cleared cache.
+ 40%|███▉      | 79/200 [23:47<42:47, 21.21s/it]
+
+input_ids.shape: torch.Size([1, 7156])
+
+cleared cache.
+ 40%|████      | 80/200 [24:05<40:32, 20.27s/it]
+
+input_ids.shape: torch.Size([1, 10661])
+
+cleared cache.
+ 40%|████      | 81/200 [24:37<47:06, 23.75s/it]
+
+input_ids.shape: torch.Size([1, 5676])
+
+cleared cache.
+ 41%|████      | 82/200 [24:52<41:34, 21.14s/it]
+
+input_ids.shape: torch.Size([1, 7809])
+
+cleared cache.
+ 42%|████▏     | 83/200 [25:15<42:10, 21.63s/it]
+
+input_ids.shape: torch.Size([1, 7743])
+
+cleared cache.
+ 42%|████▏     | 84/200 [25:37<42:19, 21.89s/it]
+
+input_ids.shape: torch.Size([1, 11123])
+
+cleared cache.
+ 42%|████▎     | 85/200 [26:09<47:43, 24.90s/it]
+
+input_ids.shape: torch.Size([1, 4954])
+
+cleared cache.
+ 43%|████▎     | 86/200 [26:21<40:05, 21.10s/it]
+
+input_ids.shape: torch.Size([1, 11277])
+
+cleared cache.
+ 44%|████▎     | 87/200 [26:41<38:51, 20.63s/it]
+
+input_ids.shape: torch.Size([1, 10416])
+
+cleared cache.
+ 44%|████▍     | 88/200 [27:13<45:07, 24.17s/it]
+
+input_ids.shape: torch.Size([1, 3152])
+
+cleared cache.
+ 44%|████▍     | 89/200 [27:23<36:58, 19.99s/it]
+
+input_ids.shape: torch.Size([1, 4114])
+
+cleared cache.
+ 45%|████▌     | 90/200 [27:35<31:59, 17.45s/it]
+
+input_ids.shape: torch.Size([1, 7892])
+
+cleared cache.
+ 46%|████▌     | 91/200 [27:58<34:45, 19.13s/it]
+
+input_ids.shape: torch.Size([1, 5772])
+
+cleared cache.
+ 46%|████▌     | 92/200 [28:13<32:11, 17.89s/it]
+
+input_ids.shape: torch.Size([1, 10700])
+
+cleared cache.
+ 46%|████▋     | 93/200 [28:44<39:05, 21.92s/it]
+
+input_ids.shape: torch.Size([1, 8083])
+
+cleared cache.
+ 47%|████▋     | 94/200 [29:07<39:12, 22.19s/it]
+
+input_ids.shape: torch.Size([1, 10321])
+
+cleared cache.
+ 48%|████▊     | 95/200 [29:39<44:03, 25.18s/it]
+
+input_ids.shape: torch.Size([1, 10797])
+
+cleared cache.
+ 48%|████▊     | 96/200 [30:11<47:01, 27.13s/it]
+
+input_ids.shape: torch.Size([1, 9364])
+
+cleared cache.
+ 48%|████▊     | 97/200 [30:29<41:44, 24.32s/it]
+
+input_ids.shape: torch.Size([1, 11247])
+
+cleared cache.
+ 49%|████▉     | 98/200 [31:01<45:17, 26.64s/it]
+
+input_ids.shape: torch.Size([1, 10882])
+
+cleared cache.
+ 50%|████▉     | 99/200 [31:20<41:05, 24.41s/it]
+
+input_ids.shape: torch.Size([1, 5643])
+
+cleared cache.
+ 50%|█████     | 100/200 [31:35<35:55, 21.55s/it]
+
+input_ids.shape: torch.Size([1, 11123])
+
+cleared cache.
+ 50%|█████     | 101/200 [32:08<41:06, 24.91s/it]
+
+input_ids.shape: torch.Size([1, 10613])
+
+cleared cache.
+ 51%|█████     | 102/200 [32:40<44:12, 27.07s/it]
+
+input_ids.shape: torch.Size([1, 2063])
+
+cleared cache.
+ 52%|█████▏    | 103/200 [32:49<34:57, 21.63s/it]
+
+input_ids.shape: torch.Size([1, 9399])
+
+cleared cache.
+ 52%|█████▏    | 104/200 [33:20<39:14, 24.53s/it]
+
+input_ids.shape: torch.Size([1, 4002])
+
+cleared cache.
+ 52%|█████▎    | 105/200 [33:31<32:18, 20.41s/it]
+
+input_ids.shape: torch.Size([1, 8802])
+
+cleared cache.
+ 53%|█████▎    | 106/200 [34:01<36:41, 23.42s/it]
+
+input_ids.shape: torch.Size([1, 2353])
+
+cleared cache.
+ 54%|█████▎    | 107/200 [34:11<29:47, 19.22s/it]
+
+input_ids.shape: torch.Size([1, 4116])
+
+cleared cache.
+ 54%|█████▍    | 108/200 [34:22<25:55, 16.91s/it]
+
+input_ids.shape: torch.Size([1, 4622])
+
+cleared cache.
+ 55%|█████▍    | 109/200 [34:35<23:36, 15.56s/it]
+
+input_ids.shape: torch.Size([1, 3629])
+
+cleared cache.
+ 55%|█████▌    | 110/200 [34:45<21:11, 14.13s/it]
+
+input_ids.shape: torch.Size([1, 10378])
+
+cleared cache.
+ 56%|█████▌    | 111/200 [35:04<23:04, 15.56s/it]
+
+input_ids.shape: torch.Size([1, 7039])
+
+cleared cache.
+ 56%|█████▌    | 112/200 [35:23<24:03, 16.41s/it]
+
+input_ids.shape: torch.Size([1, 3446])
+
+cleared cache.
+ 56%|█████▋    | 113/200 [35:33<21:04, 14.54s/it]
+
+input_ids.shape: torch.Size([1, 7724])
+
+cleared cache.
+ 57%|█████▋    | 114/200 [35:55<24:21, 16.99s/it]
+
+input_ids.shape: torch.Size([1, 5907])
+
+cleared cache.
+ 57%|█████▊    | 115/200 [36:11<23:20, 16.47s/it]
+
+input_ids.shape: torch.Size([1, 10676])
+
+cleared cache.
+ 58%|█████▊    | 116/200 [36:43<29:32, 21.10s/it]
+
+input_ids.shape: torch.Size([1, 11482])
+
+cleared cache.
+ 58%|█████▊    | 117/200 [37:15<33:51, 24.47s/it]
+
+input_ids.shape: torch.Size([1, 6165])
+
+cleared cache.
+ 59%|█████▉    | 118/200 [37:32<30:14, 22.12s/it]
+
+input_ids.shape: torch.Size([1, 9438])
+
+cleared cache.
+ 60%|█████▉    | 119/200 [38:02<33:22, 24.72s/it]
+
+input_ids.shape: torch.Size([1, 2566])
+
+cleared cache.
+ 60%|██████    | 120/200 [38:12<26:46, 20.09s/it]
+
+input_ids.shape: torch.Size([1, 2802])
+
+cleared cache.
+ 60%|██████    | 121/200 [38:21<22:23, 17.00s/it]
+
+input_ids.shape: torch.Size([1, 7201])
+
+cleared cache.
+ 61%|██████    | 122/200 [38:42<23:21, 17.97s/it]
+
+input_ids.shape: torch.Size([1, 11190])
+
+cleared cache.
+ 62%|██████▏   | 123/200 [39:14<28:31, 22.23s/it]
+
+input_ids.shape: torch.Size([1, 8286])
+
+cleared cache.
+ 62%|██████▏   | 124/200 [39:44<31:19, 24.73s/it]
+
+input_ids.shape: torch.Size([1, 4401])
+
+cleared cache.
+ 62%|██████▎   | 125/200 [39:56<25:53, 20.71s/it]
+
+input_ids.shape: torch.Size([1, 2487])
+
+cleared cache.
+ 63%|██████▎   | 126/200 [40:05<21:24, 17.36s/it]
+
+input_ids.shape: torch.Size([1, 9100])
+
+cleared cache.
+ 64%|██████▎   | 127/200 [40:23<21:15, 17.47s/it]
+
+input_ids.shape: torch.Size([1, 2592])
+
+cleared cache.
+ 64%|██████▍   | 128/200 [40:33<18:16, 15.23s/it]
+
+input_ids.shape: torch.Size([1, 9312])
+
+cleared cache.
+ 64%|██████▍   | 129/200 [41:04<23:41, 20.03s/it]
+
+input_ids.shape: torch.Size([1, 7182])
+
+cleared cache.
+ 65%|██████▌   | 130/200 [41:25<23:33, 20.19s/it]
+
+input_ids.shape: torch.Size([1, 10141])
+
+cleared cache.
+ 66%|██████▌   | 131/200 [41:43<22:34, 19.63s/it]
+
+input_ids.shape: torch.Size([1, 3214])
+
+cleared cache.
+ 66%|██████▌   | 132/200 [41:53<19:02, 16.80s/it]
+
+input_ids.shape: torch.Size([1, 4303])
+
+cleared cache.
+ 66%|██████▋   | 133/200 [42:05<17:00, 15.23s/it]
+
+input_ids.shape: torch.Size([1, 3702])
+
+cleared cache.
+ 67%|██████▋   | 134/200 [42:16<15:18, 13.92s/it]
+
+input_ids.shape: torch.Size([1, 7909])
+
+cleared cache.
+ 68%|██████▊   | 135/200 [42:39<17:58, 16.60s/it]
+
+input_ids.shape: torch.Size([1, 8879])
+
+cleared cache.
+ 68%|██████▊   | 136/200 [43:09<22:12, 20.82s/it]
+
+input_ids.shape: torch.Size([1, 9872])
+
+cleared cache.
+ 68%|██████▊   | 137/200 [43:27<21:01, 20.02s/it]
+
+input_ids.shape: torch.Size([1, 10861])
+
+cleared cache.
+ 69%|██████▉   | 138/200 [44:00<24:28, 23.68s/it]
+
+input_ids.shape: torch.Size([1, 7248])
+
+cleared cache.
+ 70%|██████▉   | 139/200 [44:20<23:00, 22.63s/it]
+
+input_ids.shape: torch.Size([1, 8549])
+
+cleared cache.
+ 70%|███████   | 140/200 [44:50<24:59, 24.99s/it]
+
+input_ids.shape: torch.Size([1, 8539])
+
+cleared cache.
+ 70%|███████   | 141/200 [45:21<26:10, 26.62s/it]
+
+input_ids.shape: torch.Size([1, 10609])
+
+cleared cache.
+ 71%|███████   | 142/200 [45:53<27:18, 28.24s/it]
+
+input_ids.shape: torch.Size([1, 5910])
+
+cleared cache.
+ 72%|███████▏  | 143/200 [46:08<23:02, 24.25s/it]
+
+input_ids.shape: torch.Size([1, 10097])
+
+cleared cache.
+ 72%|███████▏  | 144/200 [46:39<24:37, 26.38s/it]
+
+input_ids.shape: torch.Size([1, 2727])
+
+cleared cache.
+ 72%|███████▎  | 145/200 [46:49<19:34, 21.35s/it]
+
+input_ids.shape: torch.Size([1, 7710])
+
+cleared cache.
+ 73%|███████▎  | 146/200 [47:12<19:36, 21.79s/it]
+
+input_ids.shape: torch.Size([1, 6165])
+
+cleared cache.
+ 74%|███████▎  | 147/200 [47:28<17:52, 20.23s/it]
+
+input_ids.shape: torch.Size([1, 9760])
+
+cleared cache.
+ 74%|███████▍  | 148/200 [47:46<17:00, 19.63s/it]
+
+input_ids.shape: torch.Size([1, 8372])
+
+cleared cache.
+ 74%|███████▍  | 149/200 [48:17<19:24, 22.84s/it]
+
+input_ids.shape: torch.Size([1, 7691])
+
+cleared cache.
+ 75%|███████▌  | 150/200 [48:39<19:00, 22.81s/it]
+
+input_ids.shape: torch.Size([1, 8976])
+
+cleared cache.
+ 76%|███████▌  | 151/200 [48:57<17:25, 21.34s/it]
+
+input_ids.shape: torch.Size([1, 9790])
+
+cleared cache.
+ 76%|███████▌  | 152/200 [49:28<19:22, 24.23s/it]
+
+input_ids.shape: torch.Size([1, 3100])
+
+cleared cache.
+ 76%|███████▋  | 153/200 [49:39<15:42, 20.05s/it]
+
+input_ids.shape: torch.Size([1, 3850])
+
+cleared cache.
+ 77%|███████▋  | 154/200 [49:49<13:15, 17.29s/it]
+
+input_ids.shape: torch.Size([1, 6061])
+
+cleared cache.
+ 78%|███████▊  | 155/200 [50:05<12:30, 16.67s/it]
+
+input_ids.shape: torch.Size([1, 5686])
+
+cleared cache.
+ 78%|███████▊  | 156/200 [50:20<11:51, 16.18s/it]
+
+input_ids.shape: torch.Size([1, 10566])
+
+cleared cache.
+ 78%|███████▊  | 157/200 [50:52<15:02, 20.98s/it]
+
+input_ids.shape: torch.Size([1, 9953])
+
+cleared cache.
+ 79%|███████▉  | 158/200 [51:23<16:52, 24.11s/it]
+
+input_ids.shape: torch.Size([1, 2269])
+
+cleared cache.
+ 80%|███████▉  | 159/200 [51:33<13:28, 19.71s/it]
+
+input_ids.shape: torch.Size([1, 6576])
+
+cleared cache.
+ 80%|████████  | 160/200 [51:49<12:29, 18.74s/it]
+
+input_ids.shape: torch.Size([1, 8927])
+
+cleared cache.
+ 80%|████████  | 161/200 [52:20<14:31, 22.34s/it]
+
+input_ids.shape: torch.Size([1, 9396])
+
+cleared cache.
+ 81%|████████  | 162/200 [52:51<15:45, 24.89s/it]
+
+input_ids.shape: torch.Size([1, 4170])
+
+cleared cache.
+ 82%|████████▏ | 163/200 [53:02<12:54, 20.93s/it]
+
+input_ids.shape: torch.Size([1, 7418])
+
+cleared cache.
+ 82%|████████▏ | 164/200 [53:23<12:28, 20.80s/it]
+
+input_ids.shape: torch.Size([1, 4930])
+
+cleared cache.
+ 82%|████████▎ | 165/200 [53:35<10:39, 18.28s/it]
+
+input_ids.shape: torch.Size([1, 9019])
+
+cleared cache.
+ 83%|████████▎ | 166/200 [54:06<12:26, 21.96s/it]
+
+input_ids.shape: torch.Size([1, 5926])
+
+cleared cache.
+ 84%|████████▎ | 167/200 [54:21<10:55, 19.85s/it]
+
+input_ids.shape: torch.Size([1, 8761])
+
+cleared cache.
+ 84%|████████▍ | 168/200 [54:52<12:20, 23.14s/it]
+
+input_ids.shape: torch.Size([1, 7040])
+
+cleared cache.
+ 84%|████████▍ | 169/200 [55:10<11:11, 21.66s/it]
+
+input_ids.shape: torch.Size([1, 6858])
+
+cleared cache.
+ 85%|████████▌ | 170/200 [55:28<10:19, 20.66s/it]
+
+input_ids.shape: torch.Size([1, 6331])
+
+cleared cache.
+ 86%|████████▌ | 171/200 [55:45<09:21, 19.37s/it]
+
+input_ids.shape: torch.Size([1, 8403])
+
+cleared cache.
+ 86%|████████▌ | 172/200 [56:15<10:36, 22.75s/it]
+
+input_ids.shape: torch.Size([1, 9579])
+
+cleared cache.
+ 86%|████████▋ | 173/200 [56:46<11:22, 25.30s/it]
+
+input_ids.shape: torch.Size([1, 3985])
+
+cleared cache.
+ 87%|████████▋ | 174/200 [56:57<09:02, 20.86s/it]
+
+input_ids.shape: torch.Size([1, 9859])
+
+cleared cache.
+ 88%|████████▊ | 175/200 [57:15<08:22, 20.09s/it]
+
+input_ids.shape: torch.Size([1, 6273])
+
+cleared cache.
+ 88%|████████▊ | 176/200 [57:32<07:36, 19.04s/it]
+
+input_ids.shape: torch.Size([1, 3703])
+
+cleared cache.
+ 88%|████████▊ | 177/200 [57:43<06:22, 16.63s/it]
+
+input_ids.shape: torch.Size([1, 9683])
+
+cleared cache.
+ 89%|████████▉ | 178/200 [58:14<07:42, 21.01s/it]
+
+input_ids.shape: torch.Size([1, 2265])
+
+cleared cache.
+ 90%|████████▉ | 179/200 [58:23<06:07, 17.51s/it]
+
+input_ids.shape: torch.Size([1, 3507])
+
+cleared cache.
+ 90%|█████████ | 180/200 [58:33<05:05, 15.25s/it]
+
+input_ids.shape: torch.Size([1, 6028])
+
+cleared cache.
+ 90%|█████████ | 181/200 [58:48<04:46, 15.06s/it]
+
+input_ids.shape: torch.Size([1, 3809])
+
+cleared cache.
+ 91%|█████████ | 182/200 [58:58<04:06, 13.68s/it]
+
+input_ids.shape: torch.Size([1, 10801])
+
+cleared cache.
+ 92%|█████████▏| 183/200 [59:31<05:28, 19.34s/it]
+
+input_ids.shape: torch.Size([1, 10421])
+
+cleared cache.
+ 92%|█████████▏| 184/200 [1:00:04<06:12, 23.29s/it]
+
+input_ids.shape: torch.Size([1, 6918])
+
+cleared cache.
+ 92%|█████████▎| 185/200 [1:00:22<05:26, 21.79s/it]
+
+input_ids.shape: torch.Size([1, 5453])
+
+cleared cache.
+ 93%|█████████▎| 186/200 [1:00:35<04:29, 19.28s/it]
+
+input_ids.shape: torch.Size([1, 7647])
+
+cleared cache.
+ 94%|█████████▎| 187/200 [1:00:56<04:15, 19.68s/it]
+
+input_ids.shape: torch.Size([1, 5209])
+
+cleared cache.
+ 94%|█████████▍| 188/200 [1:01:10<03:34, 17.88s/it]
+
+input_ids.shape: torch.Size([1, 3234])
+
+cleared cache.
+ 94%|█████████▍| 189/200 [1:01:20<02:51, 15.63s/it]
+
+input_ids.shape: torch.Size([1, 6786])
+
+cleared cache.
+ 95%|█████████▌| 190/200 [1:01:38<02:44, 16.45s/it]
+
+input_ids.shape: torch.Size([1, 11281])
+
+cleared cache.
+ 96%|█████████▌| 191/200 [1:01:57<02:35, 17.23s/it]
+
+input_ids.shape: torch.Size([1, 6049])
+
+cleared cache.
+ 96%|█████████▌| 192/200 [1:02:12<02:12, 16.57s/it]
+
+input_ids.shape: torch.Size([1, 9104])
+
+cleared cache.
+ 96%|█████████▋| 193/200 [1:02:30<01:59, 17.01s/it]
+
+input_ids.shape: torch.Size([1, 10326])
+
+cleared cache.
+ 97%|█████████▋| 194/200 [1:03:02<02:09, 21.51s/it]
+
+input_ids.shape: torch.Size([1, 6421])
+
+cleared cache.
+ 98%|█████████▊| 195/200 [1:03:19<01:40, 20.07s/it]
+
+input_ids.shape: torch.Size([1, 5329])
+
+cleared cache.
+ 98%|█████████▊| 196/200 [1:03:33<01:12, 18.21s/it]
+
+input_ids.shape: torch.Size([1, 9003])
+
+cleared cache.
+ 98%|█████████▊| 197/200 [1:04:04<01:05, 21.97s/it]
+
+input_ids.shape: torch.Size([1, 2918])
+
+cleared cache.
+ 99%|█████████▉| 198/200 [1:04:13<00:36, 18.28s/it]
+
+input_ids.shape: torch.Size([1, 6165])
+
+cleared cache.
+100%|█████████▉| 199/200 [1:04:30<00:17, 17.73s/it]
+
+input_ids.shape: torch.Size([1, 4440])
+
+cleared cache.
+100%|██████████| 200/200 [1:04:41<00:00, 15.91s/it]100%|██████████| 200/200 [1:04:41<00:00, 19.41s/it]
+LongBench_triviaqa test 200
+01/01 06:41:20 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa]
+[2027-01-01 06:41:20,780] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 06:41:20,781] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+  0%|          | 0/200 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 5676])
+
+cleared cache.
+  0%|          | 1/200 [00:10<34:47, 10.49s/it]
+
+input_ids.shape: torch.Size([1, 16877])
+
+cleared cache.
+  1%|          | 2/200 [00:52<1:35:01, 28.80s/it]
+
+input_ids.shape: torch.Size([1, 13787])
+
+cleared cache.
+  2%|▏         | 3/200 [01:20<1:33:12, 28.39s/it]
+
+input_ids.shape: torch.Size([1, 21733])
+
+cleared cache.
+  2%|▏         | 4/200 [02:05<1:55:08, 35.25s/it]
+
+input_ids.shape: torch.Size([1, 12311])
+
+cleared cache.
+  2%|▎         | 5/200 [02:19<1:29:49, 27.64s/it]
+
+input_ids.shape: torch.Size([1, 12022])
+
+cleared cache.
+  3%|▎         | 6/200 [02:45<1:27:02, 26.92s/it]
+
+input_ids.shape: torch.Size([1, 8263])
+
+cleared cache.
+  4%|▎         | 7/200 [03:00<1:14:35, 23.19s/it]
+
+input_ids.shape: torch.Size([1, 3777])
+
+cleared cache.
+  4%|▍         | 8/200 [03:03<53:13, 16.63s/it]  
+
+input_ids.shape: torch.Size([1, 4775])
+
+cleared cache.
+  4%|▍         | 9/200 [03:07<40:46, 12.81s/it]
+
+input_ids.shape: torch.Size([1, 9749])
+
+cleared cache.
+  5%|▌         | 10/200 [03:17<37:47, 11.94s/it]
+
+input_ids.shape: torch.Size([1, 20705])
+
+cleared cache.
+  6%|▌         | 11/200 [03:52<59:30, 18.89s/it]
+
+input_ids.shape: torch.Size([1, 10514])
+
+cleared cache.
+  6%|▌         | 12/200 [04:03<51:36, 16.47s/it]
+
+input_ids.shape: torch.Size([1, 4814])
+
+cleared cache.
+  6%|▋         | 13/200 [04:11<43:18, 13.90s/it]
+
+input_ids.shape: torch.Size([1, 13181])
+
+cleared cache.
+  7%|▋         | 14/200 [04:39<55:56, 18.04s/it]
+
+input_ids.shape: torch.Size([1, 5278])
+
+cleared cache.
+  8%|▊         | 15/200 [04:44<43:54, 14.24s/it]
+
+input_ids.shape: torch.Size([1, 5571])
+
+cleared cache.
+  8%|▊         | 16/200 [04:50<35:38, 11.62s/it]
+
+input_ids.shape: torch.Size([1, 18285])
+
+cleared cache.
+  8%|▊         | 17/200 [05:21<53:57, 17.69s/it]
+
+input_ids.shape: torch.Size([1, 2678])
+
+cleared cache.
+  9%|▉         | 18/200 [05:27<42:28, 14.00s/it]
+
+input_ids.shape: torch.Size([1, 17166])
+
+cleared cache.
+ 10%|▉         | 19/200 [05:45<45:34, 15.11s/it]
+
+input_ids.shape: torch.Size([1, 17539])
+
+cleared cache.
+ 10%|█         | 20/200 [06:02<47:51, 15.95s/it]
+
+input_ids.shape: torch.Size([1, 13471])
+
+cleared cache.
+ 10%|█         | 21/200 [06:15<44:47, 15.01s/it]
+
+input_ids.shape: torch.Size([1, 5127])
+
+cleared cache.
+ 11%|█         | 22/200 [06:21<36:20, 12.25s/it]
+
+input_ids.shape: torch.Size([1, 9374])
+
+cleared cache.
+ 12%|█▏        | 23/200 [06:25<28:46,  9.75s/it]
+
+input_ids.shape: torch.Size([1, 12830])
+
+cleared cache.
+ 12%|█▏        | 24/200 [06:38<31:13, 10.64s/it]
+
+input_ids.shape: torch.Size([1, 18898])
+
+cleared cache.
+ 12%|█▎        | 25/200 [07:10<50:14, 17.23s/it]
+
+input_ids.shape: torch.Size([1, 14433])
+
+cleared cache.
+ 13%|█▎        | 26/200 [07:39<1:00:14, 20.77s/it]
+
+input_ids.shape: torch.Size([1, 20051])
+
+cleared cache.
+ 14%|█▎        | 27/200 [08:13<1:11:02, 24.64s/it]
+
+input_ids.shape: torch.Size([1, 5760])
+
+cleared cache.
+ 14%|█▍        | 28/200 [08:24<58:37, 20.45s/it]  
+
+input_ids.shape: torch.Size([1, 3296])
+
+cleared cache.
+ 14%|█▍        | 29/200 [08:30<45:51, 16.09s/it]
+
+input_ids.shape: torch.Size([1, 13045])
+
+cleared cache.
+ 15%|█▌        | 30/200 [08:56<54:16, 19.15s/it]
+
+input_ids.shape: torch.Size([1, 11418])
+
+cleared cache.
+ 16%|█▌        | 31/200 [09:08<47:48, 16.97s/it]
+
+input_ids.shape: torch.Size([1, 3430])
+
+cleared cache.
+ 16%|█▌        | 32/200 [09:14<38:08, 13.62s/it]
+
+input_ids.shape: torch.Size([1, 17189])
+
+cleared cache.
+ 16%|█▋        | 33/200 [09:43<50:51, 18.27s/it]
+
+input_ids.shape: torch.Size([1, 7140])
+
+cleared cache.
+ 17%|█▋        | 34/200 [09:54<44:26, 16.06s/it]
+
+input_ids.shape: torch.Size([1, 14815])
+
+cleared cache.
+ 18%|█▊        | 35/200 [10:21<53:16, 19.37s/it]
+
+input_ids.shape: torch.Size([1, 22569])
+
+cleared cache.
+ 18%|█▊        | 36/200 [10:58<1:08:02, 24.89s/it]
+
+input_ids.shape: torch.Size([1, 1546])
+
+cleared cache.
+ 18%|█▊        | 37/200 [11:03<51:12, 18.85s/it]  
+
+input_ids.shape: torch.Size([1, 23091])
+
+cleared cache.
+ 19%|█▉        | 38/200 [11:41<1:06:06, 24.48s/it]
+
+input_ids.shape: torch.Size([1, 20603])
+
+cleared cache.
+ 20%|█▉        | 39/200 [12:13<1:12:14, 26.92s/it]
+
+input_ids.shape: torch.Size([1, 12351])
+
+cleared cache.
+ 20%|██        | 40/200 [12:39<1:10:45, 26.53s/it]
+
+input_ids.shape: torch.Size([1, 8544])
+
+cleared cache.
+ 20%|██        | 41/200 [13:01<1:07:01, 25.29s/it]
+
+input_ids.shape: torch.Size([1, 7781])
+
+cleared cache.
+ 21%|██        | 42/200 [13:20<1:01:15, 23.26s/it]
+
+input_ids.shape: torch.Size([1, 3635])
+
+cleared cache.
+ 22%|██▏       | 43/200 [13:26<47:42, 18.23s/it]  
+
+input_ids.shape: torch.Size([1, 6977])
+
+cleared cache.
+ 22%|██▏       | 44/200 [13:40<44:00, 16.92s/it]
+
+input_ids.shape: torch.Size([1, 13309])
+
+cleared cache.
+ 22%|██▎       | 45/200 [14:06<50:48, 19.67s/it]
+
+input_ids.shape: torch.Size([1, 11595])
+
+cleared cache.
+ 23%|██▎       | 46/200 [14:24<48:59, 19.09s/it]
+
+input_ids.shape: torch.Size([1, 9506])
+
+cleared cache.
+ 24%|██▎       | 47/200 [14:47<51:47, 20.31s/it]
+
+input_ids.shape: torch.Size([1, 15798])
+
+cleared cache.
+ 24%|██▍       | 48/200 [15:17<58:30, 23.09s/it]
+
+input_ids.shape: torch.Size([1, 15314])
+
+cleared cache.
+ 24%|██▍       | 49/200 [15:46<1:02:39, 24.89s/it]
+
+input_ids.shape: torch.Size([1, 12271])
+
+cleared cache.
+ 25%|██▌       | 50/200 [16:11<1:02:20, 24.94s/it]
+
+input_ids.shape: torch.Size([1, 10843])
+
+cleared cache.
+ 26%|██▌       | 51/200 [16:28<56:07, 22.60s/it]  
+
+input_ids.shape: torch.Size([1, 11851])
+
+cleared cache.
+ 26%|██▌       | 52/200 [16:53<57:18, 23.24s/it]
+
+input_ids.shape: torch.Size([1, 7178])
+
+cleared cache.
+ 26%|██▋       | 53/200 [17:09<51:31, 21.03s/it]
+
+input_ids.shape: torch.Size([1, 16626])
+
+cleared cache.
+ 27%|██▋       | 54/200 [17:38<57:00, 23.43s/it]
+
+input_ids.shape: torch.Size([1, 2669])
+
+cleared cache.
+ 28%|██▊       | 55/200 [17:43<43:31, 18.01s/it]
+
+input_ids.shape: torch.Size([1, 20439])
+
+cleared cache.
+ 28%|██▊       | 56/200 [18:15<53:10, 22.16s/it]
+
+input_ids.shape: torch.Size([1, 12214])
+
+cleared cache.
+ 28%|██▊       | 57/200 [18:40<54:55, 23.04s/it]
+
+input_ids.shape: torch.Size([1, 15107])
+
+cleared cache.
+ 29%|██▉       | 58/200 [18:55<48:33, 20.52s/it]
+
+input_ids.shape: torch.Size([1, 19301])
+
+cleared cache.
+ 30%|██▉       | 59/200 [19:28<57:01, 24.26s/it]
+
+input_ids.shape: torch.Size([1, 14080])
+
+cleared cache.
+ 30%|███       | 60/200 [19:56<59:31, 25.51s/it]
+
+input_ids.shape: torch.Size([1, 10653])
+
+cleared cache.
+ 30%|███       | 61/200 [20:07<48:56, 21.13s/it]
+
+input_ids.shape: torch.Size([1, 7347])
+
+cleared cache.
+ 31%|███       | 62/200 [20:23<45:09, 19.63s/it]
+
+input_ids.shape: torch.Size([1, 18516])
+
+cleared cache.
+ 32%|███▏      | 63/200 [20:54<52:42, 23.08s/it]
+
+input_ids.shape: torch.Size([1, 22645])
+
+cleared cache.
+ 32%|███▏      | 64/200 [21:29<1:00:15, 26.58s/it]
+
+input_ids.shape: torch.Size([1, 12122])
+
+cleared cache.
+ 32%|███▎      | 65/200 [21:54<58:31, 26.01s/it]  
+
+input_ids.shape: torch.Size([1, 2129])
+
+cleared cache.
+ 33%|███▎      | 66/200 [21:55<41:23, 18.53s/it]
+
+input_ids.shape: torch.Size([1, 7559])
+
+cleared cache.
+ 34%|███▎      | 67/200 [22:11<39:29, 17.82s/it]
+
+input_ids.shape: torch.Size([1, 8329])
+
+cleared cache.
+ 34%|███▍      | 68/200 [22:21<33:42, 15.33s/it]
+
+input_ids.shape: torch.Size([1, 10227])
+
+cleared cache.
+ 34%|███▍      | 69/200 [22:44<38:55, 17.83s/it]
+
+input_ids.shape: torch.Size([1, 15183])
+
+cleared cache.
+ 35%|███▌      | 70/200 [23:12<44:58, 20.75s/it]
+
+input_ids.shape: torch.Size([1, 11696])
+
+cleared cache.
+ 36%|███▌      | 71/200 [23:36<47:01, 21.88s/it]
+
+input_ids.shape: torch.Size([1, 1965])
+
+cleared cache.
+ 36%|███▌      | 72/200 [23:37<33:14, 15.58s/it]
+
+input_ids.shape: torch.Size([1, 3782])
+
+cleared cache.
+ 36%|███▋      | 73/200 [23:42<26:10, 12.36s/it]
+
+input_ids.shape: torch.Size([1, 13836])
+
+cleared cache.
+ 37%|███▋      | 74/200 [23:49<22:20, 10.64s/it]
+
+input_ids.shape: torch.Size([1, 20309])
+
+cleared cache.
+ 38%|███▊      | 75/200 [24:21<35:46, 17.17s/it]
+
+input_ids.shape: torch.Size([1, 14715])
+
+cleared cache.
+ 38%|███▊      | 76/200 [24:49<41:52, 20.26s/it]
+
+input_ids.shape: torch.Size([1, 9704])
+
+cleared cache.
+ 38%|███▊      | 77/200 [25:05<38:56, 19.00s/it]
+
+input_ids.shape: torch.Size([1, 21690])
+
+cleared cache.
+ 39%|███▉      | 78/200 [25:38<47:42, 23.46s/it]
+
+input_ids.shape: torch.Size([1, 7451])
+
+cleared cache.
+ 40%|███▉      | 79/200 [25:55<42:52, 21.26s/it]
+
+input_ids.shape: torch.Size([1, 14203])
+
+cleared cache.
+ 40%|████      | 80/200 [26:22<45:57, 22.98s/it]
+
+input_ids.shape: torch.Size([1, 7920])
+
+cleared cache.
+ 40%|████      | 81/200 [26:40<42:56, 21.65s/it]
+
+input_ids.shape: torch.Size([1, 15742])
+
+cleared cache.
+ 41%|████      | 82/200 [27:08<46:31, 23.66s/it]
+
+input_ids.shape: torch.Size([1, 15206])
+
+cleared cache.
+ 42%|████▏     | 83/200 [27:36<48:25, 24.83s/it]
+
+input_ids.shape: torch.Size([1, 3439])
+
+cleared cache.
+ 42%|████▏     | 84/200 [27:38<34:52, 18.04s/it]
+
+input_ids.shape: torch.Size([1, 4468])
+
+cleared cache.
+ 42%|████▎     | 85/200 [27:42<26:09, 13.64s/it]
+
+input_ids.shape: torch.Size([1, 18713])
+
+cleared cache.
+ 43%|████▎     | 86/200 [28:00<28:20, 14.92s/it]
+
+input_ids.shape: torch.Size([1, 4767])
+
+cleared cache.
+ 44%|████▎     | 87/200 [28:07<24:10, 12.83s/it]
+
+input_ids.shape: torch.Size([1, 7357])
+
+cleared cache.
+ 44%|████▍     | 88/200 [28:20<23:33, 12.62s/it]
+
+input_ids.shape: torch.Size([1, 11966])
+
+cleared cache.
+ 44%|████▍     | 89/200 [28:44<30:07, 16.29s/it]
+
+input_ids.shape: torch.Size([1, 13687])
+
+cleared cache.
+ 45%|████▌     | 90/200 [29:10<34:49, 19.00s/it]
+
+input_ids.shape: torch.Size([1, 4862])
+
+cleared cache.
+ 46%|████▌     | 91/200 [29:17<28:07, 15.49s/it]
+
+input_ids.shape: torch.Size([1, 10451])
+
+cleared cache.
+ 46%|████▌     | 92/200 [29:41<32:21, 17.97s/it]
+
+input_ids.shape: torch.Size([1, 17104])
+
+cleared cache.
+ 46%|████▋     | 93/200 [30:04<34:56, 19.59s/it]
+
+input_ids.shape: torch.Size([1, 9269])
+
+cleared cache.
+ 47%|████▋     | 94/200 [30:27<36:29, 20.66s/it]
+
+input_ids.shape: torch.Size([1, 16119])
+
+cleared cache.
+ 48%|████▊     | 95/200 [30:58<41:09, 23.52s/it]
+
+input_ids.shape: torch.Size([1, 19994])
+
+cleared cache.
+ 48%|████▊     | 96/200 [31:18<38:57, 22.47s/it]
+
+input_ids.shape: torch.Size([1, 18213])
+
+cleared cache.
+ 48%|████▊     | 97/200 [31:48<42:43, 24.89s/it]
+
+input_ids.shape: torch.Size([1, 8481])
+
+cleared cache.
+ 49%|████▉     | 98/200 [32:11<41:06, 24.19s/it]
+
+input_ids.shape: torch.Size([1, 17045])
+
+cleared cache.
+ 50%|████▉     | 99/200 [32:28<37:04, 22.03s/it]
+
+input_ids.shape: torch.Size([1, 12997])
+
+cleared cache.
+ 50%|█████     | 100/200 [32:54<38:51, 23.31s/it]
+
+input_ids.shape: torch.Size([1, 18753])
+
+cleared cache.
+ 50%|█████     | 101/200 [33:25<42:27, 25.74s/it]
+
+input_ids.shape: torch.Size([1, 18926])
+
+cleared cache.
+ 51%|█████     | 102/200 [33:56<44:37, 27.32s/it]
+
+input_ids.shape: torch.Size([1, 19260])
+
+cleared cache.
+ 52%|█████▏    | 103/200 [34:27<46:01, 28.47s/it]
+
+input_ids.shape: torch.Size([1, 17122])
+
+cleared cache.
+ 52%|█████▏    | 104/200 [34:57<46:09, 28.85s/it]
+
+input_ids.shape: torch.Size([1, 22356])
+
+cleared cache.
+ 52%|█████▎    | 105/200 [35:33<48:45, 30.79s/it]
+
+input_ids.shape: torch.Size([1, 20051])
+
+cleared cache.
+ 53%|█████▎    | 106/200 [36:05<48:48, 31.15s/it]
+
+input_ids.shape: torch.Size([1, 24334])
+
+cleared cache.
+ 54%|█████▎    | 107/200 [36:31<46:01, 29.69s/it]
+
+input_ids.shape: torch.Size([1, 11393])
+
+cleared cache.
+ 54%|█████▍    | 108/200 [36:55<43:00, 28.05s/it]
+
+input_ids.shape: torch.Size([1, 7476])
+
+cleared cache.
+ 55%|█████▍    | 109/200 [37:11<37:01, 24.42s/it]
+
+input_ids.shape: torch.Size([1, 17657])
+
+cleared cache.
+ 55%|█████▌    | 110/200 [37:41<39:17, 26.19s/it]
+
+input_ids.shape: torch.Size([1, 12311])
+
+cleared cache.
+ 56%|█████▌    | 111/200 [37:54<32:43, 22.06s/it]
+
+input_ids.shape: torch.Size([1, 3421])
+
+cleared cache.
+ 56%|█████▌    | 112/200 [38:00<25:13, 17.20s/it]
+
+input_ids.shape: torch.Size([1, 17172])
+
+cleared cache.
+ 56%|█████▋    | 113/200 [38:16<24:38, 16.99s/it]
+
+input_ids.shape: torch.Size([1, 5643])
+
+cleared cache.
+ 57%|█████▋    | 114/200 [38:23<19:58, 13.93s/it]
+
+input_ids.shape: torch.Size([1, 11523])
+
+cleared cache.
+ 57%|█████▊    | 115/200 [38:35<18:54, 13.34s/it]
+
+input_ids.shape: torch.Size([1, 12869])
+
+cleared cache.
+ 58%|█████▊    | 116/200 [39:01<23:55, 17.09s/it]
+
+input_ids.shape: torch.Size([1, 17266])
+
+cleared cache.
+ 58%|█████▊    | 117/200 [39:30<28:50, 20.84s/it]
+
+input_ids.shape: torch.Size([1, 17485])
+
+cleared cache.
+ 59%|█████▉    | 118/200 [40:00<32:13, 23.57s/it]
+
+input_ids.shape: torch.Size([1, 4563])
+
+cleared cache.
+ 60%|█████▉    | 119/200 [40:07<25:06, 18.60s/it]
+
+input_ids.shape: torch.Size([1, 2082])
+
+cleared cache.
+ 60%|██████    | 120/200 [40:12<19:16, 14.46s/it]
+
+input_ids.shape: torch.Size([1, 20393])
+
+cleared cache.
+ 60%|██████    | 121/200 [40:44<26:02, 19.78s/it]
+
+input_ids.shape: torch.Size([1, 18594])
+
+cleared cache.
+ 61%|██████    | 122/200 [41:15<29:57, 23.05s/it]
+
+input_ids.shape: torch.Size([1, 10367])
+
+cleared cache.
+ 62%|██████▏   | 123/200 [41:39<29:57, 23.34s/it]
+
+input_ids.shape: torch.Size([1, 7033])
+
+cleared cache.
+ 62%|██████▏   | 124/200 [41:53<26:00, 20.53s/it]
+
+input_ids.shape: torch.Size([1, 13806])
+
+cleared cache.
+ 62%|██████▎   | 125/200 [42:19<27:41, 22.15s/it]
+
+input_ids.shape: torch.Size([1, 2612])
+
+cleared cache.
+ 63%|██████▎   | 126/200 [42:21<20:02, 16.25s/it]
+
+input_ids.shape: torch.Size([1, 16782])
+
+cleared cache.
+ 64%|██████▎   | 127/200 [42:37<19:40, 16.17s/it]
+
+input_ids.shape: torch.Size([1, 21352])
+
+cleared cache.
+ 64%|██████▍   | 128/200 [43:06<23:45, 19.81s/it]
+
+input_ids.shape: torch.Size([1, 8778])
+
+cleared cache.
+ 64%|██████▍   | 129/200 [43:29<24:33, 20.75s/it]
+
+input_ids.shape: torch.Size([1, 21598])
+
+cleared cache.
+ 65%|██████▌   | 130/200 [44:02<28:47, 24.67s/it]
+
+input_ids.shape: torch.Size([1, 3348])
+
+cleared cache.
+ 66%|██████▌   | 131/200 [44:08<21:55, 19.07s/it]
+
+input_ids.shape: torch.Size([1, 2522])
+
+cleared cache.
+ 66%|██████▌   | 132/200 [44:10<15:50, 13.98s/it]
+
+input_ids.shape: torch.Size([1, 5077])
+
+cleared cache.
+ 66%|██████▋   | 133/200 [44:15<12:25, 11.12s/it]
+
+input_ids.shape: torch.Size([1, 6698])
+
+cleared cache.
+ 67%|██████▋   | 134/200 [44:29<13:10, 11.98s/it]
+
+input_ids.shape: torch.Size([1, 9473])
+
+cleared cache.
+ 68%|██████▊   | 135/200 [44:52<16:33, 15.29s/it]
+
+input_ids.shape: torch.Size([1, 24173])
+
+cleared cache.
+ 68%|██████▊   | 136/200 [45:27<22:46, 21.35s/it]
+
+input_ids.shape: torch.Size([1, 18813])
+
+cleared cache.
+ 68%|██████▊   | 137/200 [45:58<25:26, 24.22s/it]
+
+input_ids.shape: torch.Size([1, 19895])
+
+cleared cache.
+ 69%|██████▉   | 138/200 [46:30<27:12, 26.34s/it]
+
+input_ids.shape: torch.Size([1, 3213])
+
+cleared cache.
+ 70%|██████▉   | 139/200 [46:32<19:26, 19.12s/it]
+
+input_ids.shape: torch.Size([1, 14342])
+
+cleared cache.
+ 70%|███████   | 140/200 [46:46<17:29, 17.49s/it]
+
+input_ids.shape: torch.Size([1, 21676])
+
+cleared cache.
+ 70%|███████   | 141/200 [47:19<22:00, 22.38s/it]
+
+input_ids.shape: torch.Size([1, 12253])
+
+cleared cache.
+ 71%|███████   | 142/200 [47:45<22:31, 23.30s/it]
+
+input_ids.shape: torch.Size([1, 12613])
+
+cleared cache.
+ 72%|███████▏  | 143/200 [48:11<22:53, 24.10s/it]
+
+input_ids.shape: torch.Size([1, 7889])
+
+cleared cache.
+ 72%|███████▏  | 144/200 [48:29<20:58, 22.47s/it]
+
+input_ids.shape: torch.Size([1, 7691])
+
+cleared cache.
+ 72%|███████▎  | 145/200 [48:48<19:29, 21.26s/it]
+
+input_ids.shape: torch.Size([1, 12638])
+
+cleared cache.
+ 73%|███████▎  | 146/200 [49:14<20:20, 22.61s/it]
+
+input_ids.shape: torch.Size([1, 9310])
+
+cleared cache.
+ 74%|███████▎  | 147/200 [49:36<20:01, 22.68s/it]
+
+input_ids.shape: torch.Size([1, 17388])
+
+cleared cache.
+ 74%|███████▍  | 148/200 [50:06<21:25, 24.71s/it]
+
+input_ids.shape: torch.Size([1, 15972])
+
+cleared cache.
+ 74%|███████▍  | 149/200 [50:35<22:01, 25.91s/it]
+
+input_ids.shape: torch.Size([1, 14727])
+
+cleared cache.
+ 75%|███████▌  | 150/200 [50:49<18:40, 22.40s/it]
+
+input_ids.shape: torch.Size([1, 4964])
+
+cleared cache.
+ 76%|███████▌  | 151/200 [50:57<14:47, 18.12s/it]
+
+input_ids.shape: torch.Size([1, 23046])
+
+cleared cache.
+ 76%|███████▌  | 152/200 [51:19<15:20, 19.18s/it]
+
+input_ids.shape: torch.Size([1, 7358])
+
+cleared cache.
+ 76%|███████▋  | 153/200 [51:35<14:18, 18.27s/it]
+
+input_ids.shape: torch.Size([1, 20229])
+
+cleared cache.
+ 77%|███████▋  | 154/200 [51:54<14:12, 18.54s/it]
+
+input_ids.shape: torch.Size([1, 10093])
+
+cleared cache.
+ 78%|███████▊  | 155/200 [52:11<13:27, 17.95s/it]
+
+input_ids.shape: torch.Size([1, 20529])
+
+cleared cache.
+ 78%|███████▊  | 156/200 [52:43<16:20, 22.28s/it]
+
+input_ids.shape: torch.Size([1, 2792])
+
+cleared cache.
+ 78%|███████▊  | 157/200 [52:48<12:20, 17.22s/it]
+
+input_ids.shape: torch.Size([1, 14070])
+
+cleared cache.
+ 79%|███████▉  | 158/200 [53:15<14:06, 20.15s/it]
+
+input_ids.shape: torch.Size([1, 12203])
+
+cleared cache.
+ 80%|███████▉  | 159/200 [53:41<14:53, 21.78s/it]
+
+input_ids.shape: torch.Size([1, 20974])
+
+cleared cache.
+ 80%|████████  | 160/200 [54:14<16:42, 25.05s/it]
+
+input_ids.shape: torch.Size([1, 10604])
+
+cleared cache.
+ 80%|████████  | 161/200 [54:38<16:09, 24.85s/it]
+
+input_ids.shape: torch.Size([1, 15267])
+
+cleared cache.
+ 81%|████████  | 162/200 [55:06<16:17, 25.72s/it]
+
+input_ids.shape: torch.Size([1, 10034])
+
+cleared cache.
+ 82%|████████▏ | 163/200 [55:29<15:29, 25.12s/it]
+
+input_ids.shape: torch.Size([1, 11717])
+
+cleared cache.
+ 82%|████████▏ | 164/200 [55:54<15:02, 25.07s/it]
+
+input_ids.shape: torch.Size([1, 2038])
+
+cleared cache.
+ 82%|████████▎ | 165/200 [55:55<10:25, 17.86s/it]
+
+input_ids.shape: torch.Size([1, 4518])
+
+cleared cache.
+ 83%|████████▎ | 166/200 [56:02<08:16, 14.61s/it]
+
+input_ids.shape: torch.Size([1, 2998])
+
+cleared cache.
+ 84%|████████▎ | 167/200 [56:08<06:31, 11.87s/it]
+
+input_ids.shape: torch.Size([1, 18851])
+
+cleared cache.
+ 84%|████████▍ | 168/200 [56:39<09:21, 17.56s/it]
+
+input_ids.shape: torch.Size([1, 21863])
+
+cleared cache.
+ 84%|████████▍ | 169/200 [57:13<11:35, 22.43s/it]
+
+input_ids.shape: torch.Size([1, 3199])
+
+cleared cache.
+ 85%|████████▌ | 170/200 [57:14<08:07, 16.25s/it]
+
+input_ids.shape: torch.Size([1, 14555])
+
+cleared cache.
+ 86%|████████▌ | 171/200 [57:42<09:29, 19.65s/it]
+
+input_ids.shape: torch.Size([1, 18993])
+
+cleared cache.
+ 86%|████████▌ | 172/200 [58:13<10:47, 23.14s/it]
+
+input_ids.shape: torch.Size([1, 18227])
+
+cleared cache.
+ 86%|████████▋ | 173/200 [58:44<11:25, 25.38s/it]
+
+input_ids.shape: torch.Size([1, 12226])
+
+cleared cache.
+ 87%|████████▋ | 174/200 [59:10<11:01, 25.46s/it]
+
+input_ids.shape: torch.Size([1, 9092])
+
+cleared cache.
+ 88%|████████▊ | 175/200 [59:19<08:35, 20.61s/it]
+
+input_ids.shape: torch.Size([1, 19371])
+
+cleared cache.
+ 88%|████████▊ | 176/200 [59:50<09:29, 23.72s/it]
+
+input_ids.shape: torch.Size([1, 12014])
+
+cleared cache.
+ 88%|████████▊ | 177/200 [1:00:15<09:16, 24.21s/it]
+
+input_ids.shape: torch.Size([1, 13280])
+
+cleared cache.
+ 89%|████████▉ | 178/200 [1:00:42<09:07, 24.87s/it]
+
+input_ids.shape: torch.Size([1, 3061])
+
+cleared cache.
+ 90%|████████▉ | 179/200 [1:00:47<06:39, 19.04s/it]
+
+input_ids.shape: torch.Size([1, 11660])
+
+cleared cache.
+ 90%|█████████ | 180/200 [1:00:59<05:38, 16.90s/it]
+
+input_ids.shape: torch.Size([1, 14971])
+
+cleared cache.
+ 90%|█████████ | 181/200 [1:01:27<06:25, 20.27s/it]
+
+input_ids.shape: torch.Size([1, 10773])
+
+cleared cache.
+ 91%|█████████ | 182/200 [1:01:38<05:13, 17.40s/it]
+
+input_ids.shape: torch.Size([1, 8603])
+
+cleared cache.
+ 92%|█████████▏| 183/200 [1:01:47<04:14, 14.98s/it]
+
+input_ids.shape: torch.Size([1, 6668])
+
+cleared cache.
+ 92%|█████████▏| 184/200 [1:02:01<03:55, 14.71s/it]
+
+input_ids.shape: torch.Size([1, 9634])
+
+cleared cache.
+ 92%|█████████▎| 185/200 [1:02:24<04:19, 17.28s/it]
+
+input_ids.shape: torch.Size([1, 12754])
+
+cleared cache.
+ 93%|█████████▎| 186/200 [1:02:50<04:38, 19.86s/it]
+
+input_ids.shape: torch.Size([1, 3799])
+
+cleared cache.
+ 94%|█████████▎| 187/200 [1:02:53<03:10, 14.67s/it]
+
+input_ids.shape: torch.Size([1, 21852])
+
+cleared cache.
+ 94%|█████████▍| 188/200 [1:03:26<04:03, 20.30s/it]
+
+input_ids.shape: torch.Size([1, 7195])
+
+cleared cache.
+ 94%|█████████▍| 189/200 [1:03:42<03:29, 19.04s/it]
+
+input_ids.shape: torch.Size([1, 19735])
+
+cleared cache.
+ 95%|█████████▌| 190/200 [1:04:01<03:09, 18.92s/it]
+
+input_ids.shape: torch.Size([1, 8471])
+
+cleared cache.
+ 96%|█████████▌| 191/200 [1:04:07<02:16, 15.11s/it]
+
+input_ids.shape: torch.Size([1, 9334])
+
+cleared cache.
+ 96%|█████████▌| 192/200 [1:04:30<02:19, 17.46s/it]
+
+input_ids.shape: torch.Size([1, 14517])
+
+cleared cache.
+ 96%|█████████▋| 193/200 [1:04:58<02:23, 20.48s/it]
+
+input_ids.shape: torch.Size([1, 2831])
+
+cleared cache.
+ 97%|█████████▋| 194/200 [1:05:03<01:34, 15.79s/it]
+
+input_ids.shape: torch.Size([1, 16322])
+
+cleared cache.
+ 98%|█████████▊| 195/200 [1:05:31<01:38, 19.69s/it]
+
+input_ids.shape: torch.Size([1, 12617])
+
+cleared cache.
+ 98%|█████████▊| 196/200 [1:05:57<01:26, 21.55s/it]
+
+input_ids.shape: torch.Size([1, 15882])
+
+cleared cache.
+ 98%|█████████▊| 197/200 [1:06:13<00:59, 19.68s/it]
+
+input_ids.shape: torch.Size([1, 10412])
+
+cleared cache.
+ 99%|█████████▉| 198/200 [1:06:37<00:42, 21.06s/it]
+
+input_ids.shape: torch.Size([1, 17630])
+
+cleared cache.
+100%|█████████▉| 199/200 [1:07:07<00:23, 23.68s/it]
+
+input_ids.shape: torch.Size([1, 3056])
+
+cleared cache.
+100%|██████████| 200/200 [1:07:08<00:00, 17.07s/it]100%|██████████| 200/200 [1:07:08<00:00, 20.14s/it]
+LongBench_samsum test 200
+01/01 07:48:31 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum]
+[2027-01-01 07:48:31,263] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 07:48:31,263] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+  0%|          | 0/200 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 9508])
+
+cleared cache.
+  0%|          | 1/200 [00:46<2:34:05, 46.46s/it]
+
+input_ids.shape: torch.Size([1, 2602])
+
+cleared cache.
+  1%|          | 2/200 [00:54<1:19:22, 24.05s/it]
+
+input_ids.shape: torch.Size([1, 13074])
+
+cleared cache.
+  2%|▏         | 3/200 [01:31<1:38:26, 29.98s/it]
+
+input_ids.shape: torch.Size([1, 8351])
+
+cleared cache.
+  2%|▏         | 4/200 [01:40<1:09:48, 21.37s/it]
+
+input_ids.shape: torch.Size([1, 9891])
+
+cleared cache.
+  2%|▎         | 5/200 [02:26<1:39:18, 30.55s/it]
+
+input_ids.shape: torch.Size([1, 14255])
+
+cleared cache.
+  3%|▎         | 6/200 [03:17<2:00:24, 37.24s/it]
+
+input_ids.shape: torch.Size([1, 16718])
+
+cleared cache.
+  4%|▎         | 7/200 [04:08<2:14:54, 41.94s/it]
+
+input_ids.shape: torch.Size([1, 16622])
+
+cleared cache.
+  4%|▍         | 8/200 [05:02<2:25:53, 45.59s/it]
+
+input_ids.shape: torch.Size([1, 11541])
+
+cleared cache.
+  4%|▍         | 9/200 [05:37<2:14:59, 42.40s/it]
+
+input_ids.shape: torch.Size([1, 3049])
+
+cleared cache.
+  5%|▌         | 10/200 [05:55<1:50:44, 34.97s/it]
+
+input_ids.shape: torch.Size([1, 9875])
+
+cleared cache.
+  6%|▌         | 11/200 [06:30<1:49:49, 34.86s/it]
+
+input_ids.shape: torch.Size([1, 9677])
+
+cleared cache.
+  6%|▌         | 12/200 [07:17<2:00:59, 38.62s/it]
+
+input_ids.shape: torch.Size([1, 5090])
+
+cleared cache.
+  6%|▋         | 13/200 [07:38<1:43:19, 33.15s/it]
+
+input_ids.shape: torch.Size([1, 13014])
+
+cleared cache.
+  7%|▋         | 14/200 [08:28<1:58:39, 38.28s/it]
+
+input_ids.shape: torch.Size([1, 11042])
+
+cleared cache.
+  8%|▊         | 15/200 [09:16<2:06:58, 41.18s/it]
+
+input_ids.shape: torch.Size([1, 9811])
+
+cleared cache.
+  8%|▊         | 16/200 [10:03<2:12:19, 43.15s/it]
+
+input_ids.shape: torch.Size([1, 4494])
+
+cleared cache.
+  8%|▊         | 17/200 [10:23<1:49:59, 36.06s/it]
+
+input_ids.shape: torch.Size([1, 3156])
+
+cleared cache.
+  9%|▉         | 18/200 [10:42<1:33:29, 30.82s/it]
+
+input_ids.shape: torch.Size([1, 14436])
+
+cleared cache.
+ 10%|▉         | 19/200 [11:33<1:51:19, 36.91s/it]
+
+input_ids.shape: torch.Size([1, 4746])
+
+cleared cache.
+ 10%|█         | 20/200 [11:54<1:36:43, 32.24s/it]
+
+input_ids.shape: torch.Size([1, 16232])
+
+cleared cache.
+ 10%|█         | 21/200 [12:47<1:54:37, 38.42s/it]
+
+input_ids.shape: torch.Size([1, 15896])
+
+cleared cache.
+ 11%|█         | 22/200 [13:26<1:54:23, 38.56s/it]
+
+input_ids.shape: torch.Size([1, 3271])
+
+cleared cache.
+ 12%|█▏        | 23/200 [13:45<1:36:16, 32.63s/it]
+
+input_ids.shape: torch.Size([1, 6967])
+
+cleared cache.
+ 12%|█▏        | 24/200 [14:12<1:30:37, 30.90s/it]
+
+input_ids.shape: torch.Size([1, 13971])
+
+cleared cache.
+ 12%|█▎        | 25/200 [14:49<1:35:41, 32.81s/it]
+
+input_ids.shape: torch.Size([1, 4775])
+
+cleared cache.
+ 13%|█▎        | 26/200 [14:59<1:15:41, 26.10s/it]
+
+input_ids.shape: torch.Size([1, 10222])
+
+cleared cache.
+ 14%|█▎        | 27/200 [15:46<1:33:24, 32.39s/it]
+
+input_ids.shape: torch.Size([1, 13634])
+
+cleared cache.
+ 14%|█▍        | 28/200 [16:35<1:47:13, 37.40s/it]
+
+input_ids.shape: torch.Size([1, 9462])
+
+cleared cache.
+ 14%|█▍        | 29/200 [16:58<1:33:46, 32.90s/it]
+
+input_ids.shape: torch.Size([1, 18047])
+
+cleared cache.
+ 15%|█▌        | 30/200 [17:52<1:51:30, 39.36s/it]
+
+input_ids.shape: torch.Size([1, 5453])
+
+cleared cache.
+ 16%|█▌        | 31/200 [18:04<1:27:22, 31.02s/it]
+
+input_ids.shape: torch.Size([1, 6397])
+
+cleared cache.
+ 16%|█▌        | 32/200 [18:29<1:21:56, 29.27s/it]
+
+input_ids.shape: torch.Size([1, 6793])
+
+cleared cache.
+ 16%|█▋        | 33/200 [18:56<1:19:37, 28.61s/it]
+
+input_ids.shape: torch.Size([1, 13864])
+
+cleared cache.
+ 17%|█▋        | 34/200 [19:47<1:37:22, 35.19s/it]
+
+input_ids.shape: torch.Size([1, 2048])
+
+cleared cache.
+ 18%|█▊        | 35/200 [20:04<1:22:08, 29.87s/it]
+
+input_ids.shape: torch.Size([1, 14545])
+
+cleared cache.
+ 18%|█▊        | 36/200 [20:54<1:38:26, 36.02s/it]
+
+input_ids.shape: torch.Size([1, 12933])
+
+cleared cache.
+ 18%|█▊        | 37/200 [21:31<1:38:15, 36.17s/it]
+
+input_ids.shape: torch.Size([1, 14682])
+
+cleared cache.
+ 19%|█▉        | 38/200 [22:00<1:31:53, 34.04s/it]
+
+input_ids.shape: torch.Size([1, 12134])
+
+cleared cache.
+ 20%|█▉        | 39/200 [22:49<1:43:11, 38.46s/it]
+
+input_ids.shape: torch.Size([1, 3923])
+
+cleared cache.
+ 20%|██        | 40/200 [23:01<1:21:32, 30.58s/it]
+
+input_ids.shape: torch.Size([1, 4742])
+
+cleared cache.
+ 20%|██        | 41/200 [23:22<1:13:42, 27.82s/it]
+
+input_ids.shape: torch.Size([1, 1754])
+
+cleared cache.
+ 21%|██        | 42/200 [23:40<1:05:23, 24.83s/it]
+
+input_ids.shape: torch.Size([1, 7044])
+
+cleared cache.
+ 22%|██▏       | 43/200 [23:57<59:03, 22.57s/it]  
+
+input_ids.shape: torch.Size([1, 15333])
+
+cleared cache.
+ 22%|██▏       | 44/200 [24:49<1:21:08, 31.21s/it]
+
+input_ids.shape: torch.Size([1, 12155])
+
+cleared cache.
+ 22%|██▎       | 45/200 [25:37<1:33:48, 36.31s/it]
+
+input_ids.shape: torch.Size([1, 11593])
+
+cleared cache.
+ 23%|██▎       | 46/200 [26:25<1:42:10, 39.81s/it]
+
+input_ids.shape: torch.Size([1, 2421])
+
+cleared cache.
+ 24%|██▎       | 47/200 [26:43<1:25:03, 33.36s/it]
+
+input_ids.shape: torch.Size([1, 7270])
+
+cleared cache.
+ 24%|██▍       | 48/200 [26:58<1:10:25, 27.80s/it]
+
+input_ids.shape: torch.Size([1, 1749])
+
+cleared cache.
+ 24%|██▍       | 49/200 [27:02<51:47, 20.58s/it]  
+
+input_ids.shape: torch.Size([1, 11621])
+
+cleared cache.
+ 25%|██▌       | 50/200 [27:50<1:12:25, 28.97s/it]
+
+input_ids.shape: torch.Size([1, 3999])
+
+cleared cache.
+ 26%|██▌       | 51/200 [27:57<55:08, 22.21s/it]  
+
+input_ids.shape: torch.Size([1, 14863])
+
+cleared cache.
+ 26%|██▌       | 52/200 [28:34<1:05:56, 26.73s/it]
+
+input_ids.shape: torch.Size([1, 13996])
+
+cleared cache.
+ 26%|██▋       | 53/200 [29:24<1:22:26, 33.65s/it]
+
+input_ids.shape: torch.Size([1, 12685])
+
+cleared cache.
+ 27%|██▋       | 54/200 [29:59<1:22:46, 34.02s/it]
+
+input_ids.shape: torch.Size([1, 3556])
+
+cleared cache.
+ 28%|██▊       | 55/200 [30:02<1:00:04, 24.86s/it]
+
+input_ids.shape: torch.Size([1, 10480])
+
+cleared cache.
+ 28%|██▊       | 56/200 [30:49<1:15:08, 31.31s/it]
+
+input_ids.shape: torch.Size([1, 16522])
+
+cleared cache.
+ 28%|██▊       | 57/200 [31:28<1:20:07, 33.62s/it]
+
+input_ids.shape: torch.Size([1, 2063])
+
+cleared cache.
+ 29%|██▉       | 58/200 [31:46<1:08:41, 29.03s/it]
+
+input_ids.shape: torch.Size([1, 4684])
+
+cleared cache.
+ 30%|██▉       | 59/200 [32:07<1:02:43, 26.69s/it]
+
+input_ids.shape: torch.Size([1, 15938])
+
+cleared cache.
+ 30%|███       | 60/200 [33:01<1:20:55, 34.68s/it]
+
+input_ids.shape: torch.Size([1, 3607])
+
+cleared cache.
+ 30%|███       | 61/200 [33:20<1:09:40, 30.07s/it]
+
+input_ids.shape: torch.Size([1, 14524])
+
+cleared cache.
+ 31%|███       | 62/200 [34:11<1:23:27, 36.29s/it]
+
+input_ids.shape: torch.Size([1, 6079])
+
+cleared cache.
+ 32%|███▏      | 63/200 [34:34<1:13:59, 32.41s/it]
+
+input_ids.shape: torch.Size([1, 8439])
+
+cleared cache.
+ 32%|███▏      | 64/200 [35:20<1:22:25, 36.36s/it]
+
+input_ids.shape: torch.Size([1, 13152])
+
+cleared cache.
+ 32%|███▎      | 65/200 [36:09<1:30:51, 40.38s/it]
+
+input_ids.shape: torch.Size([1, 13870])
+
+cleared cache.
+ 33%|███▎      | 66/200 [37:00<1:37:15, 43.55s/it]
+
+input_ids.shape: torch.Size([1, 2431])
+
+cleared cache.
+ 34%|███▎      | 67/200 [37:05<1:10:58, 32.02s/it]
+
+input_ids.shape: torch.Size([1, 9930])
+
+cleared cache.
+ 34%|███▍      | 68/200 [37:53<1:20:44, 36.70s/it]
+
+input_ids.shape: torch.Size([1, 9121])
+
+cleared cache.
+ 34%|███▍      | 69/200 [38:39<1:26:08, 39.45s/it]
+
+input_ids.shape: torch.Size([1, 1410])
+
+cleared cache.
+ 35%|███▌      | 70/200 [38:58<1:12:26, 33.43s/it]
+
+input_ids.shape: torch.Size([1, 10978])
+
+cleared cache.
+ 36%|███▌      | 71/200 [39:47<1:21:26, 37.88s/it]
+
+input_ids.shape: torch.Size([1, 8973])
+
+cleared cache.
+ 36%|███▌      | 72/200 [40:20<1:17:48, 36.47s/it]
+
+input_ids.shape: torch.Size([1, 3081])
+
+cleared cache.
+ 36%|███▋      | 73/200 [40:26<58:01, 27.41s/it]  
+
+input_ids.shape: torch.Size([1, 8489])
+
+cleared cache.
+ 37%|███▋      | 74/200 [41:11<1:08:39, 32.69s/it]
+
+input_ids.shape: torch.Size([1, 9713])
+
+cleared cache.
+ 38%|███▊      | 75/200 [41:58<1:16:51, 36.89s/it]
+
+input_ids.shape: torch.Size([1, 4658])
+
+cleared cache.
+ 38%|███▊      | 76/200 [42:19<1:06:21, 32.11s/it]
+
+input_ids.shape: torch.Size([1, 14086])
+
+cleared cache.
+ 38%|███▊      | 77/200 [42:55<1:08:40, 33.50s/it]
+
+input_ids.shape: torch.Size([1, 13684])
+
+cleared cache.
+ 39%|███▉      | 78/200 [43:45<1:17:47, 38.26s/it]
+
+input_ids.shape: torch.Size([1, 8183])
+
+cleared cache.
+ 40%|███▉      | 79/200 [44:02<1:04:11, 31.83s/it]
+
+input_ids.shape: torch.Size([1, 15351])
+
+cleared cache.
+ 40%|████      | 80/200 [44:53<1:15:14, 37.62s/it]
+
+input_ids.shape: torch.Size([1, 7178])
+
+cleared cache.
+ 40%|████      | 81/200 [45:09<1:01:59, 31.26s/it]
+
+input_ids.shape: torch.Size([1, 16609])
+
+cleared cache.
+ 41%|████      | 82/200 [46:01<1:13:29, 37.37s/it]
+
+input_ids.shape: torch.Size([1, 6536])
+
+cleared cache.
+ 42%|████▏     | 83/200 [46:26<1:05:33, 33.62s/it]
+
+input_ids.shape: torch.Size([1, 6143])
+
+cleared cache.
+ 42%|████▏     | 84/200 [46:49<59:08, 30.59s/it]  
+
+input_ids.shape: torch.Size([1, 12878])
+
+cleared cache.
+ 42%|████▎     | 85/200 [47:22<1:00:01, 31.31s/it]
+
+input_ids.shape: torch.Size([1, 3725])
+
+cleared cache.
+ 43%|████▎     | 86/200 [47:30<46:10, 24.30s/it]  
+
+input_ids.shape: torch.Size([1, 3228])
+
+cleared cache.
+ 44%|████▎     | 87/200 [47:49<42:45, 22.71s/it]
+
+input_ids.shape: torch.Size([1, 3168])
+
+cleared cache.
+ 44%|████▍     | 88/200 [48:08<40:07, 21.50s/it]
+
+input_ids.shape: torch.Size([1, 10425])
+
+cleared cache.
+ 44%|████▍     | 89/200 [48:55<53:56, 29.16s/it]
+
+input_ids.shape: torch.Size([1, 12060])
+
+cleared cache.
+ 45%|████▌     | 90/200 [49:31<57:09, 31.18s/it]
+
+input_ids.shape: torch.Size([1, 2586])
+
+cleared cache.
+ 46%|████▌     | 91/200 [49:49<49:21, 27.17s/it]
+
+input_ids.shape: torch.Size([1, 9297])
+
+cleared cache.
+ 46%|████▌     | 92/200 [50:35<59:03, 32.81s/it]
+
+input_ids.shape: torch.Size([1, 14082])
+
+cleared cache.
+ 46%|████▋     | 93/200 [51:12<1:00:52, 34.14s/it]
+
+input_ids.shape: torch.Size([1, 9159])
+
+cleared cache.
+ 47%|████▋     | 94/200 [51:58<1:06:49, 37.82s/it]
+
+input_ids.shape: torch.Size([1, 11704])
+
+cleared cache.
+ 48%|████▊     | 95/200 [52:46<1:11:36, 40.92s/it]
+
+input_ids.shape: torch.Size([1, 17884])
+
+cleared cache.
+ 48%|████▊     | 96/200 [53:39<1:17:01, 44.44s/it]
+
+input_ids.shape: torch.Size([1, 5828])
+
+cleared cache.
+ 48%|████▊     | 97/200 [54:02<1:05:22, 38.08s/it]
+
+input_ids.shape: torch.Size([1, 15019])
+
+cleared cache.
+ 49%|████▉     | 98/200 [54:54<1:11:31, 42.08s/it]
+
+input_ids.shape: torch.Size([1, 2413])
+
+cleared cache.
+ 50%|████▉     | 99/200 [55:00<52:35, 31.24s/it]  
+
+input_ids.shape: torch.Size([1, 10284])
+
+cleared cache.
+ 50%|█████     | 100/200 [55:20<46:29, 27.90s/it]
+
+input_ids.shape: torch.Size([1, 12920])
+
+cleared cache.
+ 50%|█████     | 101/200 [56:09<56:45, 34.40s/it]
+
+input_ids.shape: torch.Size([1, 11683])
+
+cleared cache.
+ 51%|█████     | 102/200 [56:37<52:47, 32.32s/it]
+
+input_ids.shape: torch.Size([1, 10051])
+
+cleared cache.
+ 52%|█████▏    | 103/200 [56:57<46:33, 28.80s/it]
+
+input_ids.shape: torch.Size([1, 3134])
+
+cleared cache.
+ 52%|█████▏    | 104/200 [57:16<41:03, 25.66s/it]
+
+input_ids.shape: torch.Size([1, 2945])
+
+cleared cache.
+ 52%|█████▎    | 105/200 [57:20<30:25, 19.22s/it]
+
+input_ids.shape: torch.Size([1, 9263])
+
+cleared cache.
+ 53%|█████▎    | 106/200 [58:06<42:56, 27.41s/it]
+
+input_ids.shape: torch.Size([1, 5252])
+
+cleared cache.
+ 54%|█████▎    | 107/200 [58:28<39:53, 25.74s/it]
+
+input_ids.shape: torch.Size([1, 8135])
+
+cleared cache.
+ 54%|█████▍    | 108/200 [59:04<44:00, 28.70s/it]
+
+input_ids.shape: torch.Size([1, 7820])
+
+cleared cache.
+ 55%|█████▍    | 109/200 [59:35<44:44, 29.50s/it]
+
+input_ids.shape: torch.Size([1, 6939])
+
+cleared cache.
+ 55%|█████▌    | 110/200 [1:00:02<42:52, 28.58s/it]
+
+input_ids.shape: torch.Size([1, 5662])
+
+cleared cache.
+ 56%|█████▌    | 111/200 [1:00:17<36:32, 24.64s/it]
+
+input_ids.shape: torch.Size([1, 12679])
+
+cleared cache.
+ 56%|█████▌    | 112/200 [1:00:25<28:57, 19.74s/it]
+
+input_ids.shape: torch.Size([1, 8429])
+
+cleared cache.
+ 56%|█████▋    | 113/200 [1:01:11<39:51, 27.49s/it]
+
+input_ids.shape: torch.Size([1, 5883])
+
+cleared cache.
+ 57%|█████▋    | 114/200 [1:01:34<37:35, 26.23s/it]
+
+input_ids.shape: torch.Size([1, 6142])
+
+cleared cache.
+ 57%|█████▊    | 115/200 [1:01:58<36:01, 25.43s/it]
+
+input_ids.shape: torch.Size([1, 3285])
+
+cleared cache.
+ 58%|█████▊    | 116/200 [1:02:04<27:43, 19.80s/it]
+
+input_ids.shape: torch.Size([1, 3310])
+
+cleared cache.
+ 58%|█████▊    | 117/200 [1:02:24<27:09, 19.64s/it]
+
+input_ids.shape: torch.Size([1, 17165])
+
+cleared cache.
+ 59%|█████▉    | 118/200 [1:03:04<35:16, 25.81s/it]
+
+input_ids.shape: torch.Size([1, 7508])
+
+cleared cache.
+ 60%|█████▉    | 119/200 [1:03:25<33:00, 24.45s/it]
+
+input_ids.shape: torch.Size([1, 6413])
+
+cleared cache.
+ 60%|██████    | 120/200 [1:03:50<32:46, 24.58s/it]
+
+input_ids.shape: torch.Size([1, 7076])
+
+cleared cache.
+ 60%|██████    | 121/200 [1:04:02<27:10, 20.65s/it]
+
+input_ids.shape: torch.Size([1, 5130])
+
+cleared cache.
+ 61%|██████    | 122/200 [1:04:23<27:17, 20.99s/it]
+
+input_ids.shape: torch.Size([1, 10578])
+
+cleared cache.
+ 62%|██████▏   | 123/200 [1:05:10<36:57, 28.80s/it]
+
+input_ids.shape: torch.Size([1, 16052])
+
+cleared cache.
+ 62%|██████▏   | 124/200 [1:06:02<45:03, 35.58s/it]
+
+input_ids.shape: torch.Size([1, 4919])
+
+cleared cache.
+ 62%|██████▎   | 125/200 [1:06:23<39:11, 31.36s/it]
+
+input_ids.shape: torch.Size([1, 5760])
+
+cleared cache.
+ 63%|██████▎   | 126/200 [1:06:47<35:47, 29.02s/it]
+
+input_ids.shape: torch.Size([1, 15688])
+
+cleared cache.
+ 64%|██████▎   | 127/200 [1:07:39<43:51, 36.04s/it]
+
+input_ids.shape: torch.Size([1, 14183])
+
+cleared cache.
+ 64%|██████▍   | 128/200 [1:08:29<48:16, 40.23s/it]
+
+input_ids.shape: torch.Size([1, 4465])
+
+cleared cache.
+ 64%|██████▍   | 129/200 [1:08:36<35:49, 30.27s/it]
+
+input_ids.shape: torch.Size([1, 1986])
+
+cleared cache.
+ 65%|██████▌   | 130/200 [1:08:42<26:39, 22.86s/it]
+
+input_ids.shape: torch.Size([1, 3425])
+
+cleared cache.
+ 66%|██████▌   | 131/200 [1:08:47<20:02, 17.43s/it]
+
+input_ids.shape: torch.Size([1, 9346])
+
+cleared cache.
+ 66%|██████▌   | 132/200 [1:08:59<18:05, 15.97s/it]
+
+input_ids.shape: torch.Size([1, 13712])
+
+cleared cache.
+ 66%|██████▋   | 133/200 [1:09:36<24:44, 22.16s/it]
+
+input_ids.shape: torch.Size([1, 12505])
+
+cleared cache.
+ 67%|██████▋   | 134/200 [1:10:25<33:28, 30.43s/it]
+
+input_ids.shape: torch.Size([1, 9592])
+
+cleared cache.
+ 68%|██████▊   | 135/200 [1:10:49<30:49, 28.45s/it]
+
+input_ids.shape: torch.Size([1, 13963])
+
+cleared cache.
+ 68%|██████▊   | 136/200 [1:11:27<33:16, 31.19s/it]
+
+input_ids.shape: torch.Size([1, 2896])
+
+cleared cache.
+ 68%|██████▊   | 137/200 [1:11:45<28:36, 27.24s/it]
+
+input_ids.shape: torch.Size([1, 2471])
+
+cleared cache.
+ 69%|██████▉   | 138/200 [1:12:02<25:07, 24.32s/it]
+
+input_ids.shape: torch.Size([1, 5211])
+
+cleared cache.
+ 70%|██████▉   | 139/200 [1:12:25<24:06, 23.71s/it]
+
+input_ids.shape: torch.Size([1, 5059])
+
+cleared cache.
+ 70%|███████   | 140/200 [1:12:36<19:55, 19.93s/it]
+
+input_ids.shape: torch.Size([1, 16667])
+
+cleared cache.
+ 70%|███████   | 141/200 [1:13:15<25:24, 25.84s/it]
+
+input_ids.shape: torch.Size([1, 14681])
+
+cleared cache.
+ 71%|███████   | 142/200 [1:14:07<32:19, 33.43s/it]
+
+input_ids.shape: torch.Size([1, 4894])
+
+cleared cache.
+ 72%|███████▏  | 143/200 [1:14:28<28:20, 29.83s/it]
+
+input_ids.shape: torch.Size([1, 5734])
+
+cleared cache.
+ 72%|███████▏  | 144/200 [1:14:37<22:01, 23.60s/it]
+
+input_ids.shape: torch.Size([1, 10360])
+
+cleared cache.
+ 72%|███████▎  | 145/200 [1:15:24<28:09, 30.71s/it]
+
+input_ids.shape: torch.Size([1, 10534])
+
+cleared cache.
+ 73%|███████▎  | 146/200 [1:16:12<32:08, 35.72s/it]
+
+input_ids.shape: torch.Size([1, 9769])
+
+cleared cache.
+ 74%|███████▎  | 147/200 [1:16:59<34:38, 39.21s/it]
+
+input_ids.shape: torch.Size([1, 10349])
+
+cleared cache.
+ 74%|███████▍  | 148/200 [1:17:21<29:24, 33.93s/it]
+
+input_ids.shape: torch.Size([1, 17043])
+
+cleared cache.
+ 74%|███████▍  | 149/200 [1:18:01<30:21, 35.72s/it]
+
+input_ids.shape: torch.Size([1, 13392])
+
+cleared cache.
+ 75%|███████▌  | 150/200 [1:18:51<33:21, 40.04s/it]
+
+input_ids.shape: torch.Size([1, 2672])
+
+cleared cache.
+ 76%|███████▌  | 151/200 [1:19:09<27:19, 33.46s/it]
+
+input_ids.shape: torch.Size([1, 10571])
+
+cleared cache.
+ 76%|███████▌  | 152/200 [1:19:56<30:09, 37.69s/it]
+
+input_ids.shape: torch.Size([1, 13411])
+
+cleared cache.
+ 76%|███████▋  | 153/200 [1:20:46<32:24, 41.38s/it]
+
+input_ids.shape: torch.Size([1, 9318])
+
+cleared cache.
+ 77%|███████▋  | 154/200 [1:21:14<28:27, 37.11s/it]
+
+input_ids.shape: torch.Size([1, 10424])
+
+cleared cache.
+ 78%|███████▊  | 155/200 [1:21:59<29:47, 39.72s/it]
+
+input_ids.shape: torch.Size([1, 2867])
+
+cleared cache.
+ 78%|███████▊  | 156/200 [1:22:17<24:21, 33.22s/it]
+
+input_ids.shape: torch.Size([1, 13204])
+
+cleared cache.
+ 78%|███████▊  | 157/200 [1:22:53<24:16, 33.87s/it]
+
+input_ids.shape: torch.Size([1, 12202])
+
+cleared cache.
+ 79%|███████▉  | 158/200 [1:23:43<27:05, 38.71s/it]
+
+input_ids.shape: torch.Size([1, 7452])
+
+cleared cache.
+ 80%|███████▉  | 159/200 [1:24:12<24:30, 35.86s/it]
+
+input_ids.shape: torch.Size([1, 4195])
+
+cleared cache.
+ 80%|████████  | 160/200 [1:24:32<20:45, 31.13s/it]
+
+input_ids.shape: torch.Size([1, 16330])
+
+cleared cache.
+ 80%|████████  | 161/200 [1:25:25<24:23, 37.53s/it]
+
+input_ids.shape: torch.Size([1, 5474])
+
+cleared cache.
+ 81%|████████  | 162/200 [1:25:38<19:05, 30.15s/it]
+
+input_ids.shape: torch.Size([1, 11722])
+
+cleared cache.
+ 82%|████████▏ | 163/200 [1:26:26<21:57, 35.61s/it]
+
+input_ids.shape: torch.Size([1, 7811])
+
+cleared cache.
+ 82%|████████▏ | 164/200 [1:26:58<20:40, 34.46s/it]
+
+input_ids.shape: torch.Size([1, 14398])
+
+cleared cache.
+ 82%|████████▎ | 165/200 [1:27:49<23:06, 39.60s/it]
+
+input_ids.shape: torch.Size([1, 2950])
+
+cleared cache.
+ 83%|████████▎ | 166/200 [1:28:08<18:55, 33.38s/it]
+
+input_ids.shape: torch.Size([1, 15531])
+
+cleared cache.
+ 84%|████████▎ | 167/200 [1:29:00<21:21, 38.83s/it]
+
+input_ids.shape: torch.Size([1, 11210])
+
+cleared cache.
+ 84%|████████▍ | 168/200 [1:29:47<22:01, 41.28s/it]
+
+input_ids.shape: torch.Size([1, 5417])
+
+cleared cache.
+ 84%|████████▍ | 169/200 [1:30:09<18:25, 35.66s/it]
+
+input_ids.shape: torch.Size([1, 10095])
+
+cleared cache.
+ 85%|████████▌ | 170/200 [1:30:57<19:37, 39.25s/it]
+
+input_ids.shape: torch.Size([1, 14519])
+
+cleared cache.
+ 86%|████████▌ | 171/200 [1:31:47<20:34, 42.58s/it]
+
+input_ids.shape: torch.Size([1, 2905])
+
+cleared cache.
+ 86%|████████▌ | 172/200 [1:32:05<16:27, 35.28s/it]
+
+input_ids.shape: torch.Size([1, 10719])
+
+cleared cache.
+ 86%|████████▋ | 173/200 [1:32:54<17:40, 39.26s/it]
+
+input_ids.shape: torch.Size([1, 14966])
+
+cleared cache.
+ 87%|████████▋ | 174/200 [1:33:44<18:24, 42.50s/it]
+
+input_ids.shape: torch.Size([1, 6016])
+
+cleared cache.
+ 88%|████████▊ | 175/200 [1:34:07<15:18, 36.76s/it]
+
+input_ids.shape: torch.Size([1, 4130])
+
+cleared cache.
+ 88%|████████▊ | 176/200 [1:34:27<12:39, 31.65s/it]
+
+input_ids.shape: torch.Size([1, 12872])
+
+cleared cache.
+ 88%|████████▊ | 177/200 [1:35:17<14:15, 37.22s/it]
+
+input_ids.shape: torch.Size([1, 5263])
+
+cleared cache.
+ 89%|████████▉ | 178/200 [1:35:40<12:02, 32.84s/it]
+
+input_ids.shape: torch.Size([1, 16142])
+
+cleared cache.
+ 90%|████████▉ | 179/200 [1:36:19<12:09, 34.73s/it]
+
+input_ids.shape: torch.Size([1, 4373])
+
+cleared cache.
+ 90%|█████████ | 180/200 [1:36:40<10:08, 30.44s/it]
+
+input_ids.shape: torch.Size([1, 14652])
+
+cleared cache.
+ 90%|█████████ | 181/200 [1:37:30<11:35, 36.60s/it]
+
+input_ids.shape: torch.Size([1, 4153])
+
+cleared cache.
+ 91%|█████████ | 182/200 [1:37:51<09:29, 31.65s/it]
+
+input_ids.shape: torch.Size([1, 11335])
+
+cleared cache.
+ 92%|█████████▏| 183/200 [1:38:40<10:26, 36.85s/it]
+
+input_ids.shape: torch.Size([1, 5967])
+
+cleared cache.
+ 92%|█████████▏| 184/200 [1:38:50<07:43, 28.98s/it]
+
+input_ids.shape: torch.Size([1, 4057])
+
+cleared cache.
+ 92%|█████████▎| 185/200 [1:38:57<05:34, 22.31s/it]
+
+input_ids.shape: torch.Size([1, 11785])
+
+cleared cache.
+ 93%|█████████▎| 186/200 [1:39:33<06:09, 26.42s/it]
+
+input_ids.shape: torch.Size([1, 15031])
+
+cleared cache.
+ 94%|█████████▎| 187/200 [1:40:24<07:20, 33.89s/it]
+
+input_ids.shape: torch.Size([1, 8519])
+
+cleared cache.
+ 94%|█████████▍| 188/200 [1:41:11<07:31, 37.61s/it]
+
+input_ids.shape: torch.Size([1, 4980])
+
+cleared cache.
+ 94%|█████████▍| 189/200 [1:41:32<05:58, 32.63s/it]
+
+input_ids.shape: torch.Size([1, 12352])
+
+cleared cache.
+ 95%|█████████▌| 190/200 [1:42:22<06:18, 37.86s/it]
+
+input_ids.shape: torch.Size([1, 5536])
+
+cleared cache.
+ 96%|█████████▌| 191/200 [1:42:44<04:59, 33.23s/it]
+
+input_ids.shape: torch.Size([1, 14409])
+
+cleared cache.
+ 96%|█████████▌| 192/200 [1:43:34<05:06, 38.37s/it]
+
+input_ids.shape: torch.Size([1, 7981])
+
+cleared cache.
+ 96%|█████████▋| 193/200 [1:44:06<04:13, 36.18s/it]
+
+input_ids.shape: torch.Size([1, 8683])
+
+cleared cache.
+ 97%|█████████▋| 194/200 [1:44:33<03:21, 33.55s/it]
+
+input_ids.shape: torch.Size([1, 1752])
+
+cleared cache.
+ 98%|█████████▊| 195/200 [1:44:37<02:03, 24.66s/it]
+
+input_ids.shape: torch.Size([1, 13788])
+
+cleared cache.
+ 98%|█████████▊| 196/200 [1:45:28<02:10, 32.55s/it]
+
+input_ids.shape: torch.Size([1, 11821])
+
+cleared cache.
+ 98%|█████████▊| 197/200 [1:46:15<01:50, 36.91s/it]
+
+input_ids.shape: torch.Size([1, 16675])
+
+cleared cache.
+ 99%|█████████▉| 198/200 [1:47:07<01:23, 41.59s/it]
+
+input_ids.shape: torch.Size([1, 8272])
+
+cleared cache.
+100%|█████████▉| 199/200 [1:47:29<00:35, 35.46s/it]
+
+input_ids.shape: torch.Size([1, 15779])
+
+cleared cache.
+100%|██████████| 200/200 [1:48:20<00:00, 40.37s/it]100%|██████████| 200/200 [1:48:20<00:00, 32.50s/it]
+LongBench_lsht test 200
+01/01 09:36:57 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]
+[2027-01-01 09:36:57,109] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 09:36:57,109] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+  0%|          | 0/200 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 10002])
+
+cleared cache.
+  0%|          | 1/200 [00:18<1:00:15, 18.17s/it]
+
+input_ids.shape: torch.Size([1, 12823])
+
+cleared cache.
+  1%|          | 2/200 [00:38<1:04:34, 19.57s/it]
+
+input_ids.shape: torch.Size([1, 13244])
+
+cleared cache.
+  2%|▏         | 3/200 [01:13<1:26:35, 26.37s/it]
+
+input_ids.shape: torch.Size([1, 14327])
+
+cleared cache.
+  2%|▏         | 4/200 [01:47<1:36:49, 29.64s/it]
+
+input_ids.shape: torch.Size([1, 8879])
+
+cleared cache.
+  2%|▎         | 5/200 [02:19<1:38:12, 30.22s/it]
+
+input_ids.shape: torch.Size([1, 8146])
+
+cleared cache.
+  3%|▎         | 6/200 [02:42<1:30:02, 27.85s/it]
+
+input_ids.shape: torch.Size([1, 11788])
+
+cleared cache.
+  4%|▎         | 7/200 [03:01<1:20:24, 25.00s/it]
+
+input_ids.shape: torch.Size([1, 7150])
+
+cleared cache.
+  4%|▍         | 8/200 [03:11<1:05:01, 20.32s/it]
+
+input_ids.shape: torch.Size([1, 12601])
+
+cleared cache.
+  4%|▍         | 9/200 [03:46<1:18:38, 24.71s/it]
+
+input_ids.shape: torch.Size([1, 20450])
+
+cleared cache.
+  5%|▌         | 10/200 [04:26<1:33:34, 29.55s/it]
+
+input_ids.shape: torch.Size([1, 20957])
+
+cleared cache.
+  6%|▌         | 11/200 [05:07<1:43:39, 32.91s/it]
+
+input_ids.shape: torch.Size([1, 20009])
+
+cleared cache.
+  6%|▌         | 12/200 [05:47<1:50:31, 35.28s/it]
+
+input_ids.shape: torch.Size([1, 13256])
+
+cleared cache.
+  6%|▋         | 13/200 [06:22<1:49:17, 35.07s/it]
+
+input_ids.shape: torch.Size([1, 15514])
+
+cleared cache.
+  7%|▋         | 14/200 [06:46<1:38:05, 31.64s/it]
+
+input_ids.shape: torch.Size([1, 22174])
+
+cleared cache.
+  8%|▊         | 15/200 [07:15<1:35:35, 31.00s/it]
+
+input_ids.shape: torch.Size([1, 16039])
+
+cleared cache.
+  8%|▊         | 16/200 [07:52<1:40:08, 32.65s/it]
+
+input_ids.shape: torch.Size([1, 18309])
+
+cleared cache.
+  8%|▊         | 17/200 [08:17<1:33:24, 30.62s/it]
+
+input_ids.shape: torch.Size([1, 13727])
+
+cleared cache.
+  9%|▉         | 18/200 [08:39<1:24:47, 27.95s/it]
+
+input_ids.shape: torch.Size([1, 9617])
+
+cleared cache.
+ 10%|▉         | 19/200 [08:58<1:15:44, 25.11s/it]
+
+input_ids.shape: torch.Size([1, 10635])
+
+cleared cache.
+ 10%|█         | 20/200 [09:02<56:39, 18.89s/it]  
+
+input_ids.shape: torch.Size([1, 6229])
+
+cleared cache.
+ 10%|█         | 21/200 [09:10<46:48, 15.69s/it]
+
+input_ids.shape: torch.Size([1, 10188])
+
+cleared cache.
+ 11%|█         | 22/200 [09:42<1:01:07, 20.60s/it]
+
+input_ids.shape: torch.Size([1, 11532])
+
+cleared cache.
+ 12%|█▏        | 23/200 [10:02<1:00:16, 20.43s/it]
+
+input_ids.shape: torch.Size([1, 5117])
+
+cleared cache.
+ 12%|█▏        | 24/200 [10:07<46:06, 15.72s/it]  
+
+input_ids.shape: torch.Size([1, 16002])
+
+cleared cache.
+ 12%|█▎        | 25/200 [10:31<53:07, 18.21s/it]
+
+input_ids.shape: torch.Size([1, 12541])
+
+cleared cache.
+ 13%|█▎        | 26/200 [11:05<1:06:51, 23.05s/it]
+
+input_ids.shape: torch.Size([1, 9388])
+
+cleared cache.
+ 14%|█▎        | 27/200 [11:37<1:13:50, 25.61s/it]
+
+input_ids.shape: torch.Size([1, 19100])
+
+cleared cache.
+ 14%|█▍        | 28/200 [12:04<1:14:09, 25.87s/it]
+
+input_ids.shape: torch.Size([1, 16163])
+
+cleared cache.
+ 14%|█▍        | 29/200 [12:40<1:23:12, 29.19s/it]
+
+input_ids.shape: torch.Size([1, 17319])
+
+cleared cache.
+ 15%|█▌        | 30/200 [13:18<1:29:25, 31.56s/it]
+
+input_ids.shape: torch.Size([1, 9549])
+
+cleared cache.
+ 16%|█▌        | 31/200 [13:49<1:28:23, 31.38s/it]
+
+input_ids.shape: torch.Size([1, 18671])
+
+cleared cache.
+ 16%|█▌        | 32/200 [14:28<1:34:45, 33.84s/it]
+
+input_ids.shape: torch.Size([1, 8662])
+
+cleared cache.
+ 16%|█▋        | 33/200 [14:58<1:31:11, 32.76s/it]
+
+input_ids.shape: torch.Size([1, 7336])
+
+cleared cache.
+ 17%|█▋        | 34/200 [15:19<1:20:24, 29.06s/it]
+
+input_ids.shape: torch.Size([1, 12468])
+
+cleared cache.
+ 18%|█▊        | 35/200 [15:53<1:23:52, 30.50s/it]
+
+input_ids.shape: torch.Size([1, 7549])
+
+cleared cache.
+ 18%|█▊        | 36/200 [16:13<1:15:11, 27.51s/it]
+
+input_ids.shape: torch.Size([1, 13957])
+
+cleared cache.
+ 18%|█▊        | 37/200 [16:36<1:10:52, 26.09s/it]
+
+input_ids.shape: torch.Size([1, 12172])
+
+cleared cache.
+ 19%|█▉        | 38/200 [16:56<1:05:54, 24.41s/it]
+
+input_ids.shape: torch.Size([1, 12100])
+
+cleared cache.
+ 20%|█▉        | 39/200 [17:30<1:12:53, 27.17s/it]
+
+input_ids.shape: torch.Size([1, 12515])
+
+cleared cache.
+ 20%|██        | 40/200 [18:03<1:17:10, 28.94s/it]
+
+input_ids.shape: torch.Size([1, 7579])
+
+cleared cache.
+ 20%|██        | 41/200 [18:16<1:03:38, 24.02s/it]
+
+input_ids.shape: torch.Size([1, 8688])
+
+cleared cache.
+ 21%|██        | 42/200 [18:31<56:17, 21.38s/it]  
+
+input_ids.shape: torch.Size([1, 9200])
+
+cleared cache.
+ 22%|██▏       | 43/200 [19:02<1:03:34, 24.30s/it]
+
+input_ids.shape: torch.Size([1, 8160])
+
+cleared cache.
+ 22%|██▏       | 44/200 [19:25<1:02:13, 23.93s/it]
+
+input_ids.shape: torch.Size([1, 15657])
+
+cleared cache.
+ 22%|██▎       | 45/200 [20:02<1:11:45, 27.78s/it]
+
+input_ids.shape: torch.Size([1, 16311])
+
+cleared cache.
+ 23%|██▎       | 46/200 [20:39<1:18:43, 30.67s/it]
+
+input_ids.shape: torch.Size([1, 6190])
+
+cleared cache.
+ 24%|██▎       | 47/200 [20:48<1:01:14, 24.01s/it]
+
+input_ids.shape: torch.Size([1, 17647])
+
+cleared cache.
+ 24%|██▍       | 48/200 [21:26<1:11:48, 28.34s/it]
+
+input_ids.shape: torch.Size([1, 5892])
+
+cleared cache.
+ 24%|██▍       | 49/200 [21:33<55:10, 21.93s/it]  
+
+input_ids.shape: torch.Size([1, 17285])
+
+cleared cache.
+ 25%|██▌       | 50/200 [21:58<57:06, 22.85s/it]
+
+input_ids.shape: torch.Size([1, 9744])
+
+cleared cache.
+ 26%|██▌       | 51/200 [22:16<53:21, 21.48s/it]
+
+input_ids.shape: torch.Size([1, 23764])
+
+cleared cache.
+ 26%|██▌       | 52/200 [23:03<1:11:31, 29.00s/it]
+
+input_ids.shape: torch.Size([1, 23733])
+
+cleared cache.
+ 26%|██▋       | 53/200 [23:48<1:22:45, 33.78s/it]
+
+input_ids.shape: torch.Size([1, 13347])
+
+cleared cache.
+ 27%|██▋       | 54/200 [24:23<1:22:49, 34.04s/it]
+
+input_ids.shape: torch.Size([1, 17666])
+
+cleared cache.
+ 28%|██▊       | 55/200 [24:48<1:16:09, 31.51s/it]
+
+input_ids.shape: torch.Size([1, 11742])
+
+cleared cache.
+ 28%|██▊       | 56/200 [25:21<1:16:50, 32.02s/it]
+
+input_ids.shape: torch.Size([1, 12126])
+
+cleared cache.
+ 28%|██▊       | 57/200 [25:55<1:17:41, 32.60s/it]
+
+input_ids.shape: torch.Size([1, 12693])
+
+cleared cache.
+ 29%|██▉       | 58/200 [26:16<1:08:22, 28.89s/it]
+
+input_ids.shape: torch.Size([1, 9560])
+
+cleared cache.
+ 30%|██▉       | 59/200 [26:47<1:09:37, 29.63s/it]
+
+input_ids.shape: torch.Size([1, 11037])
+
+cleared cache.
+ 30%|███       | 60/200 [27:06<1:01:43, 26.45s/it]
+
+input_ids.shape: torch.Size([1, 15226])
+
+cleared cache.
+ 30%|███       | 61/200 [27:42<1:07:46, 29.25s/it]
+
+input_ids.shape: torch.Size([1, 6921])
+
+cleared cache.
+ 31%|███       | 62/200 [28:00<59:48, 26.00s/it]  
+
+input_ids.shape: torch.Size([1, 20579])
+
+cleared cache.
+ 32%|███▏      | 63/200 [28:41<1:09:45, 30.55s/it]
+
+input_ids.shape: torch.Size([1, 18092])
+
+cleared cache.
+ 32%|███▏      | 64/200 [29:21<1:15:09, 33.16s/it]
+
+input_ids.shape: torch.Size([1, 12004])
+
+cleared cache.
+ 32%|███▎      | 65/200 [29:54<1:15:08, 33.39s/it]
+
+input_ids.shape: torch.Size([1, 11844])
+
+cleared cache.
+ 33%|███▎      | 66/200 [30:28<1:14:51, 33.52s/it]
+
+input_ids.shape: torch.Size([1, 12830])
+
+cleared cache.
+ 34%|███▎      | 67/200 [30:49<1:05:59, 29.77s/it]
+
+input_ids.shape: torch.Size([1, 19172])
+
+cleared cache.
+ 34%|███▍      | 68/200 [31:29<1:12:22, 32.90s/it]
+
+input_ids.shape: torch.Size([1, 8744])
+
+cleared cache.
+ 34%|███▍      | 69/200 [32:00<1:10:28, 32.28s/it]
+
+input_ids.shape: torch.Size([1, 4487])
+
+cleared cache.
+ 35%|███▌      | 70/200 [32:12<56:27, 26.06s/it]  
+
+input_ids.shape: torch.Size([1, 21327])
+
+cleared cache.
+ 36%|███▌      | 71/200 [32:53<1:05:51, 30.63s/it]
+
+input_ids.shape: torch.Size([1, 17226])
+
+cleared cache.
+ 36%|███▌      | 72/200 [33:31<1:09:38, 32.64s/it]
+
+input_ids.shape: torch.Size([1, 25922])
+
+cleared cache.
+ 36%|███▋      | 73/200 [34:23<1:21:37, 38.57s/it]
+
+input_ids.shape: torch.Size([1, 16644])
+
+cleared cache.
+ 37%|███▋      | 74/200 [34:46<1:11:32, 34.07s/it]
+
+input_ids.shape: torch.Size([1, 13189])
+
+cleared cache.
+ 38%|███▊      | 75/200 [35:08<1:03:11, 30.33s/it]
+
+input_ids.shape: torch.Size([1, 24794])
+
+cleared cache.
+ 38%|███▊      | 76/200 [35:56<1:13:31, 35.58s/it]
+
+input_ids.shape: torch.Size([1, 9807])
+
+cleared cache.
+ 38%|███▊      | 77/200 [36:28<1:10:45, 34.52s/it]
+
+input_ids.shape: torch.Size([1, 13516])
+
+cleared cache.
+ 39%|███▉      | 78/200 [37:03<1:10:21, 34.61s/it]
+
+input_ids.shape: torch.Size([1, 21968])
+
+cleared cache.
+ 40%|███▉      | 79/200 [37:45<1:14:35, 36.98s/it]
+
+input_ids.shape: torch.Size([1, 6341])
+
+cleared cache.
+ 40%|████      | 80/200 [38:02<1:01:39, 30.83s/it]
+
+input_ids.shape: torch.Size([1, 22602])
+
+cleared cache.
+ 40%|████      | 81/200 [38:45<1:08:14, 34.41s/it]
+
+input_ids.shape: torch.Size([1, 14083])
+
+cleared cache.
+ 41%|████      | 82/200 [39:07<1:00:31, 30.78s/it]
+
+input_ids.shape: torch.Size([1, 6980])
+
+cleared cache.
+ 42%|████▏     | 83/200 [39:25<52:53, 27.13s/it]  
+
+input_ids.shape: torch.Size([1, 11529])
+
+cleared cache.
+ 42%|████▏     | 84/200 [39:46<48:33, 25.12s/it]
+
+input_ids.shape: torch.Size([1, 25346])
+
+cleared cache.
+ 42%|████▎     | 85/200 [40:21<53:56, 28.15s/it]
+
+input_ids.shape: torch.Size([1, 11175])
+
+cleared cache.
+ 43%|████▎     | 86/200 [40:54<56:22, 29.67s/it]
+
+input_ids.shape: torch.Size([1, 22467])
+
+cleared cache.
+ 44%|████▎     | 87/200 [41:37<1:03:14, 33.58s/it]
+
+input_ids.shape: torch.Size([1, 14892])
+
+cleared cache.
+ 44%|████▍     | 88/200 [42:13<1:04:18, 34.45s/it]
+
+input_ids.shape: torch.Size([1, 16818])
+
+cleared cache.
+ 44%|████▍     | 89/200 [42:51<1:05:30, 35.41s/it]
+
+input_ids.shape: torch.Size([1, 11034])
+
+cleared cache.
+ 45%|████▌     | 90/200 [43:11<56:21, 30.74s/it]  
+
+input_ids.shape: torch.Size([1, 9826])
+
+cleared cache.
+ 46%|████▌     | 91/200 [43:43<56:40, 31.20s/it]
+
+input_ids.shape: torch.Size([1, 24152])
+
+cleared cache.
+ 46%|████▌     | 92/200 [44:27<1:03:11, 35.10s/it]
+
+input_ids.shape: torch.Size([1, 11221])
+
+cleared cache.
+ 46%|████▋     | 93/200 [45:00<1:01:19, 34.38s/it]
+
+input_ids.shape: torch.Size([1, 28153])
+
+cleared cache.
+ 47%|████▋     | 94/200 [45:58<1:13:19, 41.51s/it]
+
+input_ids.shape: torch.Size([1, 16174])
+
+cleared cache.
+ 48%|████▊     | 95/200 [46:36<1:10:22, 40.22s/it]
+
+input_ids.shape: torch.Size([1, 13725])
+
+cleared cache.
+ 48%|████▊     | 96/200 [46:57<1:00:07, 34.69s/it]
+
+input_ids.shape: torch.Size([1, 22962])
+
+cleared cache.
+ 48%|████▊     | 97/200 [47:40<1:03:48, 37.17s/it]
+
+input_ids.shape: torch.Size([1, 22372])
+
+cleared cache.
+ 49%|████▉     | 98/200 [48:23<1:05:58, 38.80s/it]
+
+input_ids.shape: torch.Size([1, 20448])
+
+cleared cache.
+ 50%|████▉     | 99/200 [49:03<1:06:08, 39.29s/it]
+
+input_ids.shape: torch.Size([1, 17946])
+
+cleared cache.
+ 50%|█████     | 100/200 [49:28<58:03, 34.84s/it] 
+
+input_ids.shape: torch.Size([1, 15035])
+
+cleared cache.
+ 50%|█████     | 101/200 [50:04<58:07, 35.23s/it]
+
+input_ids.shape: torch.Size([1, 13886])
+
+cleared cache.
+ 51%|█████     | 102/200 [50:39<57:35, 35.26s/it]
+
+input_ids.shape: torch.Size([1, 19860])
+
+cleared cache.
+ 52%|█████▏    | 103/200 [51:07<53:10, 32.90s/it]
+
+input_ids.shape: torch.Size([1, 5295])
+
+cleared cache.
+ 52%|█████▏    | 104/200 [51:12<39:32, 24.71s/it]
+
+input_ids.shape: torch.Size([1, 13630])
+
+cleared cache.
+ 52%|█████▎    | 105/200 [51:47<43:51, 27.70s/it]
+
+input_ids.shape: torch.Size([1, 7874])
+
+cleared cache.
+ 53%|█████▎    | 106/200 [52:10<41:19, 26.37s/it]
+
+input_ids.shape: torch.Size([1, 23390])
+
+cleared cache.
+ 54%|█████▎    | 107/200 [52:54<49:10, 31.72s/it]
+
+input_ids.shape: torch.Size([1, 18940])
+
+cleared cache.
+ 54%|█████▍    | 108/200 [53:34<52:22, 34.16s/it]
+
+input_ids.shape: torch.Size([1, 19789])
+
+cleared cache.
+ 55%|█████▍    | 109/200 [54:14<54:33, 35.97s/it]
+
+input_ids.shape: torch.Size([1, 25249])
+
+cleared cache.
+ 55%|█████▌    | 110/200 [55:01<58:45, 39.17s/it]
+
+input_ids.shape: torch.Size([1, 19324])
+
+cleared cache.
+ 56%|█████▌    | 111/200 [55:40<58:10, 39.21s/it]
+
+input_ids.shape: torch.Size([1, 14062])
+
+cleared cache.
+ 56%|█████▌    | 112/200 [56:16<55:54, 38.12s/it]
+
+input_ids.shape: torch.Size([1, 17374])
+
+cleared cache.
+ 56%|█████▋    | 113/200 [56:54<55:19, 38.16s/it]
+
+input_ids.shape: torch.Size([1, 11909])
+
+cleared cache.
+ 57%|█████▋    | 114/200 [57:15<47:13, 32.94s/it]
+
+input_ids.shape: torch.Size([1, 12971])
+
+cleared cache.
+ 57%|█████▊    | 115/200 [57:50<47:31, 33.55s/it]
+
+input_ids.shape: torch.Size([1, 17269])
+
+cleared cache.
+ 58%|█████▊    | 116/200 [58:28<48:43, 34.81s/it]
+
+input_ids.shape: torch.Size([1, 8233])
+
+cleared cache.
+ 58%|█████▊    | 117/200 [58:43<40:15, 29.10s/it]
+
+input_ids.shape: torch.Size([1, 21524])
+
+cleared cache.
+ 59%|█████▉    | 118/200 [59:13<39:49, 29.14s/it]
+
+input_ids.shape: torch.Size([1, 10424])
+
+cleared cache.
+ 60%|█████▉    | 119/200 [59:45<40:31, 30.02s/it]
+
+input_ids.shape: torch.Size([1, 12006])
+
+cleared cache.
+ 60%|██████    | 120/200 [1:00:18<41:24, 31.05s/it]
+
+input_ids.shape: torch.Size([1, 14252])
+
+cleared cache.
+ 60%|██████    | 121/200 [1:00:54<42:41, 32.42s/it]
+
+input_ids.shape: torch.Size([1, 6312])
+
+cleared cache.
+ 61%|██████    | 122/200 [1:01:11<36:03, 27.74s/it]
+
+input_ids.shape: torch.Size([1, 22217])
+
+cleared cache.
+ 62%|██████▏   | 123/200 [1:01:53<41:21, 32.23s/it]
+
+input_ids.shape: torch.Size([1, 9890])
+
+cleared cache.
+ 62%|██████▏   | 124/200 [1:02:25<40:34, 32.04s/it]
+
+input_ids.shape: torch.Size([1, 17096])
+
+cleared cache.
+ 62%|██████▎   | 125/200 [1:03:03<42:20, 33.88s/it]
+
+input_ids.shape: torch.Size([1, 22066])
+
+cleared cache.
+ 63%|██████▎   | 126/200 [1:03:46<45:06, 36.58s/it]
+
+input_ids.shape: torch.Size([1, 10067])
+
+cleared cache.
+ 64%|██████▎   | 127/200 [1:04:18<42:55, 35.28s/it]
+
+input_ids.shape: torch.Size([1, 11124])
+
+cleared cache.
+ 64%|██████▍   | 128/200 [1:04:51<41:25, 34.52s/it]
+
+input_ids.shape: torch.Size([1, 16959])
+
+cleared cache.
+ 64%|██████▍   | 129/200 [1:05:29<42:01, 35.52s/it]
+
+input_ids.shape: torch.Size([1, 11918])
+
+cleared cache.
+ 65%|██████▌   | 130/200 [1:05:49<36:09, 31.00s/it]
+
+input_ids.shape: torch.Size([1, 11431])
+
+cleared cache.
+ 66%|██████▌   | 131/200 [1:06:23<36:27, 31.71s/it]
+
+input_ids.shape: torch.Size([1, 15196])
+
+cleared cache.
+ 66%|██████▌   | 132/200 [1:06:59<37:25, 33.02s/it]
+
+input_ids.shape: torch.Size([1, 16235])
+
+cleared cache.
+ 66%|██████▋   | 133/200 [1:07:35<38:05, 34.11s/it]
+
+input_ids.shape: torch.Size([1, 17742])
+
+cleared cache.
+ 67%|██████▋   | 134/200 [1:08:14<38:58, 35.43s/it]
+
+input_ids.shape: torch.Size([1, 23358])
+
+cleared cache.
+ 68%|██████▊   | 135/200 [1:08:58<41:13, 38.05s/it]
+
+input_ids.shape: torch.Size([1, 16489])
+
+cleared cache.
+ 68%|██████▊   | 136/200 [1:09:36<40:28, 37.95s/it]
+
+input_ids.shape: torch.Size([1, 9037])
+
+cleared cache.
+ 68%|██████▊   | 137/200 [1:10:07<37:41, 35.89s/it]
+
+input_ids.shape: torch.Size([1, 14515])
+
+cleared cache.
+ 69%|██████▉   | 138/200 [1:10:43<37:02, 35.84s/it]
+
+input_ids.shape: torch.Size([1, 20386])
+
+cleared cache.
+ 70%|██████▉   | 139/200 [1:11:23<37:56, 37.32s/it]
+
+input_ids.shape: torch.Size([1, 21486])
+
+cleared cache.
+ 70%|███████   | 140/200 [1:12:05<38:44, 38.74s/it]
+
+input_ids.shape: torch.Size([1, 10637])
+
+cleared cache.
+ 70%|███████   | 141/200 [1:12:23<31:55, 32.47s/it]
+
+input_ids.shape: torch.Size([1, 7272])
+
+cleared cache.
+ 71%|███████   | 142/200 [1:12:44<27:58, 28.94s/it]
+
+input_ids.shape: torch.Size([1, 6957])
+
+cleared cache.
+ 72%|███████▏  | 143/200 [1:12:54<22:07, 23.29s/it]
+
+input_ids.shape: torch.Size([1, 6344])
+
+cleared cache.
+ 72%|███████▏  | 144/200 [1:13:11<19:54, 21.33s/it]
+
+input_ids.shape: torch.Size([1, 7112])
+
+cleared cache.
+ 72%|███████▎  | 145/200 [1:13:29<18:44, 20.44s/it]
+
+input_ids.shape: torch.Size([1, 22801])
+
+cleared cache.
+ 73%|███████▎  | 146/200 [1:13:59<21:00, 23.34s/it]
+
+input_ids.shape: torch.Size([1, 15298])
+
+cleared cache.
+ 74%|███████▎  | 147/200 [1:14:36<24:05, 27.27s/it]
+
+input_ids.shape: torch.Size([1, 15973])
+
+cleared cache.
+ 74%|███████▍  | 148/200 [1:15:13<26:12, 30.23s/it]
+
+input_ids.shape: torch.Size([1, 9865])
+
+cleared cache.
+ 74%|███████▍  | 149/200 [1:15:30<22:28, 26.43s/it]
+
+input_ids.shape: torch.Size([1, 7465])
+
+cleared cache.
+ 75%|███████▌  | 150/200 [1:15:51<20:35, 24.71s/it]
+
+input_ids.shape: torch.Size([1, 6587])
+
+cleared cache.
+ 76%|███████▌  | 151/200 [1:16:08<18:15, 22.37s/it]
+
+input_ids.shape: torch.Size([1, 8414])
+
+cleared cache.
+ 76%|███████▌  | 152/200 [1:16:38<19:45, 24.70s/it]
+
+input_ids.shape: torch.Size([1, 3685])
+
+cleared cache.
+ 76%|███████▋  | 153/200 [1:16:41<14:11, 18.11s/it]
+
+input_ids.shape: torch.Size([1, 18059])
+
+cleared cache.
+ 77%|███████▋  | 154/200 [1:17:07<15:40, 20.44s/it]
+
+input_ids.shape: torch.Size([1, 15380])
+
+cleared cache.
+ 78%|███████▊  | 155/200 [1:17:30<15:55, 21.24s/it]
+
+input_ids.shape: torch.Size([1, 19239])
+
+cleared cache.
+ 78%|███████▊  | 156/200 [1:18:10<19:44, 26.93s/it]
+
+input_ids.shape: torch.Size([1, 17573])
+
+cleared cache.
+ 78%|███████▊  | 157/200 [1:18:49<21:49, 30.46s/it]
+
+input_ids.shape: torch.Size([1, 19632])
+
+cleared cache.
+ 79%|███████▉  | 158/200 [1:19:29<23:24, 33.45s/it]
+
+input_ids.shape: torch.Size([1, 23507])
+
+cleared cache.
+ 80%|███████▉  | 159/200 [1:20:13<24:58, 36.54s/it]
+
+input_ids.shape: torch.Size([1, 16651])
+
+cleared cache.
+ 80%|████████  | 160/200 [1:20:38<21:57, 32.95s/it]
+
+input_ids.shape: torch.Size([1, 11249])
+
+cleared cache.
+ 80%|████████  | 161/200 [1:21:11<21:25, 32.95s/it]
+
+input_ids.shape: torch.Size([1, 9003])
+
+cleared cache.
+ 81%|████████  | 162/200 [1:21:41<20:26, 32.27s/it]
+
+input_ids.shape: torch.Size([1, 20095])
+
+cleared cache.
+ 82%|████████▏ | 163/200 [1:22:22<21:25, 34.74s/it]
+
+input_ids.shape: torch.Size([1, 23324])
+
+cleared cache.
+ 82%|████████▏ | 164/200 [1:22:52<20:07, 33.53s/it]
+
+input_ids.shape: torch.Size([1, 10295])
+
+cleared cache.
+ 82%|████████▎ | 165/200 [1:23:25<19:23, 33.25s/it]
+
+input_ids.shape: torch.Size([1, 18082])
+
+cleared cache.
+ 83%|████████▎ | 166/200 [1:24:04<19:50, 35.03s/it]
+
+input_ids.shape: torch.Size([1, 17554])
+
+cleared cache.
+ 84%|████████▎ | 167/200 [1:24:30<17:41, 32.17s/it]
+
+input_ids.shape: torch.Size([1, 18147])
+
+cleared cache.
+ 84%|████████▍ | 168/200 [1:25:09<18:13, 34.18s/it]
+
+input_ids.shape: torch.Size([1, 12391])
+
+cleared cache.
+ 84%|████████▍ | 169/200 [1:25:42<17:37, 34.10s/it]
+
+input_ids.shape: torch.Size([1, 10776])
+
+cleared cache.
+ 85%|████████▌ | 170/200 [1:26:02<14:49, 29.65s/it]
+
+input_ids.shape: torch.Size([1, 5610])
+
+cleared cache.
+ 86%|████████▌ | 171/200 [1:26:15<11:58, 24.79s/it]
+
+input_ids.shape: torch.Size([1, 17524])
+
+cleared cache.
+ 86%|████████▌ | 172/200 [1:26:53<13:20, 28.61s/it]
+
+input_ids.shape: torch.Size([1, 18714])
+
+cleared cache.
+ 86%|████████▋ | 173/200 [1:27:19<12:31, 27.85s/it]
+
+input_ids.shape: torch.Size([1, 15075])
+
+cleared cache.
+ 87%|████████▋ | 174/200 [1:27:55<13:10, 30.41s/it]
+
+input_ids.shape: torch.Size([1, 11164])
+
+cleared cache.
+ 88%|████████▊ | 175/200 [1:28:15<11:20, 27.23s/it]
+
+input_ids.shape: torch.Size([1, 18538])
+
+cleared cache.
+ 88%|████████▊ | 176/200 [1:28:54<12:19, 30.79s/it]
+
+input_ids.shape: torch.Size([1, 4068])
+
+cleared cache.
+ 88%|████████▊ | 177/200 [1:28:57<08:35, 22.42s/it]
+
+input_ids.shape: torch.Size([1, 18467])
+
+cleared cache.
+ 89%|████████▉ | 178/200 [1:29:36<10:02, 27.40s/it]
+
+input_ids.shape: torch.Size([1, 7598])
+
+cleared cache.
+ 90%|████████▉ | 179/200 [1:29:56<08:51, 25.32s/it]
+
+input_ids.shape: torch.Size([1, 17816])
+
+cleared cache.
+ 90%|█████████ | 180/200 [1:30:22<08:28, 25.41s/it]
+
+input_ids.shape: torch.Size([1, 13562])
+
+cleared cache.
+ 90%|█████████ | 181/200 [1:30:58<09:01, 28.50s/it]
+
+input_ids.shape: torch.Size([1, 13803])
+
+cleared cache.
+ 91%|█████████ | 182/200 [1:31:33<09:08, 30.49s/it]
+
+input_ids.shape: torch.Size([1, 20645])
+
+cleared cache.
+ 92%|█████████▏| 183/200 [1:32:14<09:33, 33.73s/it]
+
+input_ids.shape: torch.Size([1, 7971])
+
+cleared cache.
+ 92%|█████████▏| 184/200 [1:32:29<07:27, 27.99s/it]
+
+input_ids.shape: torch.Size([1, 6761])
+
+cleared cache.
+ 92%|█████████▎| 185/200 [1:32:39<05:39, 22.63s/it]
+
+input_ids.shape: torch.Size([1, 17244])
+
+cleared cache.
+ 93%|█████████▎| 186/200 [1:33:17<06:22, 27.31s/it]
+
+input_ids.shape: torch.Size([1, 10183])
+
+cleared cache.
+ 94%|█████████▎| 187/200 [1:33:49<06:11, 28.56s/it]
+
+input_ids.shape: torch.Size([1, 5794])
+
+cleared cache.
+ 94%|█████████▍| 188/200 [1:33:56<04:25, 22.09s/it]
+
+input_ids.shape: torch.Size([1, 9634])
+
+cleared cache.
+ 94%|█████████▍| 189/200 [1:34:27<04:34, 24.95s/it]
+
+input_ids.shape: torch.Size([1, 8872])
+
+cleared cache.
+ 95%|█████████▌| 190/200 [1:34:58<04:27, 26.72s/it]
+
+input_ids.shape: torch.Size([1, 16237])
+
+cleared cache.
+ 96%|█████████▌| 191/200 [1:35:35<04:28, 29.84s/it]
+
+input_ids.shape: torch.Size([1, 12386])
+
+cleared cache.
+ 96%|█████████▌| 192/200 [1:36:10<04:09, 31.19s/it]
+
+input_ids.shape: torch.Size([1, 14091])
+
+cleared cache.
+ 96%|█████████▋| 193/200 [1:36:31<03:18, 28.33s/it]
+
+input_ids.shape: torch.Size([1, 11571])
+
+cleared cache.
+ 97%|█████████▋| 194/200 [1:37:05<02:59, 29.87s/it]
+
+input_ids.shape: torch.Size([1, 8976])
+
+cleared cache.
+ 98%|█████████▊| 195/200 [1:37:23<02:11, 26.32s/it]
+
+input_ids.shape: torch.Size([1, 16342])
+
+cleared cache.
+ 98%|█████████▊| 196/200 [1:38:00<01:58, 29.74s/it]
+
+input_ids.shape: torch.Size([1, 10640])
+
+cleared cache.
+ 98%|█████████▊| 197/200 [1:38:20<01:19, 26.63s/it]
+
+input_ids.shape: torch.Size([1, 18946])
+
+cleared cache.
+ 99%|█████████▉| 198/200 [1:38:46<00:53, 26.52s/it]
+
+input_ids.shape: torch.Size([1, 7957])
+
+cleared cache.
+100%|█████████▉| 199/200 [1:39:09<00:25, 25.48s/it]
+
+input_ids.shape: torch.Size([1, 20144])
+
+cleared cache.
+100%|██████████| 200/200 [1:39:50<00:00, 30.06s/it]100%|██████████| 200/200 [1:39:50<00:00, 29.95s/it]
+01/01 11:16:47 - OpenCompass - INFO - time elapsed: 20489.56s
+I0000 00:00:1798802209.071574    2818 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798802209.071608    2818 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=170915639
+num_cache_hits=170914102 {99.9%}
+num_compilations=1537
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
