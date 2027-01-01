@@ -49,7 +49,8 @@ if is_flash_attn_2_available():
     from flash_attn import flash_attn_func, flash_attn_varlen_func
     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
 
-_flash_supports_window_size = "window_size" in list(inspect.signature(flash_attn_func).parameters)
+# TPU migration (E12): flash-attn is CUDA-only; only inspect it when it is installed.
+_flash_supports_window_size = is_flash_attn_2_available() and "window_size" in list(inspect.signature(flash_attn_func).parameters)
 
 
 logger = logging.get_logger(__name__)
