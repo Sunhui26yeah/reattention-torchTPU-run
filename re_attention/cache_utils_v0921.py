@@ -684,15 +684,19 @@ class DynamicCache(Cache):
         b, n_kv, q, d = key_states.shape
         dev = key_states.device
         bucket = lambda x: ((x + self._TPU_BUCKET - 1) // self._TPU_BUCKET) * self._TPU_BUCKET
+        # E26: on TPU a prefill chunk may be right-padded to a multiple of _TPU_BUCKET to keep shapes static;
+        # _tpu_qreal (set by the wrapper) is the number of real tokens in it. Pad rows get cache slots past R
+        # (never read: every read is masked to positions < R) and are kept out of the recall below.
+        qr = getattr(self, '_tpu_qreal', None) or q
         if layer_idx == 0:
-            self._seen_tokens += q
+            self._seen_tokens += qr
         R = self._seen_tokens
         if len(self.key_cache) <= layer_idx:
             self.key_cache.append(key_states.new_zeros(b, n_kv, self._TPU_CAP, d))
             self.value_cache.append(value_states.new_zeros(b, n_kv, self._TPU_CAP, d))
         K, V = self.key_cache[layer_idx], self.value_cache[layer_idx]
         assert R <= self._TPU_CAP - self._TPU_BUCKET
-        pos = self._tpu_ar(q, dev) + self._tpu_t(R - q, dev)
+        pos = self._tpu_ar(q, dev) + self._tpu_t(R - qr, dev)
         K.index_copy_(2, pos, key_states)
         V.index_copy_(2, pos, value_states)
         Rt = self._tpu_t(R, dev)
@@ -700,7 +704,7 @@ class DynamicCache(Cache):
         if not self.check_recall(is_generate=(q == 1)):
             Kb = bucket(R)
             kpos = self._tpu_ar(Kb, dev)
-            qpos = Rt - q + self._tpu_ar(q, dev)
+            qpos = Rt - self._tpu_t(qr, dev) + self._tpu_ar(q, dev)
             return K[..., :Kb, :], V[..., :Kb, :], kpos, qpos, kpos < Rt
         assert cfg.mid_size > 0 and cfg.q_cache_len <= 1 and cfg.recall_type == 'qk', 'TPU path: only the configuration used here'
         G, L, span = cfg.global_size, cfg.local_size, cfg.span_size
@@ -714,6 +718,9 @@ class DynamicCache(Cache):
         k_top = min(cfg.mid_size, mid)
         if q != 1 and cfg.mid_size in [1, 4]:
             idx = einsum_topk_torch_masked(query_states, kmid, k_top, mid)  # kernel semantics (block maxima)
+            if qr != q:  # E26: pad query rows do not vote in the recall
+                idx = torch.where((self._tpu_ar(q, dev) < self._tpu_t(qr, dev))[None, None, :, None], idx,
+                                  torch.full_like(idx, self._TPU_CAP))
         else:
             rq = query_states.reshape(b, n_kv, grp, q, d).reshape(grp * b, n_kv, q, d)
             scores = torch.einsum("bnie,bnje->bnji", rq, kmid)
@@ -729,7 +736,7 @@ class DynamicCache(Cache):
         counts = torch.zeros(N, dtype=torch.long, device=dev).scatter_add_(0, seg, torch.ones_like(arN))
         # torch.topk(counts) on CUDA keeps the lowest index among equal counts (checked on the L4, tiecheck.py);
         # unique() is sorted ascending, so break ties by position (ascending value): key = count * 2^24 - position
-        rank = torch.where(first, counts * (1 << 24) - arN, torch.full_like(counts, -1))
+        rank = torch.where(first & (srt < self._TPU_CAP), counts * (1 << 24) - arN, torch.full_like(counts, -1))
         C = N if cfg.recall_clip < 0 else min(N, cfg.recall_clip)
         top_rank, top_i = torch.topk(rank, C)
         cand, cvalid = srt[top_i], top_rank > 0
@@ -749,7 +756,9 @@ class DynamicCache(Cache):
         values = torch.cat([V[..., :G, :], V.index_select(2, fidx), V.index_select(2, lidx)], dim=-2)
         valid = torch.cat([torch.ones(G, dtype=torch.bool, device=dev), fvalid, lvalid])
         kpos = torch.cumsum(valid.long(), 0) - 1
-        return keys, values, kpos, kpos[-q:], valid
+        nk = kpos.shape[0]  # real queries are the last qr local-window tokens; pad rows reuse the last position
+        qsel = torch.clamp(self._tpu_ar(q, dev) + self._tpu_t(nk - qr, dev), max=nk - 1)
+        return keys, values, kpos, kpos.index_select(0, qsel), valid
 
     def update_score_w_pe(
         self,
