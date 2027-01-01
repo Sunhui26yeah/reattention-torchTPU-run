@@ -1,0 +1,16 @@
+{
+ "attempt": 0,
+ "type": "setup",
+ "sha": "2d2e4be (main; not used, setup only)",
+ "branch": null,
+ "pr": null,
+ "start_utc": "2027-01-01T02:31:03Z",
+ "end_utc": "2027-01-01T02:31:49Z",
+ "exit_code": 1,
+ "wall_time_s": 46,
+ "consistency": {},
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: .../torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv",
+ "fixes_issue": null,
+ "opened_issue": 4
+}
