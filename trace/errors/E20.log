@@ -1,0 +1,101 @@
+##### occurrence at 2027-01-01T03:00:35Z on tpu: ~/reattention$ python probe1.py 0 1   (debug probe: builds the model from eval/eval_reattn_long_icl_qwen1b_smoke.py and generates for trec samples 0 and 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771979.633901    4581 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771980.816666    4581 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771980.818207    4581 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/utils/package_utils.py:48: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+self.config.rope_scaling None
+Qwen2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+I0000 00:00:1798771984.569365    4581 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[[ip]:8471]
+I0000 00:00:1798771984.980285    4581 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+LOAD_S 4.1
+
+
+input_ids.shape: torch.Size([1, 5003])
+
+I0000 00:00:1798771986.179967    4780 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798771986.180009    4780 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py:593: UserWarning: //TorchTpu/Performance// TorchTPU only supports FLASH_ATTENTION SDPBackend for scaled_dot_product_attention when these conditions are met:
+- inputs have static shapes
+- dropout_p is in [0.0, 1.0) (current: 0)
+- inputs are float32 or bfloat16 (current: Half)
+- inputs have the same rank (query: 4, key: 4, value: 4)
+- query rank is at least 4 (current: 4)
+- batch size is at least 1
+- Head dimension (dim - 1) is less than 128 or divisible by 128
+(query shape: [1, 12, 5002, 128])
+- attn_mask does not require gradient (current: 0) (Triggered internally at csrc/ops/scaled_dot_product_attention/scaled_dot_product_attention_aten_kernels.cc:264.)
+  out = torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=dropout, scale=softmax_scale)
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+cleared cache.
+cleared cache.
+SAMPLE 0 GEN_S 94.1 OUT [' Other location\nQuestion: What is the name of the first American to win the Nobel Prize in Literature ?\nType: Individual\nQuestion: What is the name of the first American to win the Nobel Prize in Literature ?\nType: Individual\nQuestion: What is the name of the first American to win the Nobel Prize in Literature'] ANS ['Other location']
+
+
+input_ids.shape: torch.Size([1, 10287])
+
+Traceback (most recent call last):
+  File "/home/user/reattention/probe1.py", line 14, in <module>
+    t0 = time.time(); out = model.generate([text], 64); print(f'SAMPLE {i} GEN_S {time.time()-t0:.1f} OUT {out!r} ANS {r["answers"]}', flush=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 288, in generate
+    outputs = self.model.forward(input_chunk, past_key_values=self.past_key_values)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 1053, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 936, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 648, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+                                                          ^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 363, in forward
+    key_states, value_states, position_ids_real, position_ids_for_pe = past_key_value.update(query_states, key_states, value_states, self.layer_idx)
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/cache_utils_v0921.py", line 619, in update
+    indices = einsum_topk_func(recall_q, recall_k[..., global_size:-local_size, :], 
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/einsum_topk_fuse20240907.py", line 183, in einsum_topk_func
+    assert q.is_cuda and k.is_cuda, "All tensors must be sent to gpu"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: All tensors must be sent to gpu
+I0000 00:00:1798772097.301207    4581 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798772097.301250    4581 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=96829
+num_cache_hits=95271 {98.3%}
+num_compilations=1558
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+

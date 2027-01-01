@@ -1,0 +1,20 @@
+--- ../ReAttention/re_attention/einsum_topk_fuse20240907.py	2027-01-01 02:28:33.491449689 +0000
++++ opencompass/models/re_attention/einsum_topk_fuse20240907.py	2027-01-01 02:42:21.760913189 +0000
+@@ -8,7 +8,7 @@
+         "BLOCK_M": lambda args: 128,
+         "BLOCK_N": lambda args: 128, # 64 or 128
+         "num_warps": lambda args: 8 if args["actual_seqlen_k"] < 250000 else 16,
+-        "num_stages": lambda args: 3, # for faster forward pass
++        "num_stages": lambda args: 2, # for faster forward pass  [GPU L4 hardware fit, E8]
+     }
+ )
+ @triton.jit
+@@ -85,7 +85,7 @@
+         "BLOCK_HEADDIM": lambda args: 128,
+         "TOPK": lambda args: 4,
+         "num_warps": lambda args: 16,
+-        "num_stages": lambda args: 3, # for faster forward pass
++        "num_stages": lambda args: 2, # for faster forward pass  [GPU L4 hardware fit, E8]
+     }
+ )
+ @triton.jit

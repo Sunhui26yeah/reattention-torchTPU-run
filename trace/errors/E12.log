@@ -1,0 +1,33 @@
+##### occurrence at 2027-01-01T02:53:30Z on tpu: ~/reattention$ python probe1.py 0 1   (debug probe: builds the model from eval/eval_reattn_long_icl_qwen1b_smoke.py and generates for trec samples 0 and 1)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798771798.506672    4342 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/reattention/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798771799.677595    4342 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798771799.679151    4342 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/utils/package_utils.py:48: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Traceback (most recent call last):
+  File "/home/user/reattention/probe1.py", line 8, in <module>
+    t0 = time.time(); model = build_model_from_cfg(cfg.models[0]); print('LOAD_S', round(time.time() - t0, 1), flush=True)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/utils/build.py", line 24, in build_model_from_cfg
+    return MODELS.build(model_cfg)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/registry/registry.py", line 570, in build
+    return self.build_func(cfg, *args, **kwargs, registry=self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/reattention/venv/lib/python3.12/site-packages/mmengine/registry/build_functions.py", line 121, in build_from_cfg
+    obj = obj_cls(**args)  # type: ignore
+          ^^^^^^^^^^^^^^^
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 98, in __init__
+    self._load_model(path=path,
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_wrapper.py", line 193, in _load_model
+    from .re_attention_qwen2 import Qwen2ForCausalLM
+  File "/home/user/reattention/opencompass/opencompass/models/re_attention/re_attention_qwen2.py", line 52, in <module>
+    _flash_supports_window_size = "window_size" in list(inspect.signature(flash_attn_func).parameters)
+                                                                          ^^^^^^^^^^^^^^^
+NameError: name 'flash_attn_func' is not defined
+

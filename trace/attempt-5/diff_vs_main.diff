@@ -1,0 +1,342 @@
+diff --git a/eval/eval_reattn_long_icl_qwen1b.py b/eval/eval_reattn_long_icl_qwen1b.py
+index 8b0fef8..e979065 100644
+--- a/eval/eval_reattn_long_icl_qwen1b.py
++++ b/eval/eval_reattn_long_icl_qwen1b.py
+@@ -13,3 +13,8 @@ _MODEL = 'qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat'
+ datasets = [d for d in datasets if d['abbr'] in _ICL]
+ models = [m for m in models if m['abbr'] == _MODEL]
+ work_dir = './outputs/reattn_long_icl_qwen1b/'
++
++# TPU migration (E11): OpenCompass LocalRunner only counts CUDA GPUs and asserts num_gpus <= that count.
++# On the TPU VM there are none; request 0 so the task is launched, the model code places the model on the TPU.
++for _m in models:
++    _m['run_cfg']['num_gpus'] = 0
+diff --git a/re_attention/cache_utils_v0921.py b/re_attention/cache_utils_v0921.py
+index 13e0080..763ca7f 100644
+--- a/re_attention/cache_utils_v0921.py
++++ b/re_attention/cache_utils_v0921.py
+@@ -16,7 +16,7 @@ from torch import nn
+ from transformers.configuration_utils import PretrainedConfig
+ from transformers.utils import logging
+ 
+-from .einsum_topk_fuse20240907 import einsum_topk_func
++from .einsum_topk_fuse20240907 import einsum_topk_func, einsum_topk_torch_masked
+ 
+ logger = logging.get_logger(__name__)
+ 
+@@ -654,6 +654,103 @@ class DynamicCache(Cache):
+                 torch.cat([value_global, value_select, value_local], dim=-2).contiguous(), \
+                 position_ids_real[None, :], position_ids_for_pe
+ 
++    # ------------------------------------------------------------------------------------------------------------
++    # TPU migration: static-shape version of update() (used by Qwen2TPUAttention when flash-attn/CUDA is absent).
++    # TorchTPU compiles one program per tensor shape; the dynamic cache (torch.cat growth, data-dependent
++    # torch.unique sizes that differ per layer) made it recompile ~20 ops per layer per decode step. This path
++    # computes the same recall and attention inputs with bucketed shapes and validity masks:
++    #   - K/V live in a preallocated buffer (index_copy_), read through 512-bucketed slices / fixed-size gathers;
++    #   - top-k over the mid region uses the same scores, with keys beyond `mid` masked to -inf;
++    #   - unique / counts / recall_clip are done with sort + segment counts (fixed size, validity mask);
++    #   - span expansion + unique + sort of fetch ids likewise; invalid slots are masked in attention;
++    #   - RoPE positions are the index in the concatenated [global, recalled, local] key list (= cumsum of the
++    #     validity mask), exactly what the original gives with pe_original=False; queries take the last q_len.
++    # Returns keys, values (b, n_kv, S, d), key positions (S,), query positions (q_len,), key validity (S,).
++    # ------------------------------------------------------------------------------------------------------------
++    _TPU_BUCKET = 512
++    _TPU_CAP = 34816
++
++    def _tpu_t(self, v, device):
++        return torch.tensor(v, dtype=torch.long, device=device)
++
++    def _tpu_ar(self, n, device):
++        if not hasattr(self, '_tpu_ar_cache'):
++            self._tpu_ar_cache = {}
++        if n not in self._tpu_ar_cache:
++            self._tpu_ar_cache[n] = torch.arange(n, device=device)
++        return self._tpu_ar_cache[n]
++
++    def update_tpu(self, query_states, key_states, value_states, layer_idx):
++        b, n_kv, q, d = key_states.shape
++        dev = key_states.device
++        bucket = lambda x: ((x + self._TPU_BUCKET - 1) // self._TPU_BUCKET) * self._TPU_BUCKET
++        if layer_idx == 0:
++            self._seen_tokens += q
++        R = self._seen_tokens
++        if len(self.key_cache) <= layer_idx:
++            self.key_cache.append(key_states.new_zeros(b, n_kv, self._TPU_CAP, d))
++            self.value_cache.append(value_states.new_zeros(b, n_kv, self._TPU_CAP, d))
++        K, V = self.key_cache[layer_idx], self.value_cache[layer_idx]
++        assert R <= self._TPU_CAP - self._TPU_BUCKET
++        pos = self._tpu_ar(q, dev) + self._tpu_t(R - q, dev)
++        K.index_copy_(2, pos, key_states)
++        V.index_copy_(2, pos, value_states)
++        Rt = self._tpu_t(R, dev)
++        cfg = self.cache_config
++        if not self.check_recall(is_generate=(q == 1)):
++            Kb = bucket(R)
++            kpos = self._tpu_ar(Kb, dev)
++            qpos = Rt - q + self._tpu_ar(q, dev)
++            return K[..., :Kb, :], V[..., :Kb, :], kpos, qpos, kpos < Rt
++        assert cfg.mid_size > 0 and cfg.q_cache_len <= 1 and cfg.recall_type == 'qk', 'TPU path: only the configuration used here'
++        G, L, span = cfg.global_size, cfg.local_size, cfg.span_size
++        nq = query_states.shape[1]; grp = nq // n_kv
++        mod_len = (R - G - L) % 128
++        Lloc = L - (128 - mod_len)
++        mid = max(R - G - Lloc, 0)
++        Mb = bucket(mid)
++        midt = self._tpu_t(mid, dev)
++        kmid = K[..., G:G + Mb, :]
++        k_top = min(cfg.mid_size, mid)
++        if q != 1 and cfg.mid_size in [1, 4]:
++            idx = einsum_topk_torch_masked(query_states, kmid, k_top, mid)  # kernel semantics (block maxima)
++        else:
++            rq = query_states.reshape(b, n_kv, grp, q, d).reshape(grp * b, n_kv, q, d)
++            scores = torch.einsum("bnie,bnje->bnji", rq, kmid)
++            scores = scores.masked_fill((self._tpu_ar(Mb, dev) >= midt)[None, None, :, None], float('-inf'))
++            _, idx = torch.topk(scores, k_top, dim=-2)
++        # torch.unique(indices, return_counts=True) + recall_clip, fixed size
++        flat = idx.reshape(-1).long()
++        N = flat.numel()
++        srt, _ = torch.sort(flat)
++        first = torch.cat([torch.ones(1, dtype=torch.bool, device=dev), srt[1:] != srt[:-1]])
++        arN = self._tpu_ar(N, dev)
++        seg = torch.cummax(torch.where(first, arN, torch.zeros_like(arN)), 0).values
++        counts = torch.zeros(N, dtype=torch.long, device=dev).scatter_add_(0, seg, torch.ones_like(arN))
++        # torch.topk(counts) on CUDA keeps the lowest index among equal counts (checked on the L4, tiecheck.py);
++        # unique() is sorted ascending, so break ties by position (ascending value): key = count * 2^24 - position
++        rank = torch.where(first, counts * (1 << 24) - arN, torch.full_like(counts, -1))
++        C = N if cfg.recall_clip < 0 else min(N, cfg.recall_clip)
++        top_rank, top_i = torch.topk(rank, C)
++        cand, cvalid = srt[top_i], top_rank > 0
++        # recall_operation_for_full: span expansion, clamp, unique, sort (+ global_size)
++        offs = torch.arange(-span // 2, (span + 1) // 2, device=dev)
++        f = (cand[:, None] + offs[None, :]).reshape(-1)
++        f = torch.minimum(torch.clamp(f, min=0), self._tpu_t(R - 1 - G - Lloc, dev))
++        fvalid = cvalid[:, None].expand(-1, offs.numel()).reshape(-1)
++        SENT = self._TPU_CAP
++        f, _ = torch.sort(torch.where(fvalid, f, torch.full_like(f, SENT)))
++        fvalid = torch.cat([torch.ones(1, dtype=torch.bool, device=dev), f[1:] != f[:-1]]) & (f < SENT)
++        fidx = torch.where(fvalid, f + G, torch.zeros_like(f))
++        # local window: last Lloc tokens, read as a fixed-size window of L with the first L - Lloc masked
++        lidx = self._tpu_ar(L, dev) + self._tpu_t(R - L, dev)
++        lvalid = self._tpu_ar(L, dev) >= self._tpu_t(L - Lloc, dev)
++        keys = torch.cat([K[..., :G, :], K.index_select(2, fidx), K.index_select(2, lidx)], dim=-2)
++        values = torch.cat([V[..., :G, :], V.index_select(2, fidx), V.index_select(2, lidx)], dim=-2)
++        valid = torch.cat([torch.ones(G, dtype=torch.bool, device=dev), fvalid, lvalid])
++        kpos = torch.cumsum(valid.long(), 0) - 1
++        return keys, values, kpos, kpos[-q:], valid
++
+     def update_score_w_pe(
+         self,
+         query_states: torch.Tensor,
+diff --git a/re_attention/einsum_topk_fuse20240907.py b/re_attention/einsum_topk_fuse20240907.py
+index c9f7bed..7710ce8 100644
+--- a/re_attention/einsum_topk_fuse20240907.py
++++ b/re_attention/einsum_topk_fuse20240907.py
+@@ -173,7 +173,49 @@ def _einsum_topk_4_kernel(
+ 
+     return
+ 
++def einsum_topk_torch(q: torch.Tensor, k: torch.Tensor, topk: int, block_n: int = 128) -> torch.Tensor:
++    """TPU migration (E20): PyTorch equivalent of _einsum_topk_{1,4}_kernel for non-CUDA devices.
++    For each (batch, head, query) it computes q.k over the keys of KV head (head // (h / h_k)) with fp32 accumulation,
++    takes the maximum inside every block of `block_n` keys, and returns the key indices of the `topk` largest block
++    maxima in descending order of score (int32, shape b, h, sq, topk). Slots beyond the number of blocks keep index 0,
++    as the kernel's zero-initialised k_argmax does."""
++    batch, num_heads, seqlen_q, d = q.shape
++    num_heads_k, seqlen_k = k.shape[1], k.shape[2]
++    assert num_heads % num_heads_k == 0 and seqlen_k % block_n == 0
++    kk = k[:, torch.arange(num_heads, device=k.device) // (num_heads // num_heads_k)]  # b, h, sk, d (GQA mapping)
++    qk = torch.matmul(q.float(), kk.float().transpose(-1, -2))  # b, h, sq, sk in fp32 (kernel: tl.dot fp32 accumulate)
++    blk_max, blk_arg = qk.view(batch, num_heads, seqlen_q, seqlen_k // block_n, block_n).max(dim=-1)
++    n_blk = seqlen_k // block_n
++    kk_ = min(topk, n_blk)
++    _, top_blk = torch.topk(blk_max, kk_, dim=-1)  # descending
++    idx = torch.gather(blk_arg, -1, top_blk) + top_blk * block_n
++    if kk_ < topk:
++        idx = torch.cat([idx, idx.new_zeros(batch, num_heads, seqlen_q, topk - kk_)], dim=-1)
++    return idx.to(torch.int32)
++
++
++def einsum_topk_torch_masked(q: torch.Tensor, k: torch.Tensor, topk: int, n_valid: int, block_n: int = 128) -> torch.Tensor:
++    """TPU migration: einsum_topk_torch over the first `n_valid` keys of a bucketed (padded) key tensor `k`.
++    Blocks at or beyond n_valid are excluded (block max = -inf); n_valid is a multiple of block_n here."""
++    batch, num_heads, seqlen_q, d = q.shape
++    num_heads_k, seqlen_k = k.shape[1], k.shape[2]
++    kk = k[:, torch.arange(num_heads, device=k.device) // (num_heads // num_heads_k)]
++    qk = torch.matmul(q.float(), kk.float().transpose(-1, -2))
++    n_blk, n_valid_blk = seqlen_k // block_n, n_valid // block_n
++    blk_max, blk_arg = qk.view(batch, num_heads, seqlen_q, n_blk, block_n).max(dim=-1)
++    blk_ok = torch.arange(n_blk, device=k.device) < torch.tensor(n_valid_blk, device=k.device)
++    blk_max = blk_max.masked_fill(~blk_ok, float('-inf'))
++    kk_ = min(topk, n_valid_blk)
++    _, top_blk = torch.topk(blk_max, kk_, dim=-1)
++    idx = torch.gather(blk_arg, -1, top_blk) + top_blk * block_n
++    if kk_ < topk:
++        idx = torch.cat([idx, idx.new_zeros(batch, num_heads, seqlen_q, topk - kk_)], dim=-1)
++    return idx.to(torch.int32)
++
++
+ def einsum_topk_func(q: torch.Tensor, k: torch.Tensor, topk: int) -> torch.Tensor:
++    if not q.is_cuda:  # TPU migration (E20): Triton kernels need CUDA
++        return einsum_topk_torch(q, k, topk)
+     batch, num_heads, seqlen_q, d = q.shape
+     batch_k, num_heads_k, seqlen_k, dk = k.shape
+     assert q.stride(-1) == 1 and k.stride(-1) == 1
+diff --git a/re_attention/re_attention_qwen2.py b/re_attention/re_attention_qwen2.py
+index 07ff2c9..62fdf65 100644
+--- a/re_attention/re_attention_qwen2.py
++++ b/re_attention/re_attention_qwen2.py
+@@ -49,7 +49,8 @@ if is_flash_attn_2_available():
+     from flash_attn import flash_attn_func, flash_attn_varlen_func
+     from flash_attn.bert_padding import index_first_axis, pad_input, unpad_input  # noqa
+ 
+-_flash_supports_window_size = "window_size" in list(inspect.signature(flash_attn_func).parameters)
++# TPU migration (E12): flash-attn is CUDA-only; only inspect it when it is installed.
++_flash_supports_window_size = is_flash_attn_2_available() and "window_size" in list(inspect.signature(flash_attn_func).parameters)
+ 
+ 
+ logger = logging.get_logger(__name__)
+@@ -570,9 +571,55 @@ class Qwen2FlashAttention2(Qwen2Attention):
+         )
+ 
+ 
++class Qwen2TPUAttention(Qwen2FlashAttention2):
++    """TPU migration (E14): flash-attn is CUDA-only. Same code path as Qwen2FlashAttention2 (ReAttention cache update,
++    RoPE after recall, no 4-D mask), but flash_attn_func(causal=True) is computed with torch SDPA and the same
++    bottom-right-aligned causal mask that flash-attn >= 2.1 uses when q_len < kv_len."""
++
++    def __init__(self, *args, **kwargs):
++        super().__init__(*args, **kwargs)
++        self._flash_attn_uses_top_left_mask = False
++
++    def forward(self, hidden_states, attention_mask=None, position_ids=None, past_key_value=None,
++                output_attentions=False, use_cache=False):
++        """Static-shape TPU forward: same projections, ReAttention recall, RoPE-after-recall and causal attention as
++        Qwen2FlashAttention2.forward, using DynamicCache.update_tpu (bucketed keys + validity mask + explicit
++        RoPE positions)."""
++        bsz, q_len, _ = hidden_states.size()
++        query_states = self.q_proj(hidden_states).view(bsz, q_len, self.num_heads, self.head_dim).transpose(1, 2)
++        key_states = self.k_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
++        value_states = self.v_proj(hidden_states).view(bsz, q_len, self.num_key_value_heads, self.head_dim).transpose(1, 2)
++        assert attention_mask is None and not self.config.re_attn_config.score_record
++        key_states, value_states, kpos, qpos, kvalid = past_key_value.update_tpu(query_states, key_states, value_states, self.layer_idx)
++        cos_k, sin_k = self.rotary_emb(value_states, kpos[None, :])
++        cos_q, sin_q = self.rotary_emb(value_states, qpos[None, :])
++        query_states = (query_states * cos_q.unsqueeze(1)) + (rotate_half(query_states) * sin_q.unsqueeze(1))
++        key_states = (key_states * cos_k.unsqueeze(1)) + (rotate_half(key_states) * sin_k.unsqueeze(1))
++        key_states = repeat_kv(key_states, self.num_key_value_groups)
++        value_states = repeat_kv(value_states, self.num_key_value_groups)
++        mask = kvalid[None, :] & (kpos[None, :] <= qpos[:, None])  # validity + causal (bottom-right, as flash-attn)
++        attn_output = torch.nn.functional.scaled_dot_product_attention(query_states, key_states, value_states, attn_mask=mask)
++        attn_output = attn_output.transpose(1, 2).reshape(bsz, q_len, self.hidden_size).contiguous()
++        return self.o_proj(attn_output), None, past_key_value
++
++    def _flash_attention_forward(self, query_states, key_states, value_states, attention_mask, query_length,
++                                 dropout=0.0, softmax_scale=None, use_sliding_windows=False):
++        assert attention_mask is None, "padding masks are not used (batch_size=1, batch_padding=False)"
++        q, k, v = query_states.transpose(1, 2), key_states.transpose(1, 2), value_states.transpose(1, 2)  # b, h, s, d
++        q_len, kv_len = q.shape[-2], k.shape[-2]
++        mask = None
++        if self.is_causal and q_len > 1:
++            i = torch.arange(q_len, device=q.device)[:, None]
++            j = torch.arange(kv_len, device=q.device)[None, :]
++            mask = j <= i + (kv_len - q_len)
++        out = torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=dropout, scale=softmax_scale)
++        return out.transpose(1, 2)  # b, s, h, d (flash layout)
++
++
+ QWEN2_ATTENTION_CLASSES = {
+     "eager": Qwen2Attention,
+     "flash_attention_2": Qwen2FlashAttention2,
++    "sdpa": Qwen2TPUAttention,  # TPU migration (E14)
+ }
+ 
+ 
+@@ -675,7 +722,7 @@ class Qwen2PreTrainedModel(PreTrainedModel):
+     _no_split_modules = ["Qwen2DecoderLayer"]
+     _skip_keys_device_placement = "past_key_values"
+     _supports_flash_attn_2 = True
+-    _supports_sdpa = False
++    _supports_sdpa = True  # TPU migration (E14): Qwen2TPUAttention (was False)
+     _supports_cache_class = True
+ 
+     def _init_weights(self, module):
+@@ -863,7 +910,7 @@ class Qwen2Model(Qwen2PreTrainedModel):
+                     " call `tokenizer.padding_side  = 'left'` before tokenizing the input. "
+                 )
+ 
+-        if self._attn_implementation == "flash_attention_2":
++        if self._attn_implementation in ("flash_attention_2", "sdpa"):  # TPU migration (E14): sdpa = Qwen2TPUAttention, flash mask semantics
+             # 2d mask is passed through the layers
+             attention_mask = attention_mask if (attention_mask is not None and 0 in attention_mask) else None
+         elif self._attn_implementation == "sdpa" and not output_attentions:
+diff --git a/re_attention/re_attention_wrapper.py b/re_attention/re_attention_wrapper.py
+index 7e26a1b..a157cfa 100644
+--- a/re_attention/re_attention_wrapper.py
++++ b/re_attention/re_attention_wrapper.py
+@@ -22,6 +22,9 @@ import os
+ 
+ PromptType = Union[PromptList, str]
+ 
++# TPU migration (E15): the model was moved with .cuda(); use CUDA when present, otherwise the TorchTPU device.
++_DEVICE = 'cuda' if torch.cuda.is_available() else 'tpu'
++
+ from ..huggingface import HuggingFaceCausalLM, BaseModel
+ from transformers.generation.utils import GenerationConfig
+ 
+@@ -85,6 +88,10 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+         self.mode = mode
+ 
+         self.re_attn_config = re_attn_config
++        from transformers.utils import is_flash_attn_2_available
++        if attn_implementation == 'flash_attention_2' and not is_flash_attn_2_available():
++            # TPU migration (E14): flash-attn is CUDA-only; use the flash-equivalent SDPA attention (Qwen2TPUAttention)
++            attn_implementation = 'sdpa'
+         self.attn_implementation = attn_implementation
+         self.model_type = model_type
+ 
+@@ -157,7 +164,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+             self._set_model_kwargs_torch_dtype(model_kwargs)
+             self.model = LlamaForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
+                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
+-                                                          attn_implementation=self.attn_implementation).cuda()
++                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
+         elif model_type == 'llama+':
+ 
+             from .cache_utils_v0921 import ReAttentionConfig
+@@ -171,7 +178,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+             self._set_model_kwargs_torch_dtype(model_kwargs)
+             self.model = LlamaForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # name_dict,  # device,  # **model_kwargs,
+                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
+-                                                          attn_implementation=self.attn_implementation).cuda()
++                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
+ 
+         elif model_type == 'internlm2':
+             from .cache_utils_v0921 import ReAttentionConfig
+@@ -186,7 +193,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+             self._set_model_kwargs_torch_dtype(model_kwargs)            
+             self.model = InternLM2ForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
+                                                               config=self.config, trust_remote_code=True,  # local_files_only=True, 
+-                                                              attn_implementation=self.attn_implementation).cuda()
++                                                              attn_implementation=self.attn_implementation).to(_DEVICE)
+             
+         elif model_type == 'qwen2':
+             from .cache_utils_v0921 import ReAttentionConfig
+@@ -201,7 +208,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+             self._set_model_kwargs_torch_dtype(model_kwargs)
+             self.model = Qwen2ForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
+                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
+-                                                          attn_implementation=self.attn_implementation).cuda()
++                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
+ 
+         elif model_type == 'mistral':
+             from .cache_utils_v0921 import ReAttentionConfig
+@@ -216,7 +223,7 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
+             self._set_model_kwargs_torch_dtype(model_kwargs)
+             self.model = MistralForCausalLM.from_pretrained(path, torch_dtype=torch.float16,  # device_map="auto",  # device,  # **model_kwargs,
+                                                           config=self.config, trust_remote_code=True,  # local_files_only=True, 
+-                                                          attn_implementation=self.attn_implementation).cuda()
++                                                          attn_implementation=self.attn_implementation).to(_DEVICE)
+ 
+         else:
+             self.re_attn_config = {

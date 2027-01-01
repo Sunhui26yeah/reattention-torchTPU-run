@@ -1,0 +1,404 @@
+01/01 02:42:36 - OpenCompass - INFO - Task [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum,qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]
+/home/user/reattention/venv/lib/python3.10/site-packages/jieba/_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+self.config.rope_scaling None
+You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.
+Qwen2ForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly overwritten. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+LongBench_trec test 200
+01/01 02:42:43 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_trec]
+[2027-01-01 02:42:43,300] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 02:42:43,300] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 5003])
+
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+The `seen_tokens` attribute is deprecated and will be removed in v4.41. Use the `cache_position` model input instead.
+cleared cache.
+cleared cache.
+
+  8%|▊         | 1/13 [00:04<00:49,  4.10s/it]
+
+input_ids.shape: torch.Size([1, 10287])
+
+cleared cache.
+cleared cache.
+
+ 15%|█▌        | 2/13 [00:15<01:32,  8.42s/it]
+
+input_ids.shape: torch.Size([1, 5530])
+
+cleared cache.
+cleared cache.
+
+ 23%|██▎       | 3/13 [00:19<01:03,  6.35s/it]
+
+input_ids.shape: torch.Size([1, 8045])
+
+cleared cache.
+cleared cache.
+
+ 31%|███       | 4/13 [00:30<01:14,  8.30s/it]
+
+input_ids.shape: torch.Size([1, 7172])
+
+cleared cache.
+cleared cache.
+
+ 38%|███▊      | 5/13 [00:34<00:54,  6.76s/it]
+
+input_ids.shape: torch.Size([1, 11183])
+
+cleared cache.
+cleared cache.
+
+ 46%|████▌     | 6/13 [00:42<00:50,  7.15s/it]
+
+input_ids.shape: torch.Size([1, 2790])
+
+cleared cache.
+cleared cache.
+
+ 54%|█████▍    | 7/13 [00:46<00:35,  5.96s/it]
+
+input_ids.shape: torch.Size([1, 5952])
+
+cleared cache.
+cleared cache.
+
+ 62%|██████▏   | 8/13 [00:50<00:26,  5.30s/it]
+
+input_ids.shape: torch.Size([1, 6370])
+
+cleared cache.
+cleared cache.
+
+ 69%|██████▉   | 9/13 [00:53<00:19,  4.87s/it]
+
+input_ids.shape: torch.Size([1, 3496])
+
+cleared cache.
+cleared cache.
+
+ 77%|███████▋  | 10/13 [00:57<00:13,  4.49s/it]
+
+input_ids.shape: torch.Size([1, 7214])
+
+cleared cache.
+cleared cache.
+
+ 85%|████████▍ | 11/13 [01:01<00:08,  4.37s/it]
+
+input_ids.shape: torch.Size([1, 7138])
+
+cleared cache.
+cleared cache.
+
+ 92%|█████████▏| 12/13 [01:05<00:04,  4.29s/it]
+
+input_ids.shape: torch.Size([1, 6692])
+
+cleared cache.
+cleared cache.
+
+100%|██████████| 13/13 [01:09<00:00,  4.21s/it]
+100%|██████████| 13/13 [01:09<00:00,  5.37s/it]
+LongBench_triviaqa test 200
+01/01 02:43:54 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_triviaqa]
+[2027-01-01 02:43:54,973] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 02:43:54,973] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 5676])
+
+cleared cache.
+cleared cache.
+
+  8%|▊         | 1/13 [00:02<00:27,  2.30s/it]
+
+input_ids.shape: torch.Size([1, 16877])
+
+cleared cache.
+cleared cache.
+
+ 15%|█▌        | 2/13 [00:19<02:01, 11.02s/it]
+
+input_ids.shape: torch.Size([1, 13787])
+
+cleared cache.
+cleared cache.
+
+ 23%|██▎       | 3/13 [00:31<01:56, 11.64s/it]
+
+input_ids.shape: torch.Size([1, 21733])
+
+cleared cache.
+cleared cache.
+
+ 31%|███       | 4/13 [00:57<02:33, 17.07s/it]
+
+input_ids.shape: torch.Size([1, 12311])
+
+cleared cache.
+cleared cache.
+
+ 38%|███▊      | 5/13 [01:06<01:55, 14.43s/it]
+
+input_ids.shape: torch.Size([1, 12022])
+
+cleared cache.
+cleared cache.
+
+ 46%|████▌     | 6/13 [01:16<01:30, 12.93s/it]
+
+input_ids.shape: torch.Size([1, 8263])
+
+cleared cache.
+cleared cache.
+
+ 54%|█████▍    | 7/13 [01:19<00:56,  9.47s/it]
+
+input_ids.shape: torch.Size([1, 3777])
+
+cleared cache.
+cleared cache.
+
+ 62%|██████▏   | 8/13 [01:20<00:33,  6.69s/it]
+
+input_ids.shape: torch.Size([1, 4775])
+
+cleared cache.
+cleared cache.
+
+ 69%|██████▉   | 9/13 [01:20<00:19,  4.84s/it]
+
+input_ids.shape: torch.Size([1, 9749])
+
+cleared cache.
+cleared cache.
+
+ 77%|███████▋  | 10/13 [01:26<00:15,  5.14s/it]
+
+input_ids.shape: torch.Size([1, 20705])
+
+cleared cache.
+cleared cache.
+
+ 85%|████████▍ | 11/13 [01:50<00:21, 10.90s/it]
+
+input_ids.shape: torch.Size([1, 10514])
+
+cleared cache.
+cleared cache.
+
+ 92%|█████████▏| 12/13 [01:57<00:09,  9.84s/it]
+
+input_ids.shape: torch.Size([1, 4814])
+
+cleared cache.
+cleared cache.
+
+100%|██████████| 13/13 [02:00<00:00,  7.52s/it]
+100%|██████████| 13/13 [02:00<00:00,  9.25s/it]
+LongBench_samsum test 200
+01/01 02:45:56 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_samsum]
+[2027-01-01 02:45:56,350] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 02:45:56,351] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 9508])
+
+cleared cache.
+cleared cache.
+
+  8%|▊         | 1/13 [00:13<02:37, 13.12s/it]
+
+input_ids.shape: torch.Size([1, 2602])
+
+cleared cache.
+cleared cache.
+
+ 15%|█▌        | 2/13 [00:16<01:18,  7.17s/it]
+
+input_ids.shape: torch.Size([1, 13074])
+
+cleared cache.
+cleared cache.
+
+ 23%|██▎       | 3/13 [00:31<01:51, 11.14s/it]
+
+input_ids.shape: torch.Size([1, 8351])
+
+cleared cache.
+cleared cache.
+
+ 31%|███       | 4/13 [00:35<01:14,  8.25s/it]
+
+input_ids.shape: torch.Size([1, 9891])
+
+cleared cache.
+cleared cache.
+
+ 38%|███▊      | 5/13 [00:49<01:21, 10.24s/it]
+
+input_ids.shape: torch.Size([1, 14255])
+
+cleared cache.
+cleared cache.
+
+ 46%|████▌     | 6/13 [01:05<01:25, 12.25s/it]
+
+input_ids.shape: torch.Size([1, 16718])
+
+cleared cache.
+cleared cache.
+
+ 54%|█████▍    | 7/13 [01:30<01:37, 16.19s/it]
+
+input_ids.shape: torch.Size([1, 16622])
+
+cleared cache.
+cleared cache.
+
+ 62%|██████▏   | 8/13 [01:54<01:34, 18.85s/it]
+
+input_ids.shape: torch.Size([1, 11541])
+
+cleared cache.
+cleared cache.
+
+ 69%|██████▉   | 9/13 [02:08<01:09, 17.32s/it]
+
+input_ids.shape: torch.Size([1, 3049])
+
+cleared cache.
+cleared cache.
+
+ 77%|███████▋  | 10/13 [02:15<00:42, 14.06s/it]
+
+input_ids.shape: torch.Size([1, 9875])
+
+cleared cache.
+cleared cache.
+
+ 85%|████████▍ | 11/13 [02:29<00:28, 14.18s/it]
+
+input_ids.shape: torch.Size([1, 9677])
+
+cleared cache.
+cleared cache.
+
+ 92%|█████████▏| 12/13 [02:43<00:13, 13.98s/it]
+
+input_ids.shape: torch.Size([1, 5090])
+
+cleared cache.
+cleared cache.
+
+100%|██████████| 13/13 [02:50<00:00, 11.91s/it]
+100%|██████████| 13/13 [02:50<00:00, 13.11s/it]
+LongBench_lsht test 200
+01/01 02:48:50 - OpenCompass - INFO - Start inferencing [qwen2_5_1b-reattn-32.4x32.8192.512-hu-clip256-32k_cat/LongBench_lsht]
+[2027-01-01 02:48:50,809] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting build dataloader
+[2027-01-01 02:48:50,809] [opencompass.openicl.icl_inferencer.icl_gen_inferencer] [INFO] Starting inference process...
+
+  0%|          | 0/13 [00:00<?, ?it/s]
+
+input_ids.shape: torch.Size([1, 10002])
+
+cleared cache.
+cleared cache.
+
+  8%|▊         | 1/13 [00:02<00:35,  2.92s/it]
+
+input_ids.shape: torch.Size([1, 12823])
+
+cleared cache.
+cleared cache.
+
+ 15%|█▌        | 2/13 [00:11<01:06,  6.02s/it]
+
+input_ids.shape: torch.Size([1, 13244])
+
+cleared cache.
+cleared cache.
+
+ 23%|██▎       | 3/13 [00:26<01:43, 10.32s/it]
+
+input_ids.shape: torch.Size([1, 14327])
+
+cleared cache.
+cleared cache.
+
+ 31%|███       | 4/13 [00:43<01:56, 12.97s/it]
+
+input_ids.shape: torch.Size([1, 8879])
+
+cleared cache.
+cleared cache.
+
+ 38%|███▊      | 5/13 [00:50<01:27, 10.91s/it]
+
+input_ids.shape: torch.Size([1, 8146])
+
+cleared cache.
+cleared cache.
+
+ 46%|████▌     | 6/13 [01:00<01:13, 10.47s/it]
+
+input_ids.shape: torch.Size([1, 11788])
+
+cleared cache.
+cleared cache.
+
+ 54%|█████▍    | 7/13 [01:12<01:06, 11.09s/it]
+
+input_ids.shape: torch.Size([1, 7150])
+
+cleared cache.
+cleared cache.
+
+ 62%|██████▏   | 8/13 [01:14<00:39,  7.98s/it]
+
+input_ids.shape: torch.Size([1, 12601])
+
+cleared cache.
+cleared cache.
+
+ 69%|██████▉   | 9/13 [01:28<00:39,  9.90s/it]
+
+input_ids.shape: torch.Size([1, 20450])
+
+cleared cache.
+cleared cache.
+
+ 77%|███████▋  | 10/13 [01:55<00:45, 15.12s/it]
+
+input_ids.shape: torch.Size([1, 20957])
+
+cleared cache.
+cleared cache.
+
+ 85%|████████▍ | 11/13 [02:22<00:37, 18.88s/it]
+
+input_ids.shape: torch.Size([1, 20009])
+
+cleared cache.
+cleared cache.
+
+ 92%|█████████▏| 12/13 [02:49<00:21, 21.21s/it]
+
+input_ids.shape: torch.Size([1, 13256])
+
+cleared cache.
+cleared cache.
+
+100%|██████████| 13/13 [03:03<00:00, 19.22s/it]
+100%|██████████| 13/13 [03:03<00:00, 14.13s/it]
+01/01 02:51:54 - OpenCompass - INFO - time elapsed: 557.87s
