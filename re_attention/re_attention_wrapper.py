@@ -85,6 +85,10 @@ class ReAttentionCausalLM(HuggingFaceCausalLM):
         self.mode = mode
 
         self.re_attn_config = re_attn_config
+        from transformers.utils import is_flash_attn_2_available
+        if attn_implementation == 'flash_attention_2' and not is_flash_attn_2_available():
+            # TPU migration (E14): flash-attn is CUDA-only; use the flash-equivalent SDPA attention (Qwen2TPUAttention)
+            attn_implementation = 'sdpa'
         self.attn_implementation = attn_implementation
         self.model_type = model_type
 

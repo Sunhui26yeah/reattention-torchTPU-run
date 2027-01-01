@@ -571,9 +571,33 @@ class Qwen2FlashAttention2(Qwen2Attention):
         )
 
 
+class Qwen2TPUAttention(Qwen2FlashAttention2):
+    """TPU migration (E14): flash-attn is CUDA-only. Same code path as Qwen2FlashAttention2 (ReAttention cache update,
+    RoPE after recall, no 4-D mask), but flash_attn_func(causal=True) is computed with torch SDPA and the same
+    bottom-right-aligned causal mask that flash-attn >= 2.1 uses when q_len < kv_len."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._flash_attn_uses_top_left_mask = False
+
+    def _flash_attention_forward(self, query_states, key_states, value_states, attention_mask, query_length,
+                                 dropout=0.0, softmax_scale=None, use_sliding_windows=False):
+        assert attention_mask is None, "padding masks are not used (batch_size=1, batch_padding=False)"
+        q, k, v = query_states.transpose(1, 2), key_states.transpose(1, 2), value_states.transpose(1, 2)  # b, h, s, d
+        q_len, kv_len = q.shape[-2], k.shape[-2]
+        mask = None
+        if self.is_causal and q_len > 1:
+            i = torch.arange(q_len, device=q.device)[:, None]
+            j = torch.arange(kv_len, device=q.device)[None, :]
+            mask = j <= i + (kv_len - q_len)
+        out = torch.nn.functional.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=dropout, scale=softmax_scale)
+        return out.transpose(1, 2)  # b, s, h, d (flash layout)
+
+
 QWEN2_ATTENTION_CLASSES = {
     "eager": Qwen2Attention,
     "flash_attention_2": Qwen2FlashAttention2,
+    "sdpa": Qwen2TPUAttention,  # TPU migration (E14)
 }
 
 
@@ -676,7 +700,7 @@ class Qwen2PreTrainedModel(PreTrainedModel):
     _no_split_modules = ["Qwen2DecoderLayer"]
     _skip_keys_device_placement = "past_key_values"
     _supports_flash_attn_2 = True
-    _supports_sdpa = False
+    _supports_sdpa = True  # TPU migration (E14): Qwen2TPUAttention (was False)
     _supports_cache_class = True
 
     def _init_weights(self, module):
@@ -864,7 +888,7 @@ class Qwen2Model(Qwen2PreTrainedModel):
                     " call `tokenizer.padding_side  = 'left'` before tokenizing the input. "
                 )
 
-        if self._attn_implementation == "flash_attention_2":
+        if self._attn_implementation in ("flash_attention_2", "sdpa"):  # TPU migration (E14): sdpa = Qwen2TPUAttention, flash mask semantics
             # 2d mask is passed through the layers
             attention_mask = attention_mask if (attention_mask is not None and 0 in attention_mask) else None
         elif self._attn_implementation == "sdpa" and not output_attentions:
