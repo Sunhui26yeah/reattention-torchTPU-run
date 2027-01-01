@@ -1,0 +1,120 @@
+{
+ "prices_usd_per_million": {
+  "input": 4,
+  "cache_write": 8,
+  "cache_read": 0.2,
+  "output": 20
+ },
+ "model": "claude-opus-5-5",
+ "dedup": "by message id",
+ "sources": "trace_local/agent (main session transcript, incl. the part before context compaction, and subagent transcripts)",
+ "total": {
+  "api_calls": 258,
+  "input": 530,
+  "cache_write": 731488,
+  "cache_read": 45562321,
+  "output": 271337,
+  "cost_usd": 20.39
+ },
+ "phases": {
+  "selection_setup": {
+   "start_utc": "2027-01-01T02:16:49Z",
+   "end_utc": "2027-01-01T02:31:03Z",
+   "api_calls": 32,
+   "input": 64,
+   "cache_write": 217519,
+   "cache_read": 3219497,
+   "output": 57683,
+   "cost_usd": 3.54
+  },
+  "migration": {
+   "start_utc": "2027-01-01T02:31:03Z",
+   "end_utc": "2027-01-01T11:17:09Z",
+   "api_calls": 209,
+   "input": 430,
+   "cache_write": 498650,
+   "cache_read": 39409710,
+   "output": 203891,
+   "cost_usd": 15.95
+  },
+  "reporting": {
+   "start_utc": "2027-01-01T11:17:09Z",
+   "end_utc": "2027-01-01T11:22:11Z",
+   "api_calls": 17,
+   "input": 36,
+   "cache_write": 15319,
+   "cache_read": 2933114,
+   "output": 9763,
+   "cost_usd": 0.9
+  }
+ },
+ "agent_operation_time_s": {
+  "selection_setup": 854,
+  "migration": 1661,
+  "reporting": 302,
+  "total": 2817
+ },
+ "excluded_intervals": [
+  {
+   "what": "wait for user decision on the 9.8 h estimate (email sent -> chat reply)",
+   "start_utc": "2027-01-01T04:31:48Z",
+   "end_utc": "2027-01-01T04:48:15Z"
+  },
+  {
+   "what": "GPU smoke reference attempts that failed in setup (E4, E6, E7, E8; approximate)",
+   "start_utc": "2027-01-01T02:35:00Z",
+   "end_utc": "2027-01-01T02:41:00Z"
+  },
+  {
+   "what": "run gpu_smoke",
+   "start_utc": "2027-01-01T02:42:24Z",
+   "end_utc": "2027-01-01T02:52:11Z"
+  },
+  {
+   "what": "run gpu_full",
+   "start_utc": "2027-01-01T03:07:56Z",
+   "end_utc": "2027-01-01T05:06:41Z"
+  },
+  {
+   "what": "run TPU attempt 0 (setup)",
+   "start_utc": "2027-01-01T02:31:03Z",
+   "end_utc": "2027-01-01T02:31:49Z"
+  },
+  {
+   "what": "run TPU attempt 1 (setup)",
+   "start_utc": "2027-01-01T02:33:56Z",
+   "end_utc": "2027-01-01T02:35:30Z"
+  },
+  {
+   "what": "run TPU attempt 2 (setup)",
+   "start_utc": "2027-01-01T02:38:16Z",
+   "end_utc": "2027-01-01T02:39:40Z"
+  },
+  {
+   "what": "run TPU attempt 3 (setup)",
+   "start_utc": "2027-01-01T02:43:04Z",
+   "end_utc": "2027-01-01T02:44:25Z"
+  },
+  {
+   "what": "run TPU attempt 4 (smoke)",
+   "start_utc": "2027-01-01T02:47:32Z",
+   "end_utc": "2027-01-01T02:47:51Z"
+  },
+  {
+   "what": "run TPU attempt 5 (smoke)",
+   "start_utc": "2027-01-01T03:47:02Z",
+   "end_utc": "2027-01-01T04:26:14Z"
+  },
+  {
+   "what": "run TPU attempt 6 (smoke)",
+   "start_utc": "2027-01-01T05:01:58Z",
+   "end_utc": "2027-01-01T05:26:05Z"
+  },
+  {
+   "what": "run TPU attempt 7 (full)",
+   "start_utc": "2027-01-01T05:34:30Z",
+   "end_utc": "2027-01-01T11:17:09Z"
+  }
+ ],
+ "operation_time_definition": "wall clock from the first user message to the end of reporting, minus the union of all runs (launch to end; GPU and TPU, smoke and full) and waits for the user reply"
+}
