@@ -173,7 +173,30 @@ def _einsum_topk_4_kernel(
 
     return
 
+def einsum_topk_torch(q: torch.Tensor, k: torch.Tensor, topk: int, block_n: int = 128) -> torch.Tensor:
+    """TPU migration (E20): PyTorch equivalent of _einsum_topk_{1,4}_kernel for non-CUDA devices.
+    For each (batch, head, query) it computes q.k over the keys of KV head (head // (h / h_k)) with fp32 accumulation,
+    takes the maximum inside every block of `block_n` keys, and returns the key indices of the `topk` largest block
+    maxima in descending order of score (int32, shape b, h, sq, topk). Slots beyond the number of blocks keep index 0,
+    as the kernel's zero-initialised k_argmax does."""
+    batch, num_heads, seqlen_q, d = q.shape
+    num_heads_k, seqlen_k = k.shape[1], k.shape[2]
+    assert num_heads % num_heads_k == 0 and seqlen_k % block_n == 0
+    kk = k[:, torch.arange(num_heads, device=k.device) // (num_heads // num_heads_k)]  # b, h, sk, d (GQA mapping)
+    qk = torch.matmul(q.float(), kk.float().transpose(-1, -2))  # b, h, sq, sk in fp32 (kernel: tl.dot fp32 accumulate)
+    blk_max, blk_arg = qk.view(batch, num_heads, seqlen_q, seqlen_k // block_n, block_n).max(dim=-1)
+    n_blk = seqlen_k // block_n
+    kk_ = min(topk, n_blk)
+    _, top_blk = torch.topk(blk_max, kk_, dim=-1)  # descending
+    idx = torch.gather(blk_arg, -1, top_blk) + top_blk * block_n
+    if kk_ < topk:
+        idx = torch.cat([idx, idx.new_zeros(batch, num_heads, seqlen_q, topk - kk_)], dim=-1)
+    return idx.to(torch.int32)
+
+
 def einsum_topk_func(q: torch.Tensor, k: torch.Tensor, topk: int) -> torch.Tensor:
+    if not q.is_cuda:  # TPU migration (E20): Triton kernels need CUDA
+        return einsum_topk_torch(q, k, topk)
     batch, num_heads, seqlen_q, d = q.shape
     batch_k, num_heads_k, seqlen_k, dk = k.shape
     assert q.stride(-1) == 1 and k.stride(-1) == 1
