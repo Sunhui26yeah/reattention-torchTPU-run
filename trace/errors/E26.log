@@ -1,0 +1,11 @@
+##### occurrence at 2027-01-01T04:50:02Z on tpu: python run.py eval/eval_reattn_long_icl_qwen1b_smoke.py --dump-eval-details -r
+01/01 04:25:44 - OpenCompass - INFO - time elapsed: 2308.48s
+I0000 00:00:1798777556.714302   88093 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798777556.714341   88093 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=10930819
+num_cache_hits=10899563 {99.7%}
+num_compilations=31256
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+Per-dataset smoke time: trec 7:01, triviaqa 6:37, samsum 14:21, lsht 10:11 (13 samples each) -> full-run estimate ~35,200 s (9.8 h) > 5 h.
+
